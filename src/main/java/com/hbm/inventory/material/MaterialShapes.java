@@ -1,17 +1,37 @@
 package com.hbm.inventory.material;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.stream.JsonWriter;
+import com.hbm.items.machine.ItemMold.MoldShape;
+import com.hbm.main.MainRegistry;
+import net.minecraft.item.Item;
 import net.minecraftforge.fml.common.Loader;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class MaterialShapes {
 
-	public static final List<MaterialShapes> allShapes = new ArrayList();
-	public static HashMap<String, MaterialShapes> prefixByName = new HashMap();
+	public static final Gson gson = new Gson();
+	public static final List<MaterialShapes> allShapes = new ArrayList<>();
+	public static final List<MaterialShapes> customShapes = new ArrayList<>();
+	public static final List<Item> customShapesItem = new ArrayList<>();
+	public static final List<MoldShape> S_moldShapes = new ArrayList<>();
+	public static final List<MoldShape> L_moldShapes = new ArrayList<>();
+	public static HashMap<String, MaterialShapes> prefixByName = new HashMap<>();
 
-	public static final MaterialShapes ANY = new MaterialShapes(0).noAutogen();
+	public static final MaterialShapes ANY = new MaterialShapes(0, "any").noAutogen();
 	public static final MaterialShapes ONLY_ORE = new MaterialShapes(0, "ore").noAutogen();
 	public static final MaterialShapes ORE = new MaterialShapes(0, "ore", "oreNether").noAutogen();
 	public static final MaterialShapes ORENETHER = new MaterialShapes(0, "oreNether").noAutogen();
@@ -65,6 +85,82 @@ public class MaterialShapes {
 			new MaterialShapes(INGOT.q(10, 9), "dustImpure").noAutogen();
 			new MaterialShapes(INGOT.q(11, 9), "dustPure").noAutogen();
 			new MaterialShapes(INGOT.q(12, 9), "dustRefined").noAutogen();
+		}
+	}
+
+	public static void customShapesInit() {
+		File folder = MainRegistry.configHbmDir;
+		if (folder == null) return;
+		File customshapes = new File(folder.getAbsolutePath() + File.separatorChar + "hbmShapes.json");
+		if (!customshapes.exists()) initDefaultShapes(customshapes);
+		readCustomShapes(customshapes);
+	}
+
+	public static void initDefaultShapes(File file) {
+		try {
+			File parent = file.getParentFile();
+			if (parent != null && !parent.exists()) parent.mkdirs();
+			JsonWriter writer = new JsonWriter(new FileWriter(file));
+			writer.setIndent("  ");
+			writer.beginObject();
+
+			writer.name("demoshape").beginObject();
+			writer.name("quantity").value(MaterialShapes.INGOT.q(4));
+			writer.name("materials").beginArray(); {
+				writer.value("Iron");
+				writer.value("Steel");
+				writer.value("DemoMat");
+			} writer.endArray();
+			writer.name("molds").beginArray(); {
+				writer.beginObject(); {
+					writer.name("size").value("S");
+					writer.name("castAmount").value(3);
+				} writer.endObject();
+			} writer.endArray();
+			writer.endObject();
+
+			writer.endObject();
+			writer.close();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+
+	public static void readCustomShapes(File file) {
+		try (InputStreamReader reader = new InputStreamReader(Files.newInputStream(file.toPath()), StandardCharsets.UTF_8)) {
+			JsonObject json = gson.fromJson(reader, JsonObject.class);
+			if (json == null) return;
+
+			for (Map.Entry<String, JsonElement> entry : json.entrySet()) {
+				String name = entry.getKey();
+				if (prefixByName.containsKey(name)) continue;
+
+				JsonObject obj = entry.getValue().getAsJsonObject();
+				MaterialShapes shape = new MaterialShapes(obj.get("quantity").getAsInt(), name);
+
+				if (obj.has("materials") && obj.get("materials").isJsonArray()) {
+					JsonArray materials = obj.getAsJsonArray("materials");
+					for (JsonElement material : materials) {
+						NTMMaterial mt = Mats.matByName.get(material.getAsString());
+						if (mt != null) mt.setAutogen(shape);
+					}
+				}
+
+				if (obj.has("molds") && obj.get("molds").isJsonArray()) {
+					JsonArray molds = obj.getAsJsonArray("molds");
+					for (JsonElement moldElement : molds) {
+						JsonObject moldObject = moldElement.getAsJsonObject();
+						boolean large = "L".equals(moldObject.get("size").getAsString());
+						int castAmount = moldObject.get("castAmount").getAsInt();
+						List<MoldShape> addTo = large ? L_moldShapes : S_moldShapes;
+						addTo.add(new MoldShape(-1, large ? 1 : 0, name + "." + castAmount, shape, castAmount));
+					}
+				}
+
+				customShapes.add(shape);
+			}
+		} catch (Exception ex) {
+			ex.printStackTrace();
 		}
 	}
 

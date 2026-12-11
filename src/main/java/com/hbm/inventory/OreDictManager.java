@@ -682,6 +682,15 @@ public class OreDictManager {
                 OreDictionary.registerOre(MaterialShapes.BOLT.name() + name, new ItemStack(ModItems.bolt, 1, mat.id));
             if (mat.autogen.contains(MaterialShapes.INGOT)) for (String name : mat.names)
                 OreDictionary.registerOre(MaterialShapes.INGOT.name() + name, new ItemStack(ModItems.ingot_raw, 1, mat.id));
+            if (mat.autogen.contains(MaterialShapes.NUGGET)) for (String name : mat.names)
+                OreDictionary.registerOre(MaterialShapes.NUGGET.name() + name, new ItemStack(ModItems.nugget_raw, 1, mat.id));
+            for (Item custom : MaterialShapes.customShapesItem) {
+                if (custom instanceof com.hbm.items.special.ItemAutogen autogen && autogen.getShape() != null && mat.autogen.contains(autogen.getShape())) {
+                    for (String name : mat.names) {
+                        OreDictionary.registerOre(autogen.getShape().name() + name, new ItemStack(custom, 1, mat.id));
+                    }
+                }
+            }
             if (mat.autogen.contains(MaterialShapes.SHELL)) for (String name : mat.names)
                 OreDictionary.registerOre(MaterialShapes.SHELL.name() + name, new ItemStack(ModItems.shell, 1, mat.id));
             if (mat.autogen.contains(MaterialShapes.PIPE)) for (String name : mat.names)

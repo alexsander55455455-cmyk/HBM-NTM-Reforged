@@ -1435,6 +1435,24 @@ public class ModItems {
     public static final Item shell = new ItemAutogen(MaterialShapes.SHELL, "shell").setCreativeTab(MainRegistry.partsTab);
     public static final Item pipe = new ItemAutogen(MaterialShapes.PIPE, "pipe").setCreativeTab(MainRegistry.partsTab);
     public static final Item ingot_raw = new ItemAutogen(MaterialShapes.INGOT, "ingot_raw").setCreativeTab(MainRegistry.partsTab);
+    public static final Item nugget_raw = new ItemAutogen(MaterialShapes.NUGGET, "nugget_raw").setCreativeTab(MainRegistry.partsTab);
+
+    public static void registerCustomShapeItems() {
+        for (MaterialShapes customShape : MaterialShapes.customShapes) {
+            boolean exists = false;
+            for (Item existing : MaterialShapes.customShapesItem) {
+                if (existing instanceof ItemAutogen autogen && autogen.getShape() == customShape) {
+                    exists = true;
+                    break;
+                }
+            }
+            if (!exists) {
+                Item item = new ItemAutogen(customShape, customShape.name()).setCreativeTab(MainRegistry.partsTab);
+                MaterialShapes.customShapesItem.add(item);
+            }
+        }
+        ItemMold.registerCustomMolds();
+    }
     public static final Item plate_cast = new ItemAutogen(MaterialShapes.CASTPLATE, "plate_cast").aot(Mats.MAT_BISMUTH, "plate_cast_bismuth").setCreativeTab(MainRegistry.partsTab);
     public static final Item plate_welded = new ItemAutogen(MaterialShapes.WELDEDPLATE, "plate_welded").setCreativeTab(MainRegistry.partsTab);
     public static final Item heavy_component = new ItemAutogen(MaterialShapes.HEAVY_COMPONENT, "heavy_component").setCreativeTab(MainRegistry.partsTab);

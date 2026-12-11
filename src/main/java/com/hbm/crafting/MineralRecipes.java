@@ -64,6 +64,19 @@ public class MineralRecipes {
 
         add1To9Pair(ModItems.ingot_silicon, ModItems.nugget_silicon);
 
+        add1To9Pair(new ItemStack(ModItems.ingot_titanium), new ItemStack(ModItems.nugget_raw, 9, com.hbm.inventory.material.Mats.MAT_TITANIUM.id));
+        add1To9Pair(new ItemStack(ModItems.ingot_copper), new ItemStack(ModItems.nugget_raw, 9, com.hbm.inventory.material.Mats.MAT_COPPER.id));
+        add1To9Pair(new ItemStack(ModItems.ingot_tungsten), new ItemStack(ModItems.nugget_raw, 9, com.hbm.inventory.material.Mats.MAT_TUNGSTEN.id));
+        add1To9Pair(new ItemStack(ModItems.ingot_aluminium), new ItemStack(ModItems.nugget_raw, 9, com.hbm.inventory.material.Mats.MAT_ALUMINIUM.id));
+        add1To9Pair(new ItemStack(ModItems.ingot_boron), new ItemStack(ModItems.nugget_raw, 9, com.hbm.inventory.material.Mats.MAT_BORON.id));
+        add1To9Pair(new ItemStack(ModItems.ingot_raw, 1, com.hbm.inventory.material.Mats.MAT_SODIUM.id), new ItemStack(ModItems.nugget_raw, 9, com.hbm.inventory.material.Mats.MAT_SODIUM.id));
+        add1To9Pair(new ItemStack(ModItems.lithium), new ItemStack(ModItems.nugget_raw, 9, com.hbm.inventory.material.Mats.MAT_LITHIUM.id));
+        for (com.hbm.inventory.material.NTMMaterial mat : com.hbm.inventory.material.Mats.orderedList) {
+            if (mat.id >= 20000 && mat.autogen.contains(com.hbm.inventory.material.MaterialShapes.INGOT) && mat.autogen.contains(com.hbm.inventory.material.MaterialShapes.NUGGET)) {
+                add1To9Pair(new ItemStack(ModItems.ingot_raw, 1, mat.id), new ItemStack(ModItems.nugget_raw, 9, mat.id));
+            }
+        }
+
         add1To9Pair(ModItems.powder_boron, ModItems.powder_boron_tiny);
         add1To9Pair(ModItems.powder_sr90, ModItems.powder_sr90_tiny);
         add1To9Pair(ModItems.powder_xe135, ModItems.powder_xe135_tiny);
@@ -413,6 +426,13 @@ public class MineralRecipes {
     }
 
     //Bundled 1/9 recipes
+    public static void add1To9Pair(ItemStack one, ItemStack nine) {
+        add1To9(one.copy(), nine.copy());
+        ItemStack singleNine = nine.copy();
+        singleNine.setCount(1);
+        add9To1(singleNine, one.copy());
+    }
+
     public static void add1To9Pair(Item one, Item nine) {
         add1To9(new ItemStack(one), new ItemStack(nine, 9));
         add9To1(new ItemStack(nine), new ItemStack(one));

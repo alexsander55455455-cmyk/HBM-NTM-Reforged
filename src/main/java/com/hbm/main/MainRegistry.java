@@ -243,6 +243,9 @@ public class MainRegistry {
         CapabilityManager.INSTANCE.register(BackpackCapability.IBackpackData.class, new BackpackCapability.BackpackDataStorage(), BackpackCapability.BackpackData.FACTORY);
         Fluids.init();
         ModFluids.init();
+        com.hbm.inventory.material.Mats.customMatsInit();
+        com.hbm.inventory.material.MaterialShapes.customShapesInit();
+        ModItems.registerCustomShapeItems();
         BulletConfigSyncingUtil.loadConfigsForSync();
         CellularDungeonFactory.init();
         Satellite.register();

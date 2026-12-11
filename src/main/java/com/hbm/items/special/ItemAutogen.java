@@ -42,7 +42,11 @@ import java.util.Objects;
 public class ItemAutogen extends Item implements IModelRegister, IClaimedModelLocation {
 
     public static List<ItemAutogen> INSTANCES = new ArrayList<>();
-    MaterialShapes shape;
+    public MaterialShapes shape;
+
+    public MaterialShapes getShape() {
+        return this.shape;
+    }
     private HashMap<NTMMaterial, String> textureOverrides = new HashMap<>();
     public static HashMap<NTMMaterial, TextureAtlasSprite> iconMap = new HashMap<>();
     private String overrideUnlocalizedName = null;

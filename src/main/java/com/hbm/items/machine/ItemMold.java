@@ -44,7 +44,7 @@ public class ItemMold extends Item implements IModelRegister, IClaimedModelLocat
     public static List<Mold> molds = new ArrayList<>(); //molds in "pretty" order, variable between versions
     public static HashMap<Integer, Mold> moldById = new HashMap<>(); //molds by their static ID -> stack item damage
 
-    public HashMap<NTMMaterial, ItemStack> blockOverrides = new HashMap<>();
+    public static HashMap<NTMMaterial, ItemStack> blockOverrides = new HashMap<>();
 
     public ItemMold(String s) {
 
@@ -118,7 +118,31 @@ public class ItemMold extends Item implements IModelRegister, IClaimedModelLocat
         registerMold(new MoldShape(		27, S, "stock", MaterialShapes.STOCK));
         registerMold(new MoldShape(		28, S, "grip", MaterialShapes.GRIP));
 
+        registerCustomMolds();
+
         ModItems.ALL_ITEMS.add(this);
+    }
+
+    public static void registerCustomMolds() {
+        int smallMolds = 100;
+        for (MoldShape shape : MaterialShapes.S_moldShapes) {
+            if (!moldById.containsKey(smallMolds) && !molds.contains(shape)) {
+                registerMoldStatic(shape.setId(smallMolds));
+            }
+            smallMolds++;
+        }
+        int largeMolds = 200;
+        for (MoldShape shape : MaterialShapes.L_moldShapes) {
+            if (!moldById.containsKey(largeMolds) && !molds.contains(shape)) {
+                registerMoldStatic(shape.setId(largeMolds));
+            }
+            largeMolds++;
+        }
+    }
+
+    private static void registerMoldStatic(Mold mold) {
+        molds.add(mold);
+        moldById.put(mold.id, mold);
     }
 
     public void registerMold(Mold mold) {
@@ -200,7 +224,7 @@ public class ItemMold extends Item implements IModelRegister, IClaimedModelLocat
 
     public static int nextOrder = 0;
 
-    public abstract class Mold {
+    public static abstract class Mold {
         public int order;
         public int id;
         public int size;
@@ -219,7 +243,7 @@ public class ItemMold extends Item implements IModelRegister, IClaimedModelLocat
         public abstract String getTitle();
     }
 
-    public class MoldShape extends Mold {
+    public static class MoldShape extends Mold {
 
         public MaterialShapes shape;
         public int amount;
@@ -232,6 +256,11 @@ public class ItemMold extends Item implements IModelRegister, IClaimedModelLocat
             super(id, size, name);
             this.shape = shape;
             this.amount = amount;
+        }
+
+        public MoldShape setId(int id) {
+            this.id = id;
+            return this;
         }
 
         @Override
@@ -270,7 +299,7 @@ public class ItemMold extends Item implements IModelRegister, IClaimedModelLocat
         }
     }
 
-    public class MoldBlock extends MoldShape {
+    public static class MoldBlock extends MoldShape {
 
         public MoldBlock(int id, int size, String name, MaterialShapes shape) {
             super(id, size, name, shape);
