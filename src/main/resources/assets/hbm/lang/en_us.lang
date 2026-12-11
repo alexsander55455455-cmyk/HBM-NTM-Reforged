@@ -9134,3 +9134,5 @@ item.pile_rod.thorium.desc=Basic breeding target for making thorium fuel.
 item.pile_rod.thorium_fuel.name=Chicago Pile Thorium Fuel Rod
 item.pile_rod.thorium_fuel.desc=Thorium Fuel bred from natural Thorium.
 item.coal_eternal.name=Eternal Coal
+item.coin_token.name=Vending Machine Token
+tile.vending_machine.name=Vending Machine

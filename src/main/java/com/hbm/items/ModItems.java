@@ -3656,6 +3656,8 @@ public class ModItems {
     public static final Item orbital_assembly = new ItemOrbitalAssembly("orbital_assembly").setCreativeTab(MainRegistry.missileTab);
     public static final Item coal_eternal = new ItemFuel("coal_eternal", 3200).setMaxStackSize(1).setCreativeTab(null);
 
+    public static final Item coin_token = new ItemBakedBase("coin_token").setCreativeTab(MainRegistry.consumableTab);
+
     static {
         coal_eternal.setContainerItem(coal_eternal);
     }

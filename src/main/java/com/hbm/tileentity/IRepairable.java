@@ -26,6 +26,7 @@ public interface IRepairable {
 	boolean isDamaged();
 	List<AStack> getRepairMaterials();
 	void repair();
+	default void repair(EntityPlayer player) { repair(); }
 	
 	static List<AStack> getRepairMaterials(World world, int x, int y, int z, BlockDummyable dummy, EntityPlayer player) {
 		
@@ -53,7 +54,7 @@ public interface IRepairable {
 		
 		List<AStack> list = repairable.getRepairMaterials();
 		if(list == null || list.isEmpty() || InventoryUtil.doesPlayerHaveAStacks(player, list, true)) {
-			if(!world.isRemote) repairable.repair();
+			if(!world.isRemote) repairable.repair(player);
 			return true;
 		}
 		

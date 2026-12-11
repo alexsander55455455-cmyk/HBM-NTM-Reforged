@@ -34,6 +34,7 @@ import java.util.List;
 public class TileEntityLanternBehemoth extends TileEntityLoadedBase implements IRepairable, ITickable {
     public boolean isBroken = false;
     public int comTimer = -1;
+    public int reputation = 0;
 
     @Override
     public void update() {
@@ -46,9 +47,7 @@ public class TileEntityLanternBehemoth extends TileEntityLoadedBase implements I
             if(comTimer == 100) world.playSound(null, getPos(), HBMSoundHandler.hornFarDual, SoundCategory.BLOCKS, 100F, 1F);
 
             if(comTimer == 0) {
-                List<EntityPlayer> players = world.getEntitiesWithinAABB(EntityPlayer.class, new AxisAlignedBB(pos.getX() - 10, pos.getY() - 10, pos.getZ() - 10, pos.getX() + 11, pos.getY() + 11, pos.getZ() + 11));
-                EntityPlayer first = players.isEmpty() ? null : players.get(0);
-                boolean bonus = first != null && (HbmCapability.getData(first).getReputation() >= 10);
+                boolean bonus = reputation >= 10;
                 EntityBobmazon shuttle = new EntityBobmazon(world);
                 shuttle.posX = pos.getX() + 0.5 + world.rand.nextGaussian() * 10;
                 shuttle.posY = 300;
@@ -56,6 +55,7 @@ public class TileEntityLanternBehemoth extends TileEntityLoadedBase implements I
                 shuttle.payload = ItemKitCustom.create("Supplies", null, 0xffffff, 0x008000,
                         DictFrame.fromOne(ModItems.circuit, ItemEnums.EnumCircuitType.BASIC, 4 + world.rand.nextInt(4)),
                         DictFrame.fromOne(ModItems.circuit, ItemEnums.EnumCircuitType.ADVANCED, 4 + world.rand.nextInt(2)),
+                        new ItemStack(ModItems.coin_token, Math.max(1, reputation)),
                         bonus ? new ItemStack(ModItems.gem_alexandrite) : new ItemStack(Items.DIAMOND, 6 + world.rand.nextInt(6)),
                         new ItemStack(Blocks.RED_FLOWER));
 
@@ -95,6 +95,7 @@ public class TileEntityLanternBehemoth extends TileEntityLoadedBase implements I
         super.readFromNBT(nbt);
         isBroken = nbt.getBoolean("isBroken");
         comTimer = nbt.getInteger("comTimer");
+        reputation = nbt.getInteger("reputation");
     }
 
     @Override
@@ -102,6 +103,7 @@ public class TileEntityLanternBehemoth extends TileEntityLoadedBase implements I
         super.writeToNBT(nbt);
         nbt.setBoolean("isBroken", isBroken);
         nbt.setInteger("comTimer", comTimer);
+        nbt.setInteger("reputation", reputation);
         return nbt;
     }
 
@@ -120,6 +122,12 @@ public class TileEntityLanternBehemoth extends TileEntityLoadedBase implements I
         repair.add(new RecipesCommon.OreDictStack(OreDictManager.STEEL.plate(), 2));
         repair.add(new RecipesCommon.ComparableStack(ModItems.circuit, 1, ItemEnums.EnumCircuitType.BASIC));
         return repair;
+    }
+
+    @Override
+    public void repair(EntityPlayer player) {
+        this.reputation = HbmCapability.getData(player).getReputation();
+        repair();
     }
 
     @Override

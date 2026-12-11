@@ -1622,6 +1622,8 @@ public class ModBlocks {
     public static final Block rad_lava_block = new RadBlock(ModFluids.rad_lava_fluid, fluidrad, "rad_lava_block").setResistance(500F);
     public static final Block sulfuric_acid_block = new GenericFluidBlock(ModFluids.sulfuric_acid_fluid, Material.WATER, "sulfuric_acid_block").setDamage(ModDamageSource.acid, 5F).setResistance(500F);
 
+    public static final Block vending_machine = new BlockVendingMachine("vending_machine").setHardness(5F).setResistance(10F).setCreativeTab(MainRegistry.blockTab);
+
     public static void registerBlocks() {
         for (Block block : ALL_BLOCKS) {
             ForgeRegistries.BLOCKS.register(block);

@@ -234,6 +234,7 @@ public class TileMappings {
         put(FloodlightBeam.TileEntityFloodlightBeam.class, "tileentity_floodlight_beam");
         put(TileEntityLantern.class, "tileentity_lantern_ordinary");
         put(TileEntityLanternBehemoth.class, "tileentity_lantern_behemoth");
+        put(com.hbm.blocks.machine.BlockVendingMachine.TileEntityVendingMachine.class, "tileentity_vending_machine");
         put(TileEntityStorageDrum.class, "tileentity_waste_storage_drum");
         put(TileEntityMachineBAT9000.class, "tileentity_bat9000");
         put(TileEntityMachineOrbus.class, "tileentity_orbus");
