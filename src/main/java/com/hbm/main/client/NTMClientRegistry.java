@@ -196,6 +196,7 @@ public class NTMClientRegistry {
         registerNormalStateMapper(ModBlocks.silo_hatch);
         registerNormalStateMapper(ModBlocks.silo_hatch_drillgon);
         registerNormalStateMapper(ModBlocks.silo_hatch_large);
+        registerNormalStateMapper(ModBlocks.cargo_door);
         registerNormalStateMapper(ModBlocks.sliding_blast_door);
         registerNormalStateMapper(ModBlocks.sliding_blast_door_2);
         registerNormalStateMapper(ModBlocks.sliding_blast_door_keypad);

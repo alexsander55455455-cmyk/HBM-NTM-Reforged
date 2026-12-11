@@ -12,4 +12,5 @@ public class ModSoundTypes {
         if(type == ModSoundType.SubType.BREAK) in -= 0.15F;
         return in + rand.nextFloat() * 0.2F;
     });
+    public static final ModSoundType platemetal = new ModSoundType(HBMSoundHandler.platemetalPlace, HBMSoundHandler.platemetalPlace, HBMSoundHandler.platemetalStep, 1.0F, 1.0F);
 }

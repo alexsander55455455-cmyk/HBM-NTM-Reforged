@@ -439,5 +439,7 @@
   "weapon.casing.small": {"category": "player", "sounds": ["hbm:weapon/casing/small1", "hbm:weapon/casing/small2", "hbm:weapon/casing/small3"]},
   "weapon.casing.medium": {"category": "player", "sounds": ["hbm:weapon/casing/medium1", "hbm:weapon/casing/medium2", "hbm:weapon/casing/medium3"]},
   "weapon.casing.large": {"category": "player", "sounds": ["hbm:weapon/casing/large1", "hbm:weapon/casing/large2", "hbm:weapon/casing/large3"]},
-  "weapon.casing.shell": {"category": "player", "sounds": ["hbm:weapon/casing/shell1", "hbm:weapon/casing/shell2", "hbm:weapon/casing/shell3"]}
+  "weapon.casing.shell": {"category": "player", "sounds": ["hbm:weapon/casing/shell1", "hbm:weapon/casing/shell2", "hbm:weapon/casing/shell3"]},
+  "step.platemetal": {"category": "block", "sounds": ["hbm:block/platemetal_step"]},
+  "block.platemetalPlace": {"category": "block", "sounds": ["hbm:block/platemetal_bar1", "hbm:block/platemetal_bar2", "hbm:block/platemetal_bar3", "hbm:block/platemetal_bar4", "hbm:block/platemetal_bar5", "hbm:block/platemetal_bar6"]}
 }

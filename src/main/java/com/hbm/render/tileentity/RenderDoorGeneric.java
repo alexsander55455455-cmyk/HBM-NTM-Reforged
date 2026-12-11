@@ -185,6 +185,7 @@ public class RenderDoorGeneric extends TileEntitySpecialRenderer<TileEntityDoorG
 				Item.getItemFromBlock(ModBlocks.sliding_gate_door),
 				Item.getItemFromBlock(ModBlocks.silo_hatch),
 				Item.getItemFromBlock(ModBlocks.silo_hatch_large),
+				Item.getItemFromBlock(ModBlocks.cargo_door),
 		};
 	}
 
@@ -429,6 +430,28 @@ public class RenderDoorGeneric extends TileEntitySpecialRenderer<TileEntityDoorG
 			};
 		}
 
+
+		if (item == Item.getItemFromBlock(ModBlocks.cargo_door)) {
+			return new ItemRenderBase() {
+				@Override
+				public void renderInventory() {
+					GlStateManager.translate(0, -4, 0);
+					GlStateManager.scale(4, 4, 4);
+				}
+
+				@Override
+				public void renderCommon() {
+					bindTexture(ResourceManager.pheo_cargo_door_tex);
+					GlStateManager.shadeModel(GL11.GL_SMOOTH);
+					GlStateManager.scale(0.9, 0.9, 0.9);
+					GlStateManager.translate(0, 0.3, 0);
+					ResourceManager.pheo_cargo_door.renderPart("Frame");
+					ResourceManager.pheo_cargo_door.renderPart("DoorTop");
+					ResourceManager.pheo_cargo_door.renderPart("DoorBot");
+					GlStateManager.shadeModel(GL11.GL_FLAT);
+				}
+			};
+		}
 
 		return new ItemRenderBase() {
 			public void renderInventory() {

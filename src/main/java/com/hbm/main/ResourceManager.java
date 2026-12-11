@@ -916,6 +916,8 @@ public class ResourceManager {
     public static WaveFrontObjectVAO pheo_secure_door = new HFRWavefrontObject(new ResourceLocation(Tags.MODID, "models/pheodoors/secure_door.obj")).asVBO();
     public static WaveFrontObjectVAO pheo_sliding_door = new HFRWavefrontObject(new ResourceLocation(Tags.MODID, "models/pheodoors/sliding_door.obj")).asVBO();
     public static WaveFrontObjectVAO pheo_vehicle_door = new HFRWavefrontObject(new ResourceLocation(Tags.MODID, "models/pheodoors/vehicle_door.obj")).asVBO();
+    public static final ResourceLocation pheo_cargo_door_tex = new ResourceLocation(Tags.MODID, "textures/models/pheodoors/cargo_door.png");
+    public static WaveFrontObjectVAO pheo_cargo_door = new HFRWavefrontObject(new ResourceLocation(Tags.MODID, "models/pheodoors/cargo_door.obj")).asVBO();
     public static WaveFrontObjectVAO pheo_water_door = new HFRWavefrontObject(new ResourceLocation(Tags.MODID, "models/pheodoors/water_door.obj")).asVBO();
     public static WaveFrontObjectVAO pheo_vault_door = new HFRWavefrontObject(new ResourceLocation(Tags.MODID, "models/pheodoors/vault_door.obj")).asVBO();
 

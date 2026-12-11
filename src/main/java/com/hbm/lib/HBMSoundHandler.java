@@ -400,6 +400,8 @@ public final class HBMSoundHandler {
     public static SoundEvent glass = register("music.transmission");
 
     public static SoundEvent metalBlock = register("step.metalBlock");
+    public static SoundEvent platemetalPlace = register("block.platemetalPlace");
+    public static SoundEvent platemetalStep = register("step.platemetal");
 
     public static SoundEvent[] geigerSounds;
     public static SoundEvent[] voiceSounds;
