@@ -134,7 +134,7 @@ public abstract class NodeNet<R, P, L extends GenNode<N>, N extends NodeNet<R, P
     public void destroy() {
         this.invalidate();
         for (L link : this.links) {
-            link.setNet(null);
+            if (link.net == this) link.setNet(null);
         }
         this.links.clear();
         this.clearMemberships();

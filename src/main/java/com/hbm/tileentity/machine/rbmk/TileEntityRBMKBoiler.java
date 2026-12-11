@@ -22,6 +22,7 @@ import com.hbm.lib.DirPos;
 import com.hbm.lib.HBMSoundHandler;
 import com.hbm.lib.Library;
 import com.hbm.main.MainRegistry;
+import com.hbm.module.portmanager.ModulePortManFluidAdaptive;
 import com.hbm.packet.toclient.AuxParticlePacketNT;
 import com.hbm.render.amlfrom1710.Vec3;
 import com.hbm.tileentity.IConnectionAnchors;
@@ -59,12 +60,14 @@ public class TileEntityRBMKBoiler extends TileEntityRBMKSlottedBase implements I
     protected int consumption;
     protected int output;
     protected int ventDelay;
+    protected final ModulePortManFluidAdaptive ports;
 
     public TileEntityRBMKBoiler() {
         super(0);
 
         feed = new FluidTankNTM(Fluids.WATER, 10000).withOwner(this);
         steam = new FluidTankNTM(Fluids.STEAM, 1000000).withOwner(this);
+        ports = registerPortManager(new ModulePortManFluidAdaptive(this).setInputTanks(feed).setOutputTanks(steam));
     }
 
     public void getDiagData(NBTTagCompound nbt) {
@@ -132,11 +135,7 @@ public class TileEntityRBMKBoiler extends TileEntityRBMKSlottedBase implements I
                 this.heat -= waterUsed * HEAT_PER_MB_WATER;
             }
 
-            this.trySubscribe(feed.getTankType(), world, pos.getX(), pos.getY() - 1, pos.getZ(), Library.NEG_Y);
-            for (DirPos pos : getConPos()) {
-                if (this.steam.getFill() > 0)
-                    this.tryProvide(steam, world, pos.getPos().getX(), pos.getPos().getY(), pos.getPos().getZ(), pos.getDir());
-            }
+            ports.update(getLoaderPorts());
         }
 
         super.update();

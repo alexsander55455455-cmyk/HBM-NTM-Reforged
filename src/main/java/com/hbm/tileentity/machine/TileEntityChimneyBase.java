@@ -7,9 +7,11 @@ import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.lib.ForgeDirection;
-import com.hbm.lib.Library;
+import com.hbm.module.portmanager.ModulePortManFluidAdaptive;
 import com.hbm.tileentity.IBufPacketReceiver;
 import com.hbm.tileentity.TileEntityLoadedBase;
+import com.hbm.tileentity.TilePort.PortDef;
+import com.hbm.tileentity.TilePortShapes;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
@@ -24,22 +26,30 @@ public abstract class TileEntityChimneyBase extends TileEntityLoadedBase impleme
     public long ashTick = 0;
     public long sootTick = 0;
     public int onTicks;
+    public FluidTankNTM[] tanks;
+    protected final ModulePortManFluidAdaptive moduleSmokePorts;
+    protected PortDef[] cachedPorts;
+
+    public TileEntityChimneyBase() {
+        tanks = new FluidTankNTM[] {
+                new FluidTankNTM(Fluids.SMOKE, 1_000_000),
+                new FluidTankNTM(Fluids.SMOKE_LEADED, 1_000_000),
+                new FluidTankNTM(Fluids.SMOKE_POISON, 1_000_000)
+        };
+        moduleSmokePorts = registerPortManager(new ModulePortManFluidAdaptive(this).setInputTanks(tanks));
+    }
+
+    public PortDef[] getPorts() {
+        if (cachedPorts == null) cachedPorts = TilePortShapes.flare(pos.getX(), pos.getY(), pos.getZ());
+        return cachedPorts;
+    }
 
     @Override
     public void update() {
 
         if(!world.isRemote) {
 
-            if(world.getTotalWorldTime() % 20 == 0) {
-                FluidType[] types = new FluidType[] {Fluids.SMOKE, Fluids.SMOKE_LEADED, Fluids.SMOKE_POISON};
-
-                for(FluidType type : types) {
-                    this.trySubscribe(type, world, pos.getX() + 2, pos.getY(), pos.getZ(), Library.POS_X);
-                    this.trySubscribe(type, world, pos.getX() - 2, pos.getY(), pos.getZ(), Library.NEG_X);
-                    this.trySubscribe(type, world, pos.getX(), pos.getY(), pos.getZ() + 2, Library.POS_Z);
-                    this.trySubscribe(type, world, pos.getX(), pos.getY(), pos.getZ() - 2, Library.NEG_Z);
-                }
-            }
+            moduleSmokePorts.update(getPorts());
 
             if(ashTick > 0 || sootTick > 0) {
 

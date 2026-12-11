@@ -15,7 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /** Fixed-shape fluid ports following tank types, adapted from HbmMods X5846 (hbm). */
-public class ModulePortManFluidAdaptive {
+public class ModulePortManFluidAdaptive implements IPortManager {
     private final TileEntityLoadedBase owner;
     private PortDef[] portReference;
     private PortDef shape;
@@ -42,12 +42,14 @@ public class ModulePortManFluidAdaptive {
     public void toggleOutput(FluidTankNTM tank, boolean enabled) {
         for (int i = 0; i < outTanks.length; i++) if (outTanks[i] == tank) outEnabled[i] = enabled;
     }
+    @Override
     public void destroy() {
+        if (owner.getWorld() == null || owner.getWorld().isRemote) return;
         for (TilePort port : ports.values()) port.disableIfPresent(owner.getWorld());
         ports.clear();
     }
     public void update(PortDef[] defs) {
-        if (owner.getWorld().isRemote) return;
+        if (owner.getWorld() == null || owner.getWorld().isRemote) return;
         if (portReference != defs) {
             destroy();
             portReference = defs;

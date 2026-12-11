@@ -25,9 +25,12 @@ import com.hbm.lib.DirPos;
 import com.hbm.lib.ForgeDirection;
 import com.hbm.lib.Library;
 import com.hbm.main.MainRegistry;
+import com.hbm.module.portmanager.ModulePortManFluidAdaptive;
+import com.hbm.module.portmanager.ModulePortManPower;
 import com.hbm.packet.threading.ThreadedPacket;
 import com.hbm.packet.toclient.AuxParticlePacketNT;
 import com.hbm.tileentity.*;
+import com.hbm.tileentity.TilePort.PortDef;
 import com.hbm.util.*;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.gui.GuiScreen;
@@ -75,6 +78,9 @@ public class TileEntityElectrolyser extends TileEntityMachineBase implements IEn
 
     public UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private int lastSelectedGUI = 0;
+    protected final ModulePortManPower modulePowerPorts;
+    protected final ModulePortManFluidAdaptive moduleFluidPorts;
+    protected PortDef[] cachedPorts;
 
     public TileEntityElectrolyser() {
         //0: Battery
@@ -108,6 +114,15 @@ public class TileEntityElectrolyser extends TileEntityMachineBase implements IEn
         tanks[1] = new FluidTankNTM(Fluids.HYDROGEN, 16000).withOwner(this);
         tanks[2] = new FluidTankNTM(Fluids.OXYGEN, 16000).withOwner(this);
         tanks[3] = new FluidTankNTM(Fluids.NITRIC_ACID, 16000).withOwner(this);
+        modulePowerPorts = registerPortManager(new ModulePortManPower(this).onlyInput());
+        moduleFluidPorts = registerPortManager(new ModulePortManFluidAdaptive(this)
+                .setInputTanks(tanks[0], tanks[3])
+                .setOutputTanks(tanks[1], tanks[2]));
+    }
+
+    public PortDef[] getPorts() {
+        if (cachedPorts == null) cachedPorts = PortDef.fromDirPos(getConPos());
+        return cachedPorts;
     }
 
     @Override
@@ -142,16 +157,9 @@ public class TileEntityElectrolyser extends TileEntityMachineBase implements IEn
             this.tanks[1].unloadTank(7, 8, inventory);
             this.tanks[2].unloadTank(9, 10, inventory);
 
-            if(world.getTotalWorldTime() % 20 == 0) {
-                for(DirPos pos : this.getConPos()) {
-                    this.trySubscribe(world, pos.getPos().getX(), pos.getPos().getY(), pos.getPos().getZ(), pos.getDir());
-                    this.trySubscribe(tanks[0].getTankType(), world, pos.getPos().getX(), pos.getPos().getY(), pos.getPos().getZ(), pos.getDir());
-                    this.trySubscribe(tanks[3].getTankType(), world, pos.getPos().getX(), pos.getPos().getY(), pos.getPos().getZ(), pos.getDir());
-
-                    if(tanks[1].getFill() > 0) this.sendFluid(tanks[1], world, pos.getPos().getX(), pos.getPos().getY(), pos.getPos().getZ(), pos.getDir());
-                    if(tanks[2].getFill() > 0) this.sendFluid(tanks[2], world, pos.getPos().getX(), pos.getPos().getY(), pos.getPos().getZ(), pos.getDir());
-                }
-            }
+            PortDef[] ports = getPorts();
+            modulePowerPorts.update(ports);
+            moduleFluidPorts.update(ports);
 
             ItemStack[] allSlots = new ItemStack[inventory.getSlots()];
             for(int i = 0; i < inventory.getSlots(); i++) {

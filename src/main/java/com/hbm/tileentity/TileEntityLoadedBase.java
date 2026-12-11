@@ -5,6 +5,7 @@ import com.hbm.blocks.ModBlocks;
 import com.hbm.config.GeneralConfig;
 import com.hbm.handler.threading.PacketThreading;
 import com.hbm.lib.Library;
+import com.hbm.module.portmanager.IPortManager;
 import com.hbm.packet.toclient.BufPacket;
 import com.hbm.sound.AudioWrapper;
 import io.netty.buffer.ByteBuf;
@@ -25,6 +26,8 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TileEntityLoadedBase extends TileEntity implements ILoadedTile, IBufPacketReceiver {
     private static final ByteBuf UPDATE_TAG_SCRATCH = Unpooled.buffer(64);
@@ -37,6 +40,21 @@ public class TileEntityLoadedBase extends TileEntity implements ILoadedTile, IBu
 
     protected boolean hasDataChanged = true;
     private long lastPackedBufHash = 0L;
+    private List<IPortManager> portManagers;
+
+    protected <T extends IPortManager> T registerPortManager(T manager) {
+        if (manager != null) {
+            if (portManagers == null) portManagers = new ArrayList<>(2);
+            portManagers.add(manager);
+        }
+        return manager;
+    }
+
+    protected void destroyRegisteredPorts() {
+        if (portManagers != null) {
+            for (IPortManager manager : portManagers) manager.destroy();
+        }
+    }
 
     /**
      * @return if the tileEntity is loaded. Note that even if it's loaded, it may be invalid!
@@ -56,6 +74,13 @@ public class TileEntityLoadedBase extends TileEntity implements ILoadedTile, IBu
     public void onChunkUnload() {
         super.onChunkUnload();
         isLoaded = false;
+        destroyRegisteredPorts();
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        destroyRegisteredPorts();
     }
 
     /**

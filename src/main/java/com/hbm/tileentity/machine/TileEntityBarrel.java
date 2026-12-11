@@ -19,7 +19,9 @@ import com.hbm.items.machine.IItemFluidIdentifier;
 import com.hbm.lib.DirPos;
 import com.hbm.lib.ForgeDirection;
 import com.hbm.lib.Library;
+import com.hbm.module.portmanager.ModulePortManFluidAdaptive;
 import com.hbm.tileentity.*;
+import com.hbm.tileentity.TilePort.PortDef;
 import com.hbm.uninos.UniNodespace;
 import io.netty.buffer.ByteBuf;
 import li.cil.oc.api.machine.Arguments;
@@ -77,11 +79,14 @@ public class TileEntityBarrel extends TileEntityMachineBase implements ITickable
     // Th3_Sl1ze: Ugh. Maybe there's a smarter way to convert fluids from forge tank to NTM tank but I don't know any other client-seamless methods.
     private Fluid oldFluid = Fluids.NONE.getFF();
     private boolean shouldDrop = true;
+    protected final ModulePortManFluidAdaptive fluidPorts;
+    protected PortDef[] cachedPorts;
 
     public TileEntityBarrel() {
         super(6, true, false);
         tank = new FluidTank(-1);
         tankNew = new FluidTankNTM(Fluids.NONE, 0).withOwner(this);
+        fluidPorts = registerPortManager(new ModulePortManFluidAdaptive(this).setInputTanks(tankNew).setOutputTanks(tankNew));
         converted = true;
     }
 
@@ -89,6 +94,12 @@ public class TileEntityBarrel extends TileEntityMachineBase implements ITickable
         super(6, true, false);
         tank = new FluidTank(cap);
         tankNew = new FluidTankNTM(Fluids.NONE, cap).withOwner(this);
+        fluidPorts = registerPortManager(new ModulePortManFluidAdaptive(this).setInputTanks(tankNew).setOutputTanks(tankNew));
+    }
+
+    public PortDef[] getPorts() {
+        if (cachedPorts == null) cachedPorts = PortDef.fromDirPos(getConPos());
+        return cachedPorts;
     }
 
     @Override
@@ -176,6 +187,7 @@ public class TileEntityBarrel extends TileEntityMachineBase implements ITickable
 
     @Override
     public long getDemand(FluidType type, int pressure) {
+        if (this.tilted) return 0;
         if (this.mode == 2 || this.mode == 3) return 0;
 
         if (tankNew.getPressure() != pressure) return 0;
@@ -217,46 +229,9 @@ public class TileEntityBarrel extends TileEntityMachineBase implements ITickable
             }
             this.lastRedstone = comp;
 
-            // In buffer mode, acts like a pipe block, providing fluid to its own node
-            // otherwise, it is a regular providing/receiving machine, blocking further propagation
-            if (mode == 1) {
-                if (this.node == null || this.node.expired || tankNew.getTankType() != lastType) {
-
-                    this.node = (FluidNode) UniNodespace.getNode(world, pos, tankNew.getTankType().getNetworkProvider());
-
-                    if (this.node == null || this.node.expired || tankNew.getTankType() != lastType) {
-                        this.node = this.createNode(tankNew.getTankType());
-                        UniNodespace.createNode(world, this.node);
-                        lastType = tankNew.getTankType();
-                    }
-                }
-
-                if (node != null && node.hasValidNet()) {
-                    node.net.addProvider(this);
-                    node.net.addReceiver(this);
-                }
-            } else {
-                if (this.node != null) {
-                    UniNodespace.destroyNode(world, pos, tankNew.getTankType().getNetworkProvider());
-                    this.node = null;
-                }
-
-                for (DirPos pos : getConPos()) {
-                    FluidNode dirNode = (FluidNode) UniNodespace.getNode(world, pos.getPos(), tankNew.getTankType().getNetworkProvider());
-
-                    if (mode == 2) {
-                        tryProvide(tankNew, world, pos.getPos(), pos.getDir());
-                    } else {
-                        if (dirNode != null && dirNode.hasValidNet()) dirNode.net.removeProvider(this);
-                    }
-
-                    if (mode == 0) {
-                        if (dirNode != null && dirNode.hasValidNet()) dirNode.net.addReceiver(this);
-                    } else {
-                        if (dirNode != null && dirNode.hasValidNet()) dirNode.net.removeReceiver(this);
-                    }
-                }
-            }
+            fluidPorts.toggleInput(tankNew, !this.tilted && (mode == 0 || mode == 1));
+            fluidPorts.toggleOutput(tankNew, !this.tilted && (mode == 1 || mode == 2));
+            fluidPorts.update(getPorts());
 
             if (tankNew.getFill() > 0) {
                 checkFluidInteraction();
@@ -392,12 +367,12 @@ public class TileEntityBarrel extends TileEntityMachineBase implements ITickable
 
     @Override
     public FluidTankNTM[] getSendingTanks() {
-        return (mode == 1 || mode == 2) ? new FluidTankNTM[]{tankNew} : new FluidTankNTM[0];
+        return (!this.tilted && (mode == 1 || mode == 2)) ? new FluidTankNTM[]{tankNew} : new FluidTankNTM[0];
     }
 
     @Override
     public FluidTankNTM[] getReceivingTanks() {
-        return (mode == 0 || mode == 1) ? new FluidTankNTM[]{tankNew} : new FluidTankNTM[0];
+        return (!this.tilted && (mode == 0 || mode == 1)) ? new FluidTankNTM[]{tankNew} : new FluidTankNTM[0];
     }
 
     @Override

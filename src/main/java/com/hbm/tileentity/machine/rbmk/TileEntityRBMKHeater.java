@@ -17,6 +17,7 @@ import com.hbm.inventory.fluid.trait.FT_Heatable;
 import com.hbm.inventory.gui.GUIRBMKHeater;
 import com.hbm.lib.DirPos;
 import com.hbm.lib.Library;
+import com.hbm.module.portmanager.ModulePortManFluidAdaptive;
 import com.hbm.tileentity.IConnectionAnchors;
 import com.hbm.tileentity.IGUIProvider;
 import com.hbm.tileentity.machine.rbmk.RBMKColumn.ColumnType;
@@ -46,11 +47,13 @@ public class TileEntityRBMKHeater extends TileEntityRBMKSlottedBase implements I
 
 	public FluidTankNTM feed;
 	public FluidTankNTM steam;
+	protected final ModulePortManFluidAdaptive ports;
 	
 	public TileEntityRBMKHeater() {
 		super(1);
 		this.feed = new FluidTankNTM(Fluids.COOLANT, 16_000).withOwner(this);
 		this.steam = new FluidTankNTM(Fluids.COOLANT_HOT, 16_000).withOwner(this);
+		this.ports = registerPortManager(new ModulePortManFluidAdaptive(this).setInputTanks(feed).setOutputTanks(steam));
 	}
 
 	@Override
@@ -94,10 +97,7 @@ public class TileEntityRBMKHeater extends TileEntityRBMKSlottedBase implements I
 				steam.setTankType(Fluids.NONE);
 			}
 
-			this.trySubscribe(feed.getTankType(), world, pos.getX(), pos.getY() - 1, pos.getZ(), Library.NEG_Y);
-			for(DirPos pos : getConPos()) {
-				if(this.steam.getFill() > 0) this.tryProvide(steam, world, pos.getPos().getX(), pos.getPos().getY(), pos.getPos().getZ(), pos.getDir());
-			}
+			ports.update(getLoaderPorts());
 		}
 		
 		super.update();

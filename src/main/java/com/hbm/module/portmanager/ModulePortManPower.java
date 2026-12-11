@@ -8,7 +8,7 @@ import com.hbm.tileentity.TilePort;
 import com.hbm.tileentity.TilePort.PortDef;
 
 /** Fixed-shape power ports, adapted from HbmMods X5846 (hbm). */
-public class ModulePortManPower {
+public class ModulePortManPower implements IPortManager {
     protected final TileEntityLoadedBase owner;
     protected PortDef[] portReference;
     public TilePort[] powerPorts;
@@ -18,11 +18,13 @@ public class ModulePortManPower {
     public ModulePortManPower(TileEntityLoadedBase owner) { this.owner = owner; }
     public ModulePortManPower onlyInput() { input = true; output = false; return this; }
     public ModulePortManPower onlyOutput() { input = false; output = true; return this; }
+    @Override
     public void destroy() {
+        if (owner.getWorld() == null || owner.getWorld().isRemote) return;
         if (powerPorts != null) for (TilePort port : powerPorts) port.disableIfPresent(owner.getWorld());
     }
     public void update(PortDef[] ports) {
-        if (owner.getWorld().isRemote) return;
+        if (owner.getWorld() == null || owner.getWorld().isRemote) return;
         if (portReference != ports) {
             destroy();
             portReference = ports;

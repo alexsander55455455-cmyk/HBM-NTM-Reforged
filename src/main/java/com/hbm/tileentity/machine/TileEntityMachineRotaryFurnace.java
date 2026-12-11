@@ -23,12 +23,14 @@ import com.hbm.lib.DirPos;
 import com.hbm.lib.ForgeDirection;
 import com.hbm.lib.Library;
 import com.hbm.main.MainRegistry;
+import com.hbm.module.portmanager.ModulePortManFluidAdaptive;
 import com.hbm.modules.ModuleBurnTime;
 import com.hbm.packet.toclient.AuxParticlePacketNT;
 import com.hbm.tileentity.IConfigurableMachine;
 import com.hbm.tileentity.IConnectionAnchors;
 import com.hbm.tileentity.IFluidCopiable;
 import com.hbm.tileentity.IGUIProvider;
+import com.hbm.tileentity.TilePort.PortDef;
 import com.hbm.util.CrucibleUtil;
 import com.hbm.util.MutableVec3d;
 import io.netty.buffer.ByteBuf;
@@ -68,6 +70,12 @@ public class TileEntityMachineRotaryFurnace extends TileEntityMachinePolluting i
     public int anim;
     public int lastAnim;
 
+    protected final ModulePortManFluidAdaptive moduleSteamPorts;
+    protected final ModulePortManFluidAdaptive moduleFluidPorts;
+    protected PortDef[] steamPortDef;
+    protected PortDef[] fluidPortDef;
+    protected PortDef[] smokePortDef;
+
     /**
      * Given this has no heat, the heat mod instead affects the progress per fuel *
      */
@@ -86,6 +94,29 @@ public class TileEntityMachineRotaryFurnace extends TileEntityMachinePolluting i
         tanks[0] = new FluidTankNTM(Fluids.NONE, 16_000).withOwner(this);
         tanks[1] = new FluidTankNTM(Fluids.STEAM, 12_000).withOwner(this);
         tanks[2] = new FluidTankNTM(Fluids.SPENTSTEAM, 120).withOwner(this);
+        moduleSteamPorts = registerPortManager(new ModulePortManFluidAdaptive(this).setInputTanks(tanks[1]).setOutputTanks(tanks[2]));
+        moduleFluidPorts = registerPortManager(new ModulePortManFluidAdaptive(this).setInputTanks(tanks[0]));
+    }
+
+    public PortDef[] getSteamPorts() {
+        if (steamPortDef == null) steamPortDef = PortDef.fromDirPos(getSteamPos());
+        return steamPortDef;
+    }
+
+    public PortDef[] getFluidPorts() {
+        if (fluidPortDef == null) fluidPortDef = PortDef.fromDirPos(getFluidPos());
+        return fluidPortDef;
+    }
+
+    public PortDef[] getSmokePorts() {
+        if (smokePortDef == null) {
+            ForgeDirection dir = ForgeDirection.getOrientation(this.getBlockMetadata() - 10);
+            ForgeDirection rot = dir.getRotation(ForgeDirection.DOWN);
+            smokePortDef = new PortDef[] {
+                    PortDef.make(pos.getX() + rot.offsetX, pos.getY() + 4, pos.getZ() + rot.offsetZ, Library.POS_Y)
+            };
+        }
+        return smokePortDef;
     }
 
     @Override
@@ -103,20 +134,9 @@ public class TileEntityMachineRotaryFurnace extends TileEntityMachinePolluting i
 
             tanks[0].setType(3, inventory);
 
-            for (DirPos dirPos : getSteamPos()) {
-                this.trySubscribe(tanks[1].getTankType(), world, dirPos.getPos().getX(), dirPos.getPos().getY(), dirPos.getPos().getZ(),
-                        dirPos.getDir());
-                if (tanks[2].getFill() > 0)
-                    this.sendFluid(tanks[2], world, dirPos.getPos().getX(), dirPos.getPos().getY(), dirPos.getPos().getZ(), dirPos.getDir());
-            }
-            if (tanks[0].getTankType() != Fluids.NONE)
-                for (DirPos dirPos : getFluidPos()) {
-                    this.trySubscribe(tanks[0].getTankType(), world, dirPos.getPos().getX(), dirPos.getPos().getY(), dirPos.getPos().getZ(),
-                            dirPos.getDir());
-                }
-
-            if (smoke.getFill() > 0)
-                this.sendFluid(smoke, world, pos.getX() + rot.offsetX, pos.getY() + 5, pos.getZ() + rot.offsetZ, Library.POS_Y);
+            moduleSteamPorts.update(getSteamPorts());
+            moduleFluidPorts.update(getFluidPorts());
+            moduleSmokePorts.update(getSmokePorts());
 
             if (this.output != null) {
 

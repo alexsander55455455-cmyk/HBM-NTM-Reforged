@@ -8,6 +8,7 @@ import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.inventory.fluid.trait.FT_Polluting;
 import com.hbm.inventory.fluid.trait.FluidTrait;
 import com.hbm.lib.ForgeDirection;
+import com.hbm.module.portmanager.ModulePortManFluidAdaptive;
 import com.hbm.tileentity.TileEntityMachineBase;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.nbt.NBTTagCompound;
@@ -23,12 +24,14 @@ public abstract class TileEntityMachinePolluting extends TileEntityMachineBase i
     public FluidTankNTM smoke;
     public FluidTankNTM smoke_leaded;
     public FluidTankNTM smoke_poison;
+    protected final ModulePortManFluidAdaptive moduleSmokePorts;
 
     public TileEntityMachinePolluting(int scount, int buffer, boolean enableFluidWrapper, boolean enableEnergyWrapper){
         super(scount, enableFluidWrapper, enableEnergyWrapper);
         smoke = new FluidTankNTM(Fluids.SMOKE, buffer).withOwner(this);
         smoke_leaded = new FluidTankNTM(Fluids.SMOKE_LEADED, buffer).withOwner(this);
         smoke_poison = new FluidTankNTM(Fluids.SMOKE_POISON, buffer).withOwner(this);
+        moduleSmokePorts = registerPortManager(new ModulePortManFluidAdaptive(this).setOutputTanks(smoke, smoke_leaded, smoke_poison));
     }
 
     @Deprecated

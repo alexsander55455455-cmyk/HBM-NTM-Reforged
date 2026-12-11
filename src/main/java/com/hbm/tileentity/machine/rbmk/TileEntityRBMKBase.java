@@ -17,11 +17,13 @@ import com.hbm.inventory.control_panel.types.DataValueFloat;
 import com.hbm.inventory.control_panel.IControllable;
 import com.hbm.lib.ForgeDirection;
 import com.hbm.lib.HBMSoundHandler;
+import com.hbm.lib.Library;
 import com.hbm.main.AdvancementManager;
 import com.hbm.main.MainRegistry;
 import com.hbm.packet.toclient.AuxParticlePacketNT;
 import com.hbm.tileentity.IOverpressurable;
 import com.hbm.tileentity.TileEntityLoadedBase;
+import com.hbm.tileentity.TilePort.PortDef;
 import com.hbm.tileentity.machine.rbmk.RBMKColumn.ColumnType;
 import com.hbm.util.I18nUtil;
 import io.netty.buffer.ByteBuf;
@@ -706,5 +708,60 @@ public abstract class TileEntityRBMKBase extends TileEntityLoadedBase implements
 	@Override
 	public World getControlWorld() {
 		return getWorld();
+	}
+
+	protected int cachedPortColumnHeight = -1;
+	protected PortDef[] portShapeNoLoader;
+	protected PortDef[] portShapeCloseLoader;
+	protected PortDef[] portShapeClassicLoader;
+
+	private void checkPortColumnHeight() {
+		int h = RBMKDials.getColumnHeight(world);
+		if (cachedPortColumnHeight != h) {
+			cachedPortColumnHeight = h;
+			portShapeNoLoader = null;
+			portShapeCloseLoader = null;
+			portShapeClassicLoader = null;
+		}
+	}
+
+	public PortDef[] getPortsNoLoader() {
+		checkPortColumnHeight();
+		if (portShapeNoLoader == null) {
+			portShapeNoLoader = new PortDef[] {
+					PortDef.make(pos.getX(), pos.getY() + cachedPortColumnHeight, pos.getZ(), Library.POS_Y),
+					PortDef.make(pos.getX(), pos.getY(), pos.getZ(), Library.NEG_Y),
+			};
+		}
+		return portShapeNoLoader;
+	}
+
+	public PortDef[] getPortsCloseLoader() {
+		checkPortColumnHeight();
+		if (portShapeCloseLoader == null) {
+			portShapeCloseLoader = new PortDef[] {
+					PortDef.make(pos.getX(), pos.getY() + cachedPortColumnHeight, pos.getZ(), Library.POS_Y),
+					PortDef.make(pos.getX(), pos.getY() - 1, pos.getZ(), ForgeDirection.VALID_DIRECTIONS),
+			};
+		}
+		return portShapeCloseLoader;
+	}
+
+	public PortDef[] getPortsClassicLoader() {
+		checkPortColumnHeight();
+		if (portShapeClassicLoader == null) {
+			portShapeClassicLoader = new PortDef[] {
+					PortDef.make(pos.getX(), pos.getY() + cachedPortColumnHeight, pos.getZ(), Library.POS_Y),
+					PortDef.make(pos.getX(), pos.getY(), pos.getZ(), Library.NEG_Y),
+					PortDef.make(pos.getX(), pos.getY() - 2, pos.getZ(), ForgeDirection.VALID_DIRECTIONS),
+			};
+		}
+		return portShapeClassicLoader;
+	}
+
+	protected PortDef[] getLoaderPorts() {
+		if (world.getBlockState(pos.down(2)).getBlock() == ModBlocks.rbmk_loader) return getPortsClassicLoader();
+		if (world.getBlockState(pos.down(1)).getBlock() == ModBlocks.rbmk_loader) return getPortsCloseLoader();
+		return getPortsNoLoader();
 	}
 }

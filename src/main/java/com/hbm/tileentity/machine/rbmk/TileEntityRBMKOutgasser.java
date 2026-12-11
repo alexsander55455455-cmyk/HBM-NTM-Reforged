@@ -18,6 +18,7 @@ import com.hbm.inventory.gui.GUIRBMKOutgasser;
 import com.hbm.inventory.recipes.OutgasserRecipes;
 import com.hbm.lib.DirPos;
 import com.hbm.lib.Library;
+import com.hbm.module.portmanager.ModulePortManFluidAdaptive;
 import com.hbm.tileentity.IConnectionAnchors;
 import com.hbm.tileentity.IGUIProvider;
 import com.hbm.tileentity.machine.rbmk.RBMKColumn.ColumnType;
@@ -53,10 +54,12 @@ public class TileEntityRBMKOutgasser extends TileEntityRBMKSlottedBase implement
 	public double lastUsedFlux = 0;
 	private long lastFluxTick = -1;
 	private ItemStack previousStack = ItemStack.EMPTY;
+	protected final ModulePortManFluidAdaptive ports;
 
 	public TileEntityRBMKOutgasser() {
 		super(2);
 		gas = new FluidTankNTM(Fluids.TRITIUM, 64000).withOwner(this);
+		ports = registerPortManager(new ModulePortManFluidAdaptive(this).setOutputTanks(gas));
 	}
 
 	@Override
@@ -76,9 +79,7 @@ public class TileEntityRBMKOutgasser extends TileEntityRBMKSlottedBase implement
 				this.progress = 0;
 			}
 
-			for(DirPos pos : getConPos()) {
-				if(this.gas.getFill() > 0) this.sendFluid(gas, world, pos.getPos().getX(), pos.getPos().getY(), pos.getPos().getZ(), pos.getDir());
-			}
+			ports.update(getLoaderPorts());
 			previousStack = inventory.getStackInSlot(0).copy();
 		}
 		

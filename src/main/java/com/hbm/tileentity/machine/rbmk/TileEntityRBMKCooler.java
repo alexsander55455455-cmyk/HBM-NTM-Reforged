@@ -11,6 +11,7 @@ import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.lib.DirPos;
 import com.hbm.lib.Library;
+import com.hbm.module.portmanager.ModulePortManFluidAdaptive;
 import com.hbm.tileentity.machine.rbmk.RBMKColumn.ColumnType;
 import com.hbm.util.Compat;
 import io.netty.buffer.ByteBuf;
@@ -32,12 +33,14 @@ public class TileEntityRBMKCooler extends TileEntityRBMKBase implements IFluidSt
 	public int lastCooled;
 	private final FluidTankNTM[] tanks;
 	protected TileEntityRBMKBase[] neighborCache = new TileEntityRBMKBase[25];
+	protected final ModulePortManFluidAdaptive ports;
 
 	public TileEntityRBMKCooler() {
 		super();
 		tanks = new FluidTankNTM[2];
 		tanks[0] = new FluidTankNTM(Fluids.PERFLUOROMETHYL_COLD, 4_000).withOwner(this);
 		tanks[1] = new FluidTankNTM(Fluids.PERFLUOROMETHYL, 4_000).withOwner(this);
+		ports = registerPortManager(new ModulePortManFluidAdaptive(this).setInputTanks(tanks[0]).setOutputTanks(tanks[1]));
 	}
 
 	public void getDiagData(NBTTagCompound nbt) {
@@ -90,11 +93,7 @@ public class TileEntityRBMKCooler extends TileEntityRBMKBase implements IFluidSt
 				lastCooled = 0;
 			}
 
-			trySubscribe(tanks[0].getTankType(), world, pos.getX(), pos.getY() - 1, pos.getZ(), Library.NEG_Y);
-
-			if(tanks[1].getFill() > 0) for(DirPos pos : getOutputPos()) {
-				tryProvide(tanks[1], world, pos);
-			}
+			ports.update(getLoaderPorts());
 
 		}
 

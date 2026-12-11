@@ -1,7 +1,7 @@
 package com.hbm.tileentity.network;
 
 import com.hbm.api.fluidmk2.FluidNode;
-import com.hbm.api.fluidmk2.IFluidPipeMK2;
+import com.hbm.api.fluidmk2.IFluidPipeSingle;
 import com.hbm.blocks.network.IBlockFluidDuct;
 import com.hbm.capability.HbmCapability;
 import com.hbm.handler.HbmKeybinds;
@@ -29,7 +29,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
 
 @AutoRegister
-public class TileEntityPipeBaseNT extends TileEntityLoadedBase implements IFluidPipeMK2, IFluidCopiable, ITickable, ICachedPipeConnections {
+public class TileEntityPipeBaseNT extends TileEntityLoadedBase implements IFluidPipeSingle, IFluidCopiable, ITickable, ICachedPipeConnections {
 
     protected FluidNode node;
     protected FluidType type = Fluids.NONE;
