@@ -237,6 +237,7 @@ public class TileMappings {
         put(com.hbm.blocks.machine.BlockVendingMachine.TileEntityVendingMachine.class, "tileentity_vending_machine");
         put(TileEntityStorageDrum.class, "tileentity_waste_storage_drum");
         put(TileEntityMachineBAT9000.class, "tileentity_bat9000");
+        put(TileEntityMachineBigAssTank.class, "tileentity_bigasstank");
         put(TileEntityMachineOrbus.class, "tileentity_orbus");
         put(TileEntityMachineUUCreator.class, "tileentity_uu_creator");
 //        put(TileEntityGlpyhidSpawner.class, "tileentity_glyphid_spawner");

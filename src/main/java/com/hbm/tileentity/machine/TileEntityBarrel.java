@@ -403,7 +403,7 @@ public class TileEntityBarrel extends TileEntityMachineBase implements ITickable
     public void readNBT(NBTTagCompound nbt) {
         NBTTagCompound data = nbt.getCompoundTag(NBT_PERSISTENT_KEY);
         this.tankNew.readFromNBT(data, "tank");
-        this.mode = data.getShort("nbt");
+        this.mode = data.hasKey("mode") ? data.getShort("mode") : data.getShort("nbt");
     }
 
     @Override
