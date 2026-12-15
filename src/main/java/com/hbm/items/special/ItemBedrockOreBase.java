@@ -60,6 +60,9 @@ public class ItemBedrockOreBase extends Item {
         if(level == null) level = new NoiseGeneratorPerlin(new Random(2114043), 4);
         if(ores[type.ordinal()] == null) ores[type.ordinal()] = new NoiseGeneratorPerlin(new Random(2082127 + type.ordinal()), 4);
 
+        x = ((x >> 4) << 4) + 8;
+        z = ((z >> 4) << 4) + 8;
+
         double scale = 0.01D;
 
         return MathHelper.clamp(Math.abs(level.getValue(x * scale, z * scale) * ores[type.ordinal()].getValue(x * scale, z * scale)) * 0.05, 0.0, 2.0);

@@ -40,6 +40,8 @@ public class StructureConfig {
     public static int lighthouseSpawnWeight = 4;
     public static int oilRigSpawnWeight = 5;
     public static int broadcastingTowerSpawnWeight = 25;
+    public static int waterPumpSpawnWeight = 15;
+    public static int deadDishSmallSpawnWeight = 15;
     public static int beachedPatrolSpawnWeight = 15;
     public static int vertibirdSpawnWeight = 6;
     public static int vertibirdCrashedSpawnWeight = 10;
@@ -48,6 +50,7 @@ public class StructureConfig {
     public static int radioSpawnWeight = 30;
     public static int forestChemSpawnWeight = 30;
     public static int forestPostSpawnWeight = 30;
+    public static int towerBaseSpawnWeight = 30;
 
     public static int spireSpawnWeight = 2;
     public static int craneSpawnWeight = 20;
@@ -58,6 +61,10 @@ public class StructureConfig {
     public static int aircraftCarrierSpawnWeight = 3;
 
     public static int meteorDungeonSpawnWeight = 1;
+    public static int falloutShelterHouseSpawnWeight = 15;
+    public static int abandonedArcticStationSpawnWeight = 5;
+    public static int militaryBaseSpawnWeight = 1;
+    public static int submarineSpawnWeight = 2;
     
     // --- Null weights
     public static int plainsNullWeight = 4;
@@ -116,6 +123,13 @@ public class StructureConfig {
         craneSpawnWeight = CommonConfig.createConfigInt(config, CommonConfig.CATEGORY_STRUCTURES, "15.39_craneSpawnWeight", "Spawn weight for crane structure.", 20);
         broadcastingTowerSpawnWeight = CommonConfig.createConfigInt(config, CommonConfig.CATEGORY_STRUCTURES, "15.40_broadcastingTowerSpawnWeight", "Spawn weight for broadcasting tower structure.", 25);
         meteorDungeonSpawnWeight = CommonConfig.createConfigInt(config, CommonConfig.CATEGORY_STRUCTURES, "15.41_meteorDungeonSpawnWeight", "Spawn weight for meteor dungeons.", 1);
+        towerBaseSpawnWeight = CommonConfig.createConfigInt(config, CommonConfig.CATEGORY_STRUCTURES, "15.42_towerBaseSpawnWeight", "Spawn weight for tower base.", 30);
+        waterPumpSpawnWeight = CommonConfig.createConfigInt(config, CommonConfig.CATEGORY_STRUCTURES, "15.43_waterPumpSpawnWeight", "Spawn weight for water pump structure.", 15);
+        deadDishSmallSpawnWeight = CommonConfig.createConfigInt(config, CommonConfig.CATEGORY_STRUCTURES, "15.44_deadDishSmallSpawnWeight", "Spawn weight for dead dish small structure.", 15);
+        falloutShelterHouseSpawnWeight = CommonConfig.createConfigInt(config, CommonConfig.CATEGORY_STRUCTURES, "15.45_falloutShelterHouseSpawnWeight", "Spawn weight for fallout shelter house.", 15);
+        abandonedArcticStationSpawnWeight = CommonConfig.createConfigInt(config, CommonConfig.CATEGORY_STRUCTURES, "15.46_abandonedArcticStationSpawnWeight", "Spawn weight for abandoned arctic station.", 5);
+        militaryBaseSpawnWeight = CommonConfig.createConfigInt(config, CommonConfig.CATEGORY_STRUCTURES, "15.47_militaryBaseSpawnWeight", "Spawn weight for military base.", 1);
+        submarineSpawnWeight = CommonConfig.createConfigInt(config, CommonConfig.CATEGORY_STRUCTURES, "15.48_submarineSpawnWeight", "Spawn weight for submarine.", 2);
         
         structureMinChunks = CommonConfig.setDef(structureMinChunks, 4);
         structureMaxChunks = CommonConfig.setDef(structureMaxChunks, 12);

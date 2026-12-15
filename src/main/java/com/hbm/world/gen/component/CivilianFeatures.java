@@ -14,6 +14,7 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemDoor;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -290,9 +291,10 @@ public class CivilianFeatures {
 				this.hasPlacedLoot[1] = true;
 			}
 			this.setBlockState(world, ModBlocks.bobblehead.getStateFromMeta(rand.nextInt(16)), 15 - 5, 1, 4, box);
-			TileEntityBobble bobble = (TileEntityBobble) world.getTileEntity(new BlockPos(this.getXWithOffset(15 - 5, 4), this.getYWithOffset(1), this.getZWithOffset(15 - 5, 4)));
+			TileEntity tile = world.getTileEntity(new BlockPos(this.getXWithOffset(15 - 5, 4), this.getYWithOffset(1), this.getZWithOffset(15 - 5, 4)));
 
-			if(bobble != null) {
+			if(tile instanceof TileEntityBobble) {
+				TileEntityBobble bobble = (TileEntityBobble) tile;
 				bobble.type = BobbleType.VALUES[rand.nextInt(BobbleType.VALUES.length - 1) + 1];
 				bobble.markDirty();
 			}

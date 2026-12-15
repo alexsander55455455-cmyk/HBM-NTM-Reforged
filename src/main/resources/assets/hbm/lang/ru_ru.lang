@@ -735,6 +735,7 @@ chat.surveyscanner.bedrock=Найдена бедроковая руда для: 
 chat.surveyscanner.coltan=Найден колтан!
 chat.surveyscanner.depth=Найден глубинный камень!
 chat.surveyscanner.oil=Найдена нефть!
+chat.surveyscanner.bedrock_oil=Найдена бедроковая нефть!
 chat.surveyscanner.schist=Найден сланец!
 chat.telelink.linked=§a[ТелеЛинк] Телепортер был успешно привязан к координатам [%s, %s, %s]
 chat.telelink.set=§a[ТелеЛинк] Установлены координаты цели на [%s, %s, %s]

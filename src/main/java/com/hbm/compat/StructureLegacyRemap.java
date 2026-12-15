@@ -65,6 +65,9 @@ public final class StructureLegacyRemap {
         SUBSTITUTIONS.put(Tags.MODID + ":rail_narrow", "minecraft:rail");
         SUBSTITUTIONS.put(Tags.MODID + ":ff_fludi_duct_mk2", Tags.MODID + ":ff_fluid_duct_mk2");
         SUBSTITUTIONS.put(Tags.MODID + ":turret_ciws", Tags.MODID + ":turret_cwis");
+        SUBSTITUTIONS.put(Tags.MODID + ":hev_battery", Tags.MODID + ":hev_battery_block");
+        SUBSTITUTIONS.put(Tags.MODID + ":asphalt_stairs", Tags.MODID + ":concrete_smooth_stairs");
+        SUBSTITUTIONS.put(Tags.MODID + ":wood_structure", "minecraft:planks");
 
         for (EnumDyeColor color : EnumDyeColor.values()) {
             String dye = color.getName();

@@ -79,6 +79,7 @@ public class ItemOreDensityScanner extends Item {
         if(density <= 0.1) return TextFormatting.DARK_RED;
         if(density <= 0.35) return TextFormatting.RED;
         if(density <= 0.75) return TextFormatting.GOLD;
+        if(density > 2) return TextFormatting.LIGHT_PURPLE;
         if(density >= 1.9) return TextFormatting.AQUA;
         if(density >= 1.65) return TextFormatting.BLUE;
         if(density >= 1.25) return TextFormatting.GREEN;

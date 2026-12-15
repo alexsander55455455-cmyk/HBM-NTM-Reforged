@@ -85,6 +85,7 @@ public class NBTStructure {
 			name = resource.getPath();
 			loadStructure(stream);
 		} else {
+			name = resource.getPath();
 			MainRegistry.logger.error("NBT Structure not found: " + resource.getPath());
 		}
 	}
@@ -289,6 +290,11 @@ public class NBTStructure {
 
 			// GET SIZE (for offsetting to center)
 			size = parsePos(data.getTagList("size", NBT.TAG_INT));
+			if (size == null || size.x <= 0 || size.y <= 0 || size.z <= 0) {
+				if (MainRegistry.logger != null) MainRegistry.logger.error("Invalid NBT Structure size in {}: {}", name, size);
+				size = null;
+				return;
+			}
 
 			// PARSE BLOCK PALETTE
 			NBTTagList paletteList = data.getTagList("palette", NBT.TAG_COMPOUND);
@@ -343,6 +349,14 @@ public class NBTStructure {
 				NBTTagCompound block = blockData.getCompoundTagAt(i);
 				int state = block.getInteger("state");
 				ThreeInts pos = parsePos(block.getTagList("pos", NBT.TAG_INT));
+				if (pos == null || pos.x < 0 || pos.y < 0 || pos.z < 0 || pos.x >= size.x || pos.y >= size.y || pos.z >= size.z) {
+					if (MainRegistry.logger != null) MainRegistry.logger.warn("Skipping out-of-bounds block in NBT Structure {}: pos={} size={}", name, pos, size);
+					continue;
+				}
+				if (state < 0 || state >= palette.length) {
+					if (MainRegistry.logger != null) MainRegistry.logger.warn("Skipping invalid palette index {} in NBT Structure {} (palette size {})", state, name, palette.length);
+					continue;
+				}
 
 				BlockState blockState = new BlockState(palette[state]);
 
@@ -617,6 +631,7 @@ public class NBTStructure {
 
 	// What a fucken mess, why even implement the IntArray NBT if ye aint gonna use it Moe Yang?
 	private ThreeInts parsePos(NBTTagList pos) {
+		if (pos == null || pos.tagCount() < 3) return null;
 		int x = pos.getIntAt(0);
 		int y = pos.getIntAt(1);
 		int z = pos.getIntAt(2);
@@ -854,11 +869,13 @@ public class NBTStructure {
             this.piece = piece;
             this.minHeight = spawn.minHeight;
             this.maxHeight = spawn.maxHeight;
+            ThreeInts dim = (piece != null && piece.structure != null && piece.structure.size != null)
+                    ? piece.structure.size : new ThreeInts(1, 1, 1);
             this.boundingBox = switch (coordBaseMode) {
                 case 1, 3 ->
-                        new StructureBoundingBox(x, y, z, x + piece.structure.size.z - 1, y + piece.structure.size.y - 1, z + piece.structure.size.x - 1);
+                        new StructureBoundingBox(x, y, z, x + dim.z - 1, y + dim.y - 1, z + dim.x - 1);
                 default ->
-                        new StructureBoundingBox(x, y, z, x + piece.structure.size.x - 1, y + piece.structure.size.y - 1, z + piece.structure.size.z - 1);
+                        new StructureBoundingBox(x, y, z, x + dim.x - 1, y + dim.y - 1, z + dim.z - 1);
             };
         }
 
@@ -1052,6 +1069,10 @@ public class NBTStructure {
 			int z = chunkZ << 4;
 
 			JigsawPiece startPiece = spawn.structure != null ? spawn.structure : spawn.pools.get(spawn.startPool).get(rand);
+			if (startPiece == null || startPiece.structure == null || startPiece.structure.size == null) {
+				if (MainRegistry.logger != null) MainRegistry.logger.error("Skipping unloaded NBT structure {} at chunk {}, {}", spawn.name, chunkX, chunkZ);
+				return;
+			}
 
 			Component startComponent = new Component(spawn, startPiece, rand, x, z);
 			startComponent.parent = this;
@@ -1336,10 +1357,14 @@ public class NBTStructure {
         }
 
 		public void generateStructures(World world, Random rand, IChunkProvider chunkProvider, int chunkX, int chunkZ) {
-			ChunkPrimer primer = new ChunkPrimer();
+			try {
+				ChunkPrimer primer = new ChunkPrimer();
 
-			this.generate(world, chunkX, chunkZ, primer);
-			this.generateStructure(world, rand, new ChunkPos(chunkX, chunkZ));
+				this.generate(world, chunkX, chunkZ, primer);
+				this.generateStructure(world, rand, new ChunkPos(chunkX, chunkZ));
+			} catch (Exception t) {
+				MainRegistry.logger.error("NTM structure gen failed at chunk {}, {} ({}) - chunk generates without it", chunkX, chunkZ, nextSpawn != null ? nextSpawn.name : "unknown", t);
+			}
 		}
 
 		@Override

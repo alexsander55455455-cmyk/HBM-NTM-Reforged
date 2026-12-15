@@ -504,9 +504,10 @@ abstract public class Component extends StructureComponent {
 		BlockPos pos = new BlockPos(posX, posY, posZ);
 
 		setBlockState(world, ModBlocks.bobblehead.getStateFromMeta(rand.nextInt(16)), featureX, featureY, featureZ, box);
-		TileEntityBobble bobble = (TileEntityBobble) world.getTileEntity(pos);
+		TileEntity tile = world.getTileEntity(pos);
 
-		if(bobble != null) {
+		if(tile instanceof TileEntityBobble) {
+			TileEntityBobble bobble = (TileEntityBobble) tile;
 			bobble.type = BobbleType.VALUES[rand.nextInt(BobbleType.VALUES.length - 1) + 1];
 			bobble.markDirty();
 		}

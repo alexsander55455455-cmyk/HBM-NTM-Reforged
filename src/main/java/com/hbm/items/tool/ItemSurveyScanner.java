@@ -2,13 +2,17 @@ package com.hbm.items.tool;
 
 import com.hbm.blocks.ModBlocks;
 import com.hbm.blocks.generic.BlockBedrockOreTE;
+import com.hbm.handler.threading.PacketThreading;
 import com.hbm.items.ModItems;
 import com.hbm.lib.HBMSoundHandler;
 import com.hbm.lib.Library;
+import com.hbm.packet.toclient.AuxParticlePacketNT;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
@@ -37,6 +41,7 @@ public class ItemSurveyScanner extends Item {
 			int z = playerPos.getZ();
 
 			boolean hasOil = false;
+			boolean hasBedrockOil = false;
 			boolean hasColtan = false;
 			boolean hasDepth = false;
 			boolean hasSchist = false;
@@ -56,12 +61,44 @@ public class ItemSurveyScanner extends Item {
 						else if (block == ModBlocks.stone_depth_nether) hasDepth = true;
 						else if (block == ModBlocks.stone_gneiss) hasSchist = true;
 						else if (block == ModBlocks.ore_australium) hasAussie = true;
+						else if (block == ModBlocks.ore_bedrock_oil) {
+							hasBedrockOil = true;
+
+							if (player instanceof EntityPlayerMP) {
+								NBTTagCompound data = new NBTTagCompound();
+								data.setString("type", "marker");
+								data.setInteger("color", 0x000000);
+								data.setInteger("expires", 15_000);
+								data.setDouble("dist", 300D);
+								data.setString("label", "Bedrock Oil");
+								PacketThreading.createSendToThreadedPacket(new AuxParticlePacketNT(data, x + a * 5, i, z + b * 5), (EntityPlayerMP) player);
+							}
+
+							break;
+						}
 					}
+				}
+			}
 
-					BlockPos bedrockPos = new BlockPos(x + a * 2, 0, z + b * 2);
-					Block bedrockBlock = world.getBlockState(bedrockPos).getBlock();
+			int cX = ((x >> 4) << 4) + 8;
+			int cZ = ((z >> 4) << 4) + 8;
 
-					if (bedrockBlock == ModBlocks.ore_bedrock_block) {
+			for (int i = -2; i <= 2; i++) {
+				for (int j = -2; j <= 2; j++) {
+					BlockPos bedrockPos = new BlockPos(cX + i, 0, cZ + j);
+					Block center = world.getBlockState(bedrockPos).getBlock();
+
+					if (center == ModBlocks.ore_bedrock_block) {
+						if (player instanceof EntityPlayerMP) {
+							NBTTagCompound data = new NBTTagCompound();
+							data.setString("type", "marker");
+							data.setInteger("color", 0xff0000);
+							data.setInteger("expires", 15_000);
+							data.setDouble("dist", 300D);
+							data.setString("label", "Bedrock Ore");
+							PacketThreading.createSendToThreadedPacket(new AuxParticlePacketNT(data, cX + i, 0, cZ + j), (EntityPlayerMP) player);
+						}
+
 						TileEntity te = world.getTileEntity(bedrockPos);
 						if (te instanceof BlockBedrockOreTE.TileEntityBedrockOre) {
 							tile = (BlockBedrockOreTE.TileEntityBedrockOre) te;
@@ -71,6 +108,7 @@ public class ItemSurveyScanner extends Item {
 			}
 
 			if (hasOil) player.sendMessage(new TextComponentTranslation("chat.surveyscanner.oil").setStyle(new Style().setColor(TextFormatting.BLACK)));
+			if (hasBedrockOil) player.sendMessage(new TextComponentTranslation("chat.surveyscanner.bedrock_oil").setStyle(new Style().setColor(TextFormatting.BLACK)));
 			if (hasColtan) player.sendMessage(new TextComponentTranslation("chat.surveyscanner.coltan").setStyle(new Style().setColor(TextFormatting.GOLD)));
 			if (hasDepth) player.sendMessage(new TextComponentTranslation("chat.surveyscanner.depth").setStyle(new Style().setColor(TextFormatting.GRAY)));
 			if (hasSchist) player.sendMessage(new TextComponentTranslation("chat.surveyscanner.schist").setStyle(new Style().setColor(TextFormatting.DARK_AQUA)));

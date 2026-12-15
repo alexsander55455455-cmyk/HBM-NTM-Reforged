@@ -735,6 +735,7 @@ chat.surveyscanner.bedrock=Found BEDROCK ORE for %s!
 chat.surveyscanner.coltan=Found COLTAN!
 chat.surveyscanner.depth=Found DEPTH ROCK!
 chat.surveyscanner.oil=Found OIL!
+chat.surveyscanner.bedrock_oil=Found BEDROCK OIL!
 chat.surveyscanner.schist=Found SCHIST!
 chat.telelink.linked=§a[TeleLink] Teleporter has been successfully linked to [%s, %s, %s]
 chat.telelink.set=§a[TeleLink] Set target coordinates to [%s, %s, %s]

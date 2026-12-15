@@ -120,6 +120,12 @@ public class NTMWorldGenerator implements IWorldGenerator {
 			spawnWeight = StructureConfig.dishSpawnWeight;
 		}});
 
+		NBTStructure.registerStructure(0, new SpawnCondition("water_pump") {{
+			canSpawn = biome -> BiomeDictionary.hasType(biome, Type.PLAINS) || BiomeDictionary.hasType(biome, Type.SWAMP);
+			structure = new JigsawPiece("water_pump", StructureManager.water_pump, -10);
+			spawnWeight = StructureConfig.waterPumpSpawnWeight;
+		}});
+
 		NBTStructure.registerStructure(0, new SpawnCondition("forestchem") {{
 			canSpawn = biome -> biome.getHeightVariation() <= 0.3F && !isInvalidBiome(biome);
 			structure = new JigsawPiece("forest_chem", StructureManager.forest_chem, -9);
@@ -153,6 +159,12 @@ public class NTMWorldGenerator implements IWorldGenerator {
 			canSpawn = biome -> BiomeDictionary.hasType(biome, Type.SANDY);
 			structure = new JigsawPiece("desert_shack_3", StructureManager.desert_shack_3, -5);
 			spawnWeight = StructureConfig.desertShack3SpawnWeight;
+		}});
+
+		NBTStructure.registerStructure(0, new SpawnCondition("dead_dish_small") {{
+			canSpawn = biome -> BiomeDictionary.hasType(biome, Type.SANDY);
+			structure = new JigsawPiece("dead_dish_small", StructureManager.dead_dish_small, -5);
+			spawnWeight = StructureConfig.deadDishSmallSpawnWeight;
 		}});
 
 		NBTStructure.registerStructure(0, new SpawnCondition("labolatory") {{
@@ -240,6 +252,36 @@ public class NTMWorldGenerator implements IWorldGenerator {
 			canSpawn = NTMWorldGenerator::isFlatBiome;
 			structure = new JigsawPiece("radio_house", StructureManager.radio_house, -6);
 			spawnWeight = StructureConfig.radioSpawnWeight;
+		}});
+
+		NBTStructure.registerStructure(0, new SpawnCondition("tower_base") {{
+			canSpawn = biome -> biome.getHeightVariation() <= 0.3F && !isInvalidBiome(biome) && !BiomeDictionary.hasType(biome, Type.SANDY);
+			structure = new JigsawPiece("tower_base", StructureManager.tower_base, -6);
+			spawnWeight = StructureConfig.towerBaseSpawnWeight;
+		}});
+
+		NBTStructure.registerStructure(0, new SpawnCondition("falloutshelter_house") {{
+			canSpawn = biome -> BiomeDictionary.hasType(biome, Type.PLAINS);
+			structure = new JigsawPiece("falloutshelter_house", StructureManager.falloutshelter_house, -8);
+			spawnWeight = StructureConfig.falloutShelterHouseSpawnWeight;
+		}});
+
+		NBTStructure.registerStructure(0, new SpawnCondition("abandoned_arcticstation") {{
+			canSpawn = biome -> BiomeDictionary.hasType(biome, Type.SNOWY);
+			structure = new JigsawPiece("abandoned_arcticstation", StructureManager.abandoned_arcticstation, 0);
+			spawnWeight = StructureConfig.abandonedArcticStationSpawnWeight;
+		}});
+
+		NBTStructure.registerStructure(0, new SpawnCondition("military_base") {{
+			canSpawn = biome -> BiomeDictionary.hasType(biome, Type.SNOWY);
+			structure = new JigsawPiece("military_base", StructureManager.military_base, -5);
+			spawnWeight = StructureConfig.militaryBaseSpawnWeight;
+		}});
+
+		NBTStructure.registerStructure(0, new SpawnCondition("submarine") {{
+			canSpawn = biome -> biome == Biomes.OCEAN || biome == Biomes.DEEP_OCEAN;
+			structure = new JigsawPiece("submarine", StructureManager.submarine, -10);
+			spawnWeight = StructureConfig.enableOceanStructures ? StructureConfig.submarineSpawnWeight : 0;
 		}});
 
 		NBTStructure.registerNullWeight(0, StructureConfig.plainsNullWeight, biome -> biome == Biomes.PLAINS);
