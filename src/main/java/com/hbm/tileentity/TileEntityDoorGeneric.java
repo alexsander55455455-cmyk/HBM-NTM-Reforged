@@ -315,24 +315,24 @@ public class TileEntityDoorGeneric extends TileEntityLockableBase implements ITi
             if (this.state == DoorState.CLOSED && newState == DoorState.OPENING) {
                 if (audio == null) {
                     audio = MainRegistry.proxy.getLoopedSoundStartStop(world, getDoorType().getOpenSoundLoop(), getDoorType().getOpenSoundStart(),
-                            getDoorType().getOpenSoundEnd(), SoundCategory.BLOCKS, pos.getX(), pos.getY(), pos.getZ(), getDoorType().getSoundVolume(), 1);
+                            getDoorType().getOpenSoundEnd(), SoundCategory.BLOCKS, pos.getX(), pos.getY(), pos.getZ(), getVolume(getDoorType().getSoundVolume()), 1);
                     audio.startSound();
                 }
                 if (audio2 == null && getDoorType().getSoundLoop2() != null) {
                     audio2 = MainRegistry.proxy.getLoopedSoundStartStop(world, getDoorType().getSoundLoop2(), null, null, SoundCategory.BLOCKS,
-                            pos.getX(), pos.getY(), pos.getZ(), getDoorType().getSoundVolume(), 1);
+                            pos.getX(), pos.getY(), pos.getZ(), getVolume(getDoorType().getSoundVolume()), 1);
                     audio2.startSound();
                 }
             }
             if (this.state == DoorState.OPEN && newState == DoorState.CLOSING) {
                 if (audio == null) {
                     audio = MainRegistry.proxy.getLoopedSoundStartStop(world, getDoorType().getCloseSoundLoop(), getDoorType().getCloseSoundStart(),
-                            getDoorType().getCloseSoundEnd(), SoundCategory.BLOCKS, pos.getX(), pos.getY(), pos.getZ(), getDoorType().getSoundVolume(), 1);
+                            getDoorType().getCloseSoundEnd(), SoundCategory.BLOCKS, pos.getX(), pos.getY(), pos.getZ(), getVolume(getDoorType().getSoundVolume()), 1);
                     audio.startSound();
                 }
                 if (audio2 == null && getDoorType().getSoundLoop2() != null) {
                     audio2 = MainRegistry.proxy.getLoopedSoundStartStop(world, getDoorType().getSoundLoop2(), null, null, SoundCategory.BLOCKS,
-                            pos.getX(), pos.getY(), pos.getZ(), getDoorType().getSoundVolume(), 1);
+                            pos.getX(), pos.getY(), pos.getZ(), getVolume(getDoorType().getSoundVolume()), 1);
                     audio2.startSound();
                 }
             }

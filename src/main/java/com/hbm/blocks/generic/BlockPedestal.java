@@ -5,6 +5,8 @@ import com.hbm.capability.HbmCapability;
 import com.hbm.interfaces.AutoRegister;
 import com.hbm.interfaces.IGunClickable;
 import com.hbm.inventory.recipes.PedestalRecipes;
+import com.hbm.items.ModItems;
+import com.hbm.items.armor.ItemModDefuser;
 import com.hbm.lib.ForgeDirection;
 import com.hbm.main.MainRegistry;
 import com.hbm.particle.helper.ExplosionSmallCreator;
@@ -14,6 +16,7 @@ import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.monster.EntityCreeper;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -23,6 +26,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumBlockRenderType;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
+import net.minecraft.util.ITickable;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockAccess;
@@ -221,8 +225,24 @@ public class BlockPedestal extends BlockContainer implements IGunClickable {
     }
 
     @AutoRegister
-    public static class TileEntityPedestal extends TileEntity {
+    public static class TileEntityPedestal extends TileEntity implements ITickable {
         public ItemStack item = ItemStack.EMPTY;
+
+        @Override
+        public void update() {
+            if (world != null && !world.isRemote && world.getTotalWorldTime() % 60 == 0
+                    && this.item != null && !this.item.isEmpty() && this.item.getItem() == ModItems.defuser_gold) {
+                defuseCreepers();
+            }
+        }
+
+        public void defuseCreepers() {
+            List<EntityCreeper> creepers = world.getEntitiesWithinAABB(EntityCreeper.class,
+                    new AxisAlignedBB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + 1, pos.getZ() + 1).grow(25, 25, 25));
+            for (EntityCreeper creeper : creepers) {
+                ItemModDefuser.defuse(creeper, null, false);
+            }
+        }
 
         @Override
         public @Nullable SPacketUpdateTileEntity getUpdatePacket() {

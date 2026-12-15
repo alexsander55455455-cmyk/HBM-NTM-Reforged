@@ -17,7 +17,10 @@ import com.hbm.items.ModItems;
 import com.hbm.items.machine.ItemMachineUpgrade;
 import com.hbm.items.machine.ItemMachineUpgrade.UpgradeType;
 import com.hbm.lib.DirPos;
+import com.hbm.lib.HBMSoundHandler;
 import com.hbm.lib.Library;
+import com.hbm.main.MainRegistry;
+import com.hbm.sound.AudioWrapper;
 import com.hbm.modules.machine.ModuleMachinePUREX;
 import com.hbm.tileentity.IConnectionAnchors;
 import com.hbm.tileentity.IGUIProvider;
@@ -34,6 +37,7 @@ import net.minecraft.inventory.Container;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.ITickable;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
@@ -59,6 +63,7 @@ public class TileEntityMachinePUREX extends TileEntityMachineBase implements ITi
     public boolean frame = false;
     public int anim;
     public int prevAnim;
+    private AudioWrapper audio;
 
     public ModuleMachinePUREX purexModule;
     public UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
@@ -139,7 +144,23 @@ public class TileEntityMachinePUREX extends TileEntityMachineBase implements ITi
         } else {
 
             this.prevAnim = this.anim;
-            if(this.didProcess) this.anim++;
+            if(this.didProcess) {
+                this.anim++;
+                if(audio == null) {
+                    audio = createAudioLoop();
+                    audio.startSound();
+                } else if(!audio.isPlaying()) {
+                    audio = rebootAudio(audio);
+                }
+                audio.keepAlive();
+                audio.updateVolume(this.getVolume(1F));
+                audio.updatePitch(0.75F);
+            } else {
+                if(audio != null) {
+                    audio.stopSound();
+                    audio = null;
+                }
+            }
 
             if(world.getTotalWorldTime() % 20 == 0) {
                 BlockPos upFive = pos.up(5);
@@ -147,6 +168,23 @@ public class TileEntityMachinePUREX extends TileEntityMachineBase implements ITi
                 frame = !state.getBlock().isAir(state, world, upFive);
             }
         }
+    }
+
+    @Override
+    public AudioWrapper createAudioLoop() {
+        return MainRegistry.proxy.getLoopedSound(HBMSoundHandler.chemicalPlant, SoundCategory.BLOCKS, pos.getX(), pos.getY(), pos.getZ(), 1F, 15F, 0.75F, 15);
+    }
+
+    @Override
+    public void onChunkUnload() {
+        super.onChunkUnload();
+        if(audio != null) { audio.stopSound(); audio = null; }
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        if(audio != null) { audio.stopSound(); audio = null; }
     }
 
     public DirPos[] getConPos() {

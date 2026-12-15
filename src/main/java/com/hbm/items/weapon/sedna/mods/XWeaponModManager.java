@@ -114,7 +114,7 @@ public class XWeaponModManager {
 
         new WeaponModDefinition(GunFactory.EnumModSpecial.SPEEDLOADER).addMod(ModItems.gun_liberator, new WeaponModLiberatorSpeedloader(200));
         new WeaponModDefinition(GunFactory.EnumModSpecial.SILENCER).addMod(new Item[] {ModItems.gun_am180, ModItems.gun_uzi_sedna, ModItems.gun_uzi_akimbo, ModItems.gun_g3, ModItems.gun_amat, ModItems.gun_star_f}, new WeaponModSilencer(ID_SILENCER));
-        new WeaponModDefinition(GunFactory.EnumModSpecial.SCOPE).addMod(new Item[] {ModItems.gun_heavy_revolver, ModItems.gun_g3, ModItems.gun_mas36, ModItems.gun_charge_thrower}, new WeaponModScope(ID_SCOPE));
+        new WeaponModDefinition(GunFactory.EnumModSpecial.SCOPE).addMod(new Item[] {ModItems.gun_heavy_revolver, ModItems.gun_carbine, ModItems.gun_g3, ModItems.gun_mas36, ModItems.gun_charge_thrower}, new WeaponModScope(ID_SCOPE));
         new WeaponModDefinition(GunFactory.EnumModSpecial.SAW)
                 .addMod(new Item[] {ModItems.gun_maresleg, ModItems.gun_double_barrel}, new WeaponModSawedOff(ID_SAWED_OFF))
                 .addMod(ModItems.gun_panzerschreck_sedna, new WeaponModPanzerschreckSawedOff(ID_NO_SHIELD))

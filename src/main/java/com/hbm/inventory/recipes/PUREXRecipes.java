@@ -1,6 +1,7 @@
 package com.hbm.inventory.recipes;
 
 import com.hbm.blocks.ModBlocks;
+import com.hbm.inventory.OreDictManager;
 import com.hbm.inventory.RecipesCommon.ComparableStack;
 import com.hbm.inventory.RecipesCommon.OreDictStack;
 import com.hbm.inventory.fluid.FluidStack;
@@ -67,6 +68,18 @@ public class PUREXRecipes extends GenericRecipes<GenericRecipe> {
                         new OreDictStack(ZR.billet(), 3))
                 .inputFluids(new FluidStack(Fluids.NITRIC_ACID, 1000), new FluidStack(Fluids.HYDROGEN, 4000))
                 .outputItems(new ItemStack(ModItems.billet_uzh, 4)));
+
+        this.register(new GenericRecipe("purex.flashgold").setup(600, 1_000)
+                .inputItems(new OreDictStack(OreDictManager.AU198.billet()),
+                        new ComparableStack(ModItems.pellet_charged))
+                .inputFluids(new FluidStack(Fluids.AMAT, 1_000))
+                .outputItems(new ItemStack(ModItems.billet_balefire_gold, 2)));
+
+        this.register(new GenericRecipe("purex.flashlead").setup(600, 1_000)
+                .inputItems(new OreDictStack(OreDictManager.PB209.billet()),
+                        new ComparableStack(ModItems.billet_balefire_gold))
+                .inputFluids(new FluidStack(Fluids.AMAT, 1_000))
+                .outputItems(new ItemStack(ModItems.billet_flashlead, 1)));
 
         //CP-1
         String autoPile = "autoswitch.pile";

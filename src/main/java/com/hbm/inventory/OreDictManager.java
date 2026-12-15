@@ -410,7 +410,7 @@ public class OreDictManager {
     /**
      * Any special psot-RBMK gating material, namely bismuth and arsenic
      */
-    public static final DictFrame ANY_BISMOID = new DictFrame("AnyBismoid");
+    public static final DictGroup ANY_BISMOID = new DictGroup("AnyBismoid", BI, AS);
     public static final DictFrame ANY_ASH = new DictFrame("Ash");
     public static final DictFrame WC = new DictFrame("TungstenCarbide");
     /**
@@ -616,7 +616,7 @@ public class OreDictManager {
         for(int i = 0; i < 16; i++) { ANY_CONCRETE.any(new ItemStack(ModBlocks.concrete_colored, 1, i)); }
         for(int i = 0; i < 8; i++) { ANY_CONCRETE.any(new ItemStack(ModBlocks.concrete_colored_ext, 1, i)); }
         ANY_COKE.gem(fromAll(coke, EnumCokeType.VALUES)).block(fromAll(block_coke, EnumCokeType.VALUES));
-        ANY_BISMOID.ingot(ingot_bismuth, ingot_arsenic).nugget(nugget_bismuth, nugget_arsenic).block(block_bismuth);
+        ANY_BISMOID.addPrefix(NUGGET, true).addPrefix(INGOT, true).addPrefix(BLOCK, true);
         ANY_ASH.any(fromOne(ModItems.powder_ash, EnumAshType.WOOD), fromOne(ModItems.powder_ash, EnumAshType.COAL), fromOne(ModItems.powder_ash, EnumAshType.MISC), fromOne(ModItems.powder_ash, EnumAshType.FLY), fromOne(ModItems.powder_ash, EnumAshType.SOOT));
 
 

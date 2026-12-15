@@ -12,6 +12,7 @@ import com.hbm.tileentity.IGUIProvider;
 import com.hbm.util.ItemStackUtil;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.init.SoundEvents;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
@@ -147,6 +148,8 @@ public abstract class TileEntityFireboxBase extends TileEntityMachinePolluting i
 			if(name.contains("Wood"))		return ItemEnums.EnumAshType.WOOD;
 			if(name.contains("Sapling"))	return ItemEnums.EnumAshType.WOOD;
 		}
+
+		if(stack.getItem() == Items.COAL && stack.getMetadata() == 1) return ItemEnums.EnumAshType.WOOD;
 
 		return ItemEnums.EnumAshType.MISC;
 	}

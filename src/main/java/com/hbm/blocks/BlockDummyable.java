@@ -78,7 +78,6 @@ public abstract class BlockDummyable extends BlockContainer implements ICustomBl
         super(materialIn);
         this.setTranslationKey(s);
         this.setRegistryName(s);
-        this.setTickRandomly(true);
 
         ModBlocks.ALL_BLOCKS.add(this);
         IDynamicModels.INSTANCES.add(this);
@@ -88,7 +87,6 @@ public abstract class BlockDummyable extends BlockContainer implements ICustomBl
         super(materialIn);
         this.setTranslationKey(s);
         this.setRegistryName(s);
-        this.setTickRandomly(true);
 
         ModBlocks.ALL_BLOCKS.add(this);
     }

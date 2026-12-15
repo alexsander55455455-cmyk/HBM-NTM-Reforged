@@ -717,7 +717,7 @@ public class HbmWorldGen implements IWorldGenerator {
 
             if (rand.nextInt(dimOilSpawn) == 0) {
                 int randPosX = chunkMinX + rand.nextInt(16);
-                int randPosY = rand.nextInt(25);
+                int randPosY = 15 + rand.nextInt(20);
                 int randPosZ = chunkMinZ + rand.nextInt(16);
 
                 new OilBubble(10 + rand.nextInt(7)).generate(world, rand, pos.setPos(randPosX, randPosY, randPosZ));

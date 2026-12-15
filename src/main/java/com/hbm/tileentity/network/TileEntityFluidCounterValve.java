@@ -26,18 +26,34 @@ import net.minecraftforge.fml.common.Optional;
 @AutoRegister
 public class TileEntityFluidCounterValve extends TileEntityPipeBaseNT implements ITickable, IRORValueProvider, IRORInteractive, SimpleComponent, CompatHandler.OCComponent {
     private long counter;
+    private long lastCounterUpdate = -1;
 
     @Override
     public void update() {
         super.update();
 
         if (!world.isRemote) {
-            if (node != null && node.net != null && getType() != Fluids.NONE) {
-                counter += node.net.fluidTracker;
-            }
-
+            updateCounter();
             networkPackNT(25);
         }
+    }
+
+    private void updateCounter() {
+        if (hasPendingCounterUpdate()) {
+            counter += node.net.fluidTracker;
+            lastCounterUpdate = world.getTotalWorldTime();
+        }
+    }
+
+    private long getCurrentCounter() {
+        if (hasPendingCounterUpdate()) {
+            return counter + node.net.fluidTracker;
+        }
+        return counter;
+    }
+
+    private boolean hasPendingCounterUpdate() {
+        return node != null && node.net != null && getType() != Fluids.NONE && world != null && lastCounterUpdate != world.getTotalWorldTime();
     }
 
     @Override
@@ -49,6 +65,7 @@ public class TileEntityFluidCounterValve extends TileEntityPipeBaseNT implements
         this.blockMetadata = -1; // delete cache
 
         if (this.getBlockMetadata() == 0 && this.node != null) {
+            updateCounter();
             UniNodespace.destroyNode(world, node);
             this.node = null;
         }
@@ -88,12 +105,12 @@ public class TileEntityFluidCounterValve extends TileEntityPipeBaseNT implements
     }
 
     public long getCounter() {
-        return counter;
+        return getCurrentCounter();
     }
 
     @Override
     public String provideRORValue(String name) {
-        if ((PREFIX_VALUE + "value").equals(name)) return String.valueOf(counter);
+        if ((PREFIX_VALUE + "value").equals(name)) return String.valueOf(getCurrentCounter());
         if ((PREFIX_VALUE + "state").equals(name)) return String.valueOf(getBlockMetadata() == 1 ? 1 : 0);
         return null;
     }

@@ -59,12 +59,14 @@ public class ItemWrench extends ItemSword {
         if (te instanceof TileEntityPipelineBase second) {
             NBTTagCompound tag = stack.getTagCompound();
 
-            if (tag == null) {
-                tag = new NBTTagCompound();
+            if (tag == null || !tag.hasKey("x")) {
+                if (tag == null) {
+                    tag = new NBTTagCompound();
+                    stack.setTagCompound(tag);
+                }
                 tag.setInteger("x", pos.getX());
                 tag.setInteger("y", pos.getY());
                 tag.setInteger("z", pos.getZ());
-                stack.setTagCompound(tag);
 
                 if (!world.isRemote) {
                     player.sendMessage(new TextComponentString("Pipe start"));
@@ -94,10 +96,14 @@ public class ItemWrench extends ItemSword {
                             player.sendMessage(new TextComponentString("Pipe error - Pipe anchor fluid types do not match"));
                             break;
                     }
-                    stack.setTagCompound(null);
+                    tag.removeTag("x");
+                    tag.removeTag("y");
+                    tag.removeTag("z");
                 } else {
                     player.sendMessage(new TextComponentString("Pipe error"));
-                    stack.setTagCompound(null);
+                    tag.removeTag("x");
+                    tag.removeTag("y");
+                    tag.removeTag("z");
                 }
             }
 

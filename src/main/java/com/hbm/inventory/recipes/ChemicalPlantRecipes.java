@@ -144,9 +144,9 @@ public class ChemicalPlantRecipes extends GenericRecipes<GenericRecipe> {
                 .inputFluids(new FluidStack(Fluids.AIR, 8_000), new FluidStack(Fluids.OXYGEN, 250))
                 .outputFluids(new FluidStack(Fluids.XENON, 50)).setPools(GenericRecipes.POOL_PREFIX_ALT + ".xenonoxy"));
 
-        this.register(new GenericRecipe("chem.helium3").setupNamed(200, 2_000).setIcon(ModItems.gas_full, Fluids.HELIUM3.getID())
-                .inputItems(new RecipesCommon.ComparableStack(ModBlocks.moon_turf, 8))
-                .outputFluids(new FluidStack(Fluids.HELIUM3, 1_000)));
+        this.register(new GenericRecipe("chem.helium3").setupNamed(25, 2_000).setIcon(ModItems.gas_full, Fluids.HELIUM3.getID())
+                .inputItems(new RecipesCommon.ComparableStack(ModBlocks.moon_turf, 1))
+                .outputFluids(new FluidStack(Fluids.HELIUM3, 500)));
 
         this.register(new GenericRecipe("chem.co2").setup(60, 100)
                 .inputFluids(new FluidStack(Fluids.GAS, 1_000))
@@ -209,6 +209,16 @@ public class ChemicalPlantRecipes extends GenericRecipes<GenericRecipe> {
         this.register(new GenericRecipe("chem.stone").setup(60, 500).setPools(GenericRecipes.POOL_PREFIX_DISCOVER)
                 .inputFluids(new FluidStack(Fluids.WATER, 1_000), new FluidStack(Fluids.LAVA, 25), new FluidStack(Fluids.AIR, 4_000))
                 .outputItems(new ItemStack(Blocks.STONE)));
+        this.register(new GenericRecipe("chem.obsidian").setup(60, 500).setPools(GenericRecipes.POOL_PREFIX_DISCOVER + ".stone")
+                .inputFluids(new FluidStack(Fluids.WATER, 1_000), new FluidStack(Fluids.LAVA, 500), new FluidStack(Fluids.AIR, 4_000))
+                .outputItems(new ItemStack(Blocks.OBSIDIAN)));
+        this.register(new GenericRecipe("chem.aggregate").setupNamed(320, 500).setPools(GenericRecipes.POOL_PREFIX_DISCOVER + ".stone")
+                .inputItems(new RecipesCommon.ComparableStack(Blocks.COBBLESTONE, 16))
+                .outputItems(new ItemStack(Blocks.GRAVEL, 8), new ItemStack(Blocks.SAND, 8)));
+        this.register(new GenericRecipe("chem.napalm").setup(40, 100)
+                .inputItems(new RecipesCommon.ComparableStack(ModItems.canister_empty))
+                .inputFluids(new FluidStack(Fluids.GASOLINE, 100), new FluidStack(Fluids.AROMATICS, 50))
+                .outputItems(new ItemStack(ModItems.canister_napalm, 1)));
         this.register(new GenericRecipe("chem.concrete").setup(100, 100)
                 .inputItems(new RecipesCommon.ComparableStack(ModItems.powder_cement, 1), new RecipesCommon.ComparableStack(Blocks.GRAVEL, 8), new RecipesCommon.ComparableStack(Blocks.SAND, 8))
                 .inputFluids(new FluidStack(Fluids.WATER, 2_000))

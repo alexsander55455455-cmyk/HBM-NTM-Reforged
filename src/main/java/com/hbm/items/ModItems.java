@@ -63,6 +63,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.common.util.EnumHelper;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 import java.util.*;
@@ -134,6 +135,7 @@ public class ModItems {
     public static final Item radx = new ItemPill(0, "radx").setCreativeTab(MainRegistry.consumableTab);
     public static final Item siox = new ItemPill(0, "siox").setCreativeTab(MainRegistry.consumableTab);
     public static final Item iv_xp_empty = new ItemSimpleConsumable("iv_xp_empty").setUseActionServer((stack, user) -> {
+        if (user instanceof FakePlayer) return;
         if (user.experienceTotal >= 100) {
             ItemSimpleConsumable.giveSoundAndDecrement(stack, user, HBMSoundHandler.syringeUse, new ItemStack(ModItems.iv_xp));
             EnchantmentUtil.removeExperience(user, 100);
@@ -148,6 +150,7 @@ public class ModItems {
     public static final Item fmn = new ItemPill(0, "fmn", "tablet").setCreativeTab(MainRegistry.consumableTab);
     public static final Item five_htp = new ItemPill(0, "five_htp").setCreativeTab(MainRegistry.consumableTab);
     public static final Item iv_empty = new ItemSimpleConsumable("iv_empty").setUseActionServer((stack, user) -> {
+        if (user instanceof FakePlayer) return;
         if (user.hurtResistantTime <= 0) {
             ItemSimpleConsumable.giveSoundAndDecrement(stack, user, HBMSoundHandler.syringeUse, new ItemStack(ModItems.iv_blood));
             user.attackEntityFrom(DamageSource.MAGIC, 5F);
