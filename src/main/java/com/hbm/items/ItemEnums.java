@@ -68,7 +68,8 @@ public class ItemEnums {
         RARE,
         MALACHITE,
         CRYOLITE,
-        MOONSTONE;
+        MOONSTONE,
+        ILMENITE;
 
         public static final EnumChunkType[] VALUES = values();
     }
@@ -222,7 +223,7 @@ public class ItemEnums {
     }
 
     public enum EnumExpensiveType {
-        STEEL_PLATING, HEAVY_FRAME, CIRCUIT, LEAD_PLATING, FERRO_PLATING, COMPUTER, BRONZE_TUBES, PLASTIC, GOLD_DUST, DEGENERATE_MATTER;
+        STEEL_PLATING, HEAVY_FRAME, CIRCUIT, LEAD_PLATING, FERRO_PLATING, COMPUTER, BRONZE_TUBES, PLASTIC, GOLD_DUST, DEGENERATE_MATTER, CMB_TUBES;
 
         public static final EnumExpensiveType[] VALUES = values();
     }

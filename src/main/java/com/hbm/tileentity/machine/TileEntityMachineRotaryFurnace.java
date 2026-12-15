@@ -163,7 +163,7 @@ public class TileEntityMachineRotaryFurnace extends TileEntityMachinePolluting i
                 if (output.amount <= 0) this.output = null;
             }
 
-            RotaryFurnaceRecipe recipe = RotaryFurnaceRecipes.getRecipe(inventory.getStackInSlot(0), inventory.getStackInSlot(1),
+            RotaryFurnaceRecipe recipe = RotaryFurnaceRecipes.getRecipe(tanks[0].getTankType(), inventory.getStackInSlot(0), inventory.getStackInSlot(1),
                     inventory.getStackInSlot(2));
             this.isProgressing = false;
 

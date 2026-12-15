@@ -51,6 +51,7 @@ public class ArcFurnaceRecipes extends SerializableRecipe {
 
         register(new RecipesCommon.ComparableStack(ModBlocks.sand_quartz), new ArcFurnaceRecipe().solid(new ItemStack(ModBlocks.glass_quartz)));
         register(new RecipesCommon.OreDictStack(BORAX.dust()), new ArcFurnaceRecipe().solid(new ItemStack(ModItems.powder_boron_tiny, 3)).fluid(new Mats.MaterialStack(Mats.MAT_BORON, MaterialShapes.NUGGET.q(3))));
+        register(new RecipesCommon.OreDictStack(ILMENITE.ingot()), new ArcFurnaceRecipe().solid(new ItemStack(ModItems.ingot_titanium, 3)).fluid(new Mats.MaterialStack(Mats.MAT_TITANIUM, MaterialShapes.INGOT.q(3)), new Mats.MaterialStack(Mats.MAT_IRON, MaterialShapes.INGOT.q(2))));
 
         for(ItemBedrockOreNew.BedrockOreType type : ItemBedrockOreNew.BedrockOreType.VALUES) {
             register(new RecipesCommon.ComparableStack(ItemBedrockOreNew.make(ItemBedrockOreNew.BedrockOreGrade.SULFURIC_BYPRODUCT, type)), new ArcFurnaceRecipe().solid(ItemBedrockOreNew.make(ItemBedrockOreNew.BedrockOreGrade.SULFURIC_ARC, type, 2)));

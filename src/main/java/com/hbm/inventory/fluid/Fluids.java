@@ -209,6 +209,7 @@ public class Fluids {
     public static FluidType SODIUM_ALUMINATE;
     public static FluidType BAUXITE_SOLUTION;
     public static FluidType ALUMINA;
+    public static FluidType TITANIUM_TETRACHLORIDE;
     public static FluidType CONCRETE;
     public static FluidType DHC;
     public static FluidType HYDRAZINE; //This doesnt exist on 1.7 upstream...
@@ -441,6 +442,7 @@ public class Fluids {
         UU_MATTER =				new FluidType(160, "UU_MATTER",			0xE700FF, 6, 2, 6, EnumSymbol.ACID).setTexture(new ResourceLocation(Tags.MODID, "textures/gui/fluids/xenon.png")).setFFNameOverride("ic2uu_matter").setTemp(1_000_000).addTraits(new FT_Corrosive(20), LIQUID, VISCOUS);
         FLUE =					new FluidType(161, "FLUE",			0x131313, 1, 4, 1, EnumSymbol.NONE).addContainers(new CD_Gastank(0xFF4545, 0xFFE97F)).addTraits(new FT_Flammable(25_000), GASEOUS, new FT_Polluting().burn(PollutionType.SOOT, SOOT_GAS).release(PollutionType.SOOT, SOOT_GAS * 25));
         AIRBLAST =				new FluidType(162, "AIRBLAST",			0xFFDADA, 0, 3, 0, EnumSymbol.NONE).setTexture(new ResourceLocation(Tags.MODID, "textures/gui/fluids/air.png")).setTemp(1_200).addTraits(GASEOUS);
+        TITANIUM_TETRACHLORIDE =new FluidType(163, "TITANIUM_TETRACHLORIDE",0xDBF796, 3, 0, 2, EnumSymbol.NOWATER).addContainers(new CD_Canister(0xE1E549)).addTraits(LIQUID);
 
         // ^ ^ ^ ^ ^ ^ ^ ^
         //ADD NEW FLUIDS HERE
@@ -597,6 +599,7 @@ public class Fluids {
         metaOrder.add(SODIUM_ALUMINATE);
         metaOrder.add(BAUXITE_SOLUTION);
         metaOrder.add(ALUMINA);
+        metaOrder.add(TITANIUM_TETRACHLORIDE);
         metaOrder.add(CONCRETE);
         //solutions and working fluids
         metaOrder.add(FRACKSOL);

@@ -247,6 +247,7 @@ public class OreDictManager {
     public static final DictFrame FIBER = new DictFrame("Fiberglass");
     public static final DictFrame ASBESTOS = new DictFrame("Asbestos");
     public static final DictFrame OSMIRIDIUM = new DictFrame("Osmiridium");
+    public static final DictFrame ILMENITE = new DictFrame("Ilmenite");
     /**
      * SULFUR
      */
@@ -546,6 +547,7 @@ public class OreDictManager {
         BAUXITE.gem(fromOne(stone_resource, EnumStoneType.BAUXITE));
         BAUXITE.ore(fromOne(stone_resource, EnumStoneType.BAUXITE));
         CRYOLITE.crystal(fromOne(chunk_ore, EnumChunkType.CRYOLITE));
+        ILMENITE.ingot(fromOne(chunk_ore, EnumChunkType.ILMENITE));
         OreDictionary.registerOre("oreTrixite", ore_tikite);
         OreDictionary.registerOre("crystalTrixite", crystal_trixite);
         SLAG.block(block_slag);

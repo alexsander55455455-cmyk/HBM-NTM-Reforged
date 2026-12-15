@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonWriter;
 import com.hbm.inventory.RecipesCommon.*;
 import com.hbm.inventory.fluid.FluidStack;
+import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.material.Mats;
 import com.hbm.inventory.material.Mats.MaterialStack;
@@ -44,6 +45,7 @@ public class RotaryFurnaceRecipes extends SerializableRecipe {
         recipes.add(new RotaryFurnaceRecipe(new MaterialStack(MAT_SATURN, INGOT.q(4)), 200, 300, new FluidStack(Fluids.REFORMGAS, 250), new OreDictStack(DURA.dust(), 4), new OreDictStack(CU.dust()), new OreDictStack(BORAX.dust())));
         recipes.add(new RotaryFurnaceRecipe(new MaterialStack(MAT_ALUMINIUM, INGOT.q(2)), 100, 400, new FluidStack(Fluids.SODIUM_ALUMINATE, 150)));
         recipes.add(new RotaryFurnaceRecipe(new MaterialStack(MAT_ALUMINIUM, INGOT.q(3)), 40, 200, new FluidStack(Fluids.SODIUM_ALUMINATE, 150), new ComparableStack(ModItems.powder_flux, 2)));
+        recipes.add(new RotaryFurnaceRecipe(new MaterialStack(MAT_TITANIUM, INGOT.q(4)), 40, 100, new FluidStack(Fluids.TITANIUM_TETRACHLORIDE, 1_000), new ComparableStack(ModItems.powder_flux, 1)));
     }
 
     public static HashMap<Object, Object> getRecipes() {
@@ -66,9 +68,16 @@ public class RotaryFurnaceRecipes extends SerializableRecipe {
     }
 
     public static RotaryFurnaceRecipe getRecipe(ItemStack... inputs) {
+        return getRecipe((FluidType) null, inputs);
+    }
+
+    public static RotaryFurnaceRecipe getRecipe(FluidType fluid, ItemStack... inputs) {
 
         outer:
         for (RotaryFurnaceRecipe recipe : recipes) {
+
+            // never try to match if a fluid is required and our tank doesn't match it
+            if (fluid != null && recipe.fluid != null && recipe.fluid.type != fluid) continue;
 
             List<AStack> recipeList = new ArrayList<>(Arrays.asList(recipe.ingredients));
 

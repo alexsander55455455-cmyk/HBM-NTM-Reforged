@@ -43,6 +43,7 @@ public class ChemicalPlantRecipes extends GenericRecipes<GenericRecipe> {
             "chem.birkeland",
             "chem.perfluoromethyl",
             "chem.cccentrifuge",
+            "chem.ticl4",
             "chem.xenon",
             "chem.xenonoxy",
             "chem.helium3",
@@ -159,6 +160,11 @@ public class ChemicalPlantRecipes extends GenericRecipes<GenericRecipe> {
         this.register(new GenericRecipe("chem.cccentrifuge").setup(200, 100)
                 .inputFluids(new FluidStack(Fluids.CHLOROCALCITE_CLEANED, 500), new FluidStack(Fluids.SULFURIC_ACID, 8_000))
                 .outputFluids(new FluidStack(Fluids.POTASSIUM_CHLORIDE, 250), new FluidStack(Fluids.CALCIUM_CHLORIDE, 250)));
+
+        this.register(new GenericRecipe("chem.ticl4").setup(60, 500)
+                .inputItems(new RecipesCommon.OreDictStack(ILMENITE.ingot(), 4), new RecipesCommon.OreDictStack(ANY_COKE.gem()))
+                .inputFluids(new FluidStack(Fluids.CHLORINE, 500))
+                .outputFluids(new FluidStack(Fluids.TITANIUM_TETRACHLORIDE, 4_000)));
 
         /// OILS ///
         this.register(new GenericRecipe("chem.ethanol").setupNamed(50, 100).setIcon(ModItems.fluid_icon, Fluids.ETHANOL.getID())
