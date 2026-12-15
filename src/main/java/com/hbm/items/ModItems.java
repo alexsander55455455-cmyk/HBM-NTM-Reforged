@@ -2920,6 +2920,7 @@ public class ModItems {
     public static final Item apple_euphemium = new ItemAppleEuphemium(20, 100, false, "apple_euphemium").setAlwaysEdible().setMaxStackSize(1).setCreativeTab(MainRegistry.consumableTab);
     public static final Item wand = new ItemWand("wand_k").setMaxStackSize(1).setCreativeTab(MainRegistry.consumableTab);
     public static final Item wand_s = new ItemWandS("wand_s").setMaxStackSize(1).setCreativeTab(MainRegistry.consumableTab);
+    public static final Item structure_custommachine = new ItemCMStructure("structure_custommachine").setCreativeTab(MainRegistry.consumableTab);
     public static final Item wand_d = new ItemWandD("wand_d").setMaxStackSize(1).setCreativeTab(MainRegistry.consumableTab);
     public static final Item rod_of_discord = new ItemDiscord("rod_of_discord").setMaxStackSize(1).setCreativeTab(MainRegistry.consumableTab);
     public static final Item analyzer = new ItemAnalyzer("analyzer").setMaxStackSize(1).setCreativeTab(null);

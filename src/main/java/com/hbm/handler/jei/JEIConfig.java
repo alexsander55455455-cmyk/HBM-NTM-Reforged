@@ -2,6 +2,7 @@ package com.hbm.handler.jei;
 
 import com.hbm.blocks.ModBlocks;
 import com.hbm.config.ClientConfig;
+import com.hbm.config.CustomMachineConfigJSON;
 import com.hbm.config.GeneralConfig;
 import com.hbm.compat.CursedAddonItemVisibility;
 import com.hbm.handler.jei.transfer.HbmTransferInfo;
@@ -171,6 +172,7 @@ public class JEIConfig implements IModPlugin {
     private MixerRecipeHandler mixerHandler;
     private PrecAssRecipeHandler precassHandler;
     private PWRRecipeHandler pwrHandler;
+    private final List<CustomMachineRecipeHandler> customMachineHandlers = new ArrayList<>();
     private PyroHandler pyroHandler;
     private RBMKOutgasserRecipeHandler outgasserHandler;
     private ReformingHandler reformingHandler;
@@ -381,6 +383,11 @@ public class JEIConfig implements IModPlugin {
         registry.addRecipes(spaceAssemblerHandler.getRecipes(), SPACE_ASSEMBLER);
         registry.addRecipes(superComputerHandler.getRecipes(), SUPER_COMPUTER);
         registry.addRecipes(pwrHandler.getRecipes(), PWR);
+        for (int i = 0; i < customMachineHandlers.size(); i++) {
+            CustomMachineRecipeHandler handler = customMachineHandlers.get(i);
+            registry.addRecipes(handler.getRecipes(), handler.getUid());
+            registry.addRecipeCatalyst(new ItemStack(ModBlocks.custom_machine, 1, 100 + i), handler.getUid());
+        }
 
         registry.addRecipeClickArea(GUIMachineCoker.class, 60, 22, 32, 18, COKER);
         registry.addRecipeClickArea(GUIMachineArcFurnaceLarge.class, 17, 36, 7, 70, ARC_FURNACE_SOLID);
@@ -731,6 +738,12 @@ public class JEIConfig implements IModPlugin {
                 new DFCRecipeHandler(help),
                 new SAFERecipeHandler(help),
                 new BookRecipeHandler(help));
+        customMachineHandlers.clear();
+        for (CustomMachineConfigJSON.MachineConfiguration conf : CustomMachineConfigJSON.niceList) {
+            CustomMachineRecipeHandler handler = new CustomMachineRecipeHandler(help, conf);
+            customMachineHandlers.add(handler);
+            registry.addRecipeCategories(handler);
+        }
     }
 
     private static final ISubtypeRegistry.ISubtypeInterpreter metadataFluidContainerInterpreter = stack -> {
@@ -749,6 +762,7 @@ public class JEIConfig implements IModPlugin {
 		if(!GeneralConfig.jei)
 			return;
         subtypeRegistry.useNbtForSubtypes(ModItems.fluid_identifier_multi);
+        subtypeRegistry.registerSubtypeInterpreter(Item.getItemFromBlock(ModBlocks.custom_machine), stack -> "cm_" + stack.getMetadata());
         subtypeRegistry.registerSubtypeInterpreter(ModItems.cell, metadataFluidContainerInterpreter);
         subtypeRegistry.registerSubtypeInterpreter(ModItems.fluid_tank_full, metadataFluidContainerInterpreter);
         subtypeRegistry.registerSubtypeInterpreter(ModItems.fluid_barrel_full, metadataFluidContainerInterpreter);

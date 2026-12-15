@@ -2250,6 +2250,15 @@ public class ClientProxy extends ServerProxy {
     }
 
 
+    @Override
+    public String getLanguageCode() {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc != null && mc.getLanguageManager() != null && mc.getLanguageManager().getCurrentLanguage() != null) {
+            return mc.getLanguageManager().getCurrentLanguage().getLanguageCode();
+        }
+        return "en_US";
+    }
+
     public void onLoadComplete(FMLLoadCompleteEvent event) {
     }
 }

@@ -945,6 +945,11 @@ public class ModEventHandlerClient {
                 Block blockHit = stateHit.getBlock();
                 if (blockHit instanceof ILookOverlay) {
                     ((ILookOverlay) blockHit).printHook(event, world, pos);
+                } else if (mc.player != null) {
+                    ItemStack held = mc.player.getHeldItemMainhand();
+                    if (!held.isEmpty() && held.getItem() instanceof ILookOverlay) {
+                        ((ILookOverlay) held.getItem()).printHook(event, world, pos);
+                    }
                 }
 
                 if(ClientConfig.SHOW_BLOCK_META_OVERLAY.get()) {

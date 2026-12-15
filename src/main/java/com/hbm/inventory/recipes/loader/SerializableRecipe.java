@@ -52,6 +52,7 @@ public abstract class SerializableRecipe {
         recipeHandlers.add(new CompressorRecipes());
         recipeHandlers.add(new CrackingRecipes());
         recipeHandlers.add(new CrystallizerRecipes());
+        recipeHandlers.add(new CustomMachineRecipes());
         recipeHandlers.add(new CyclotronRecipes());
         recipeHandlers.add(new ElectrolyserFluidRecipes());
         recipeHandlers.add(new ElectrolyserMetalRecipes());
@@ -281,7 +282,7 @@ public abstract class SerializableRecipe {
      * JSON IO UTIL
      */
 
-    protected static RecipesCommon.AStack readAStack(JsonArray array) {
+    public static RecipesCommon.AStack readAStack(JsonArray array) {
         try {
             String type = array.get(0).getAsString();
             int stacksize = array.size() > 2 ? array.get(2).getAsInt() : 1;
@@ -313,7 +314,7 @@ public abstract class SerializableRecipe {
         return new RecipesCommon.AStack[0];
     }
 
-    protected static void writeAStack(RecipesCommon.AStack astack, JsonWriter writer) throws IOException {
+    public static void writeAStack(RecipesCommon.AStack astack, JsonWriter writer) throws IOException {
         writer.beginArray();
         writer.setIndent("");
         if (astack instanceof RecipesCommon.ComparableStack comp) {

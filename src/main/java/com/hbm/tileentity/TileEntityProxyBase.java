@@ -6,12 +6,23 @@ import com.hbm.blocks.machine.MachineDiFurnaceExtension;
 import com.hbm.lib.ForgeDirection;
 import com.hbm.tileentity.machine.TileEntityDiFurnace;
 import com.hbm.tileentity.machine.TileEntityHadron;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
+import org.jetbrains.annotations.NotNull;
 
 public class TileEntityProxyBase extends TileEntityLoadedBase {
 
+	public BlockPos cachedPosition;
+
 	public TileEntity getTE() {
+
+		if(cachedPosition != null && world != null) {
+			TileEntity te = world.getTileEntity(cachedPosition);
+			if(te != null && te != this) {
+				return te;
+			}
+		}
 
 		if(this.getBlockType() instanceof BlockDummyable) {
 
@@ -53,5 +64,25 @@ public class TileEntityProxyBase extends TileEntityLoadedBase {
 		}
 
 		return null;
+	}
+
+	@Override
+	public void readFromNBT(NBTTagCompound nbt) {
+		super.readFromNBT(nbt);
+		if (nbt.hasKey("px") && nbt.hasKey("py") && nbt.hasKey("pz")) {
+			cachedPosition = new BlockPos(nbt.getInteger("px"), nbt.getInteger("py"), nbt.getInteger("pz"));
+		} else {
+			cachedPosition = null;
+		}
+	}
+
+	@Override
+	public @NotNull NBTTagCompound writeToNBT(NBTTagCompound nbt) {
+		if (cachedPosition != null) {
+			nbt.setInteger("px", cachedPosition.getX());
+			nbt.setInteger("py", cachedPosition.getY());
+			nbt.setInteger("pz", cachedPosition.getZ());
+		}
+		return super.writeToNBT(nbt);
 	}
 }

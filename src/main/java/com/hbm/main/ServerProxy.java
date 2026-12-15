@@ -118,6 +118,7 @@ public class ServerProxy
     }
 
 	public int getStackColor(ItemStack stack, boolean amplify) { return 0x000000; }
+    public String getLanguageCode() { return "en_US"; }
     public void onLoadComplete(FMLLoadCompleteEvent event){}
 
 }

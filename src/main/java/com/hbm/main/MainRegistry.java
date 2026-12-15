@@ -324,6 +324,7 @@ public class MainRegistry {
         SILEXRecipes.register();
         GasCentrifugeRecipes.register();
         NTMToolHandler.register();
+        CustomMachineConfigJSON.initialize();
         SerializableRecipe.registerAllHandlers();
         SerializableRecipe.initialize();
         AnvilRecipes.register();

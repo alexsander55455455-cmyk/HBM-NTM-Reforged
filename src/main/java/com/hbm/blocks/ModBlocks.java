@@ -1307,6 +1307,17 @@ public class ModBlocks {
     public static final Block struct_watz_core = new BlockStruct(Material.IRON, "struct_watz_core", TileEntityWatzStruct.class).setLightLevel(1F).setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
     public static final Block struct_icf_core = new BlockICFStruct(Material.IRON, "struct_icf_core", TileEntityICFStruct.class).setLightLevel(1F).setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
 
+    public static final Block cm_block = new BlockCM<>(Material.IRON, SoundType.METAL, "cm_block", BlockEnums.EnumCMMaterials.VALUES, true, true).setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
+    public static final Block cm_sheet = new BlockCM<>(Material.IRON, SoundType.METAL, "cm_sheet", BlockEnums.EnumCMMaterials.VALUES, true, true).setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
+    public static final Block cm_engine = new BlockCM<>(Material.IRON, SoundType.METAL, "cm_engine", BlockEnums.EnumCMEngines.VALUES, true, true).setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
+    public static final Block cm_tank = new BlockCMGlass<>(Material.IRON, SoundType.GLASS, "cm_tank", BlockEnums.EnumCMMaterials.VALUES, true, true).setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
+    public static final Block cm_circuit = new BlockCM<>(Material.IRON, SoundType.METAL, "cm_circuit", BlockEnums.EnumCMCircuit.VALUES, true, true).setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
+    public static final Block cm_port = new BlockCMPort<>(Material.IRON, SoundType.METAL, "cm_port", BlockEnums.EnumCMMaterials.VALUES, true, true).setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
+    public static final Block cm_flux = new BlockCMFlux(Material.IRON, "cm_flux", "cm_flux_top", "cm_flux_side").setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
+    public static final Block cm_heat = new BlockCMHeat(Material.IRON, "cm_heat", "cm_heat_top", "cm_heat_side").setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
+    public static final Block custom_machine = new BlockCustomMachine("custom_machine").setLightLevel(1F).setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
+    public static final Block cm_anchor = new BlockCMAnchor("custom_machine_anchor").setHardness(5.0F).setResistance(10.0F).setCreativeTab(MainRegistry.machineTab);
+
     // Wood Barrier
     public static final Block wood_barrier = new BlockBarrier(Material.WOOD, "wood_barrier").setSoundType(SoundType.WOOD).setCreativeTab(MainRegistry.blockTab).setHardness(5.0F).setResistance(15.0F);
 

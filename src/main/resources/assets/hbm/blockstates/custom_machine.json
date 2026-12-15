@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:custom_machine"
+    },
+    "facing=south": {
+      "model": "hbm:custom_machine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hbm:custom_machine",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "hbm:custom_machine",
+      "y": 90
+    }
+  }
+}
