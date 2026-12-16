@@ -182,13 +182,15 @@ public class BlockOre extends net.minecraft.block.BlockOre implements ICustomBlo
             return list;
         }
 
+        // HarvestDropsEvent handlers can replace entries in the returned list.
+        List<ItemStack> drops = new ArrayList<>(1);
         Item item = getItemDropped(state, rand, fortune);
         if (item == Item.getItemFromBlock(this)) {
-            return Collections.singletonList(new ItemStack(this, 1, damageDropped(state)));
+            drops.add(new ItemStack(this, 1, damageDropped(state)));
+        } else {
+            drops.add(new ItemStack(item, quantityDroppedWithBonus(fortune, rand), 0));
         }
-
-        int count = quantityDroppedWithBonus(fortune, rand);
-        return Collections.singletonList(new ItemStack(item, count, 0));
+        return drops;
     }
 
     @Override
