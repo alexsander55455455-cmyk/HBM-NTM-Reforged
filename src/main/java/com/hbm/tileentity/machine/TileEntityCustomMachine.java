@@ -14,6 +14,7 @@ import com.hbm.handler.pollution.PollutionHandler;
 import com.hbm.handler.radiation.ChunkRadiationManager;
 import com.hbm.interfaces.AutoRegister;
 import com.hbm.inventory.container.ContainerMachineCustom;
+import com.hbm.inventory.fluid.FluidStack;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.inventory.gui.GUIMachineCustom;
@@ -193,7 +194,7 @@ public class TileEntityCustomMachine extends TileEntityMachinePolluting
                         }
                     }
 
-                    if (this.cachedRecipe != null) {
+                    if (this.cachedRecipe != null && this.hasSpace(cachedRecipe)) {
                         this.maxProgress = (int) Math.max(cachedRecipe.duration / this.config.recipeSpeedMult, 1);
                         int powerReq = (int) Math.max(cachedRecipe.consumptionPerTick * this.config.recipeConsumptionMult, 1);
 
@@ -368,10 +369,10 @@ public class TileEntityCustomMachine extends TileEntityMachinePolluting
     public boolean hasSpace(CustomMachineRecipe recipe) {
         for (int i = 0; i < recipe.outputFluids.length; i++) {
             if (i >= this.outputTanks.length) return false;
-            if (this.outputTanks[i].getTankType() == recipe.outputFluids[i].type
-                    && this.outputTanks[i].getFill() + recipe.outputFluids[i].fill > this.outputTanks[i].getMaxFill()) {
-                return false;
-            }
+            FluidTankNTM tank = outputTanks[i];
+            FluidStack output = recipe.outputFluids[i];
+            if (output.fill > tank.getMaxFill() - tank.getFill()) return false;
+            if (tank.getFill() > 0 && (tank.getTankType() != output.type || tank.getPressure() != output.pressure)) return false;
         }
 
         for (int i = 0; i < recipe.outputItems.length; i++) {
@@ -400,10 +401,10 @@ public class TileEntityCustomMachine extends TileEntityMachinePolluting
 
     public void processRecipe(CustomMachineRecipe recipe) {
         for (int i = 0; i < recipe.outputFluids.length; i++) {
-            if (this.outputTanks[i].getTankType() != recipe.outputFluids[i].type) {
-                this.outputTanks[i].setTankType(recipe.outputFluids[i].type);
-            }
-            this.outputTanks[i].setFill(this.outputTanks[i].getFill() + recipe.outputFluids[i].fill);
+            FluidTankNTM tank = outputTanks[i];
+            FluidStack output = recipe.outputFluids[i];
+            if (tank.getFill() == 0) tank.conform(output);
+            tank.setFill(tank.getFill() + output.fill);
         }
 
         for (int i = 0; i < recipe.outputItems.length; i++) {

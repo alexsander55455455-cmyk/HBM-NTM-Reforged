@@ -8,7 +8,9 @@ import com.hbm.blocks.ICustomBlockItem;
 import com.hbm.blocks.ModBlocks;
 import com.hbm.config.CustomMachineConfigJSON.MachineConfiguration;
 import com.hbm.config.CustomMachineConfigJSON.MachineConfiguration.ComponentDefinition;
+import com.hbm.inventory.fluid.FluidStack;
 import com.hbm.inventory.fluid.Fluids;
+import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.inventory.recipes.CustomMachineRecipes;
 import com.hbm.inventory.recipes.CustomMachineRecipes.CustomMachineRecipe;
 import com.hbm.items.ModItems;
@@ -48,6 +50,37 @@ public class CustomMachineTest {
         if (TileEntity.getKey(TileEntityCustomMachine.class) == null) {
             GameRegistry.registerTileEntity(TileEntityCustomMachine.class, new ResourceLocation("hbm", "tileentity_custom_machine"));
         }
+    }
+
+    @Test
+    void fluidOutputRespectsContentsCapacityAndPressure() {
+        TileEntityCustomMachine machine = new TileEntityCustomMachine();
+        FluidTankNTM tank = new FluidTankNTM(Fluids.WATER, 1000).withPressure(1);
+        machine.outputTanks = new FluidTankNTM[]{tank};
+        tank.setFill(800);
+        CustomMachineRecipe recipe = new CustomMachineRecipe();
+        recipe.outputFluids = new FluidStack[]{new FluidStack(Fluids.ETHANOL, 100, 1)};
+        assertFalse(machine.hasSpace(recipe));
+        recipe.outputFluids[0] = new FluidStack(Fluids.WATER, 100, 2);
+        assertFalse(machine.hasSpace(recipe));
+        recipe.outputFluids[0] = new FluidStack(Fluids.WATER, Integer.MAX_VALUE, 1);
+        assertFalse(machine.hasSpace(recipe));
+        assertEquals(800, tank.getFill());
+        recipe.outputFluids[0] = new FluidStack(Fluids.WATER, 200, 1);
+        assertTrue(machine.hasSpace(recipe));
+        machine.processRecipe(recipe);
+        assertEquals(1000, tank.getFill());
+        assertFalse(machine.hasSpace(recipe));
+
+        tank.setFill(0);
+        recipe.outputFluids[0] = new FluidStack(Fluids.ETHANOL, 1600, 2);
+        assertFalse(machine.hasSpace(recipe));
+        recipe.outputFluids[0] = new FluidStack(Fluids.ETHANOL, 300, 2);
+        assertTrue(machine.hasSpace(recipe));
+        machine.processRecipe(recipe);
+        assertSame(Fluids.ETHANOL, tank.getTankType());
+        assertEquals(2, tank.getPressure());
+        assertEquals(300, tank.getFill());
     }
 
     @Test
