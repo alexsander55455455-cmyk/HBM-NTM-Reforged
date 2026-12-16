@@ -11,7 +11,9 @@ import com.hbm.inventory.RecipesCommon.OreDictStack;
 import com.hbm.inventory.fluid.FluidStack;
 import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.Fluids;
+import com.hbm.inventory.material.MaterialShapes;
 import com.hbm.inventory.material.Mats;
+import com.hbm.inventory.material.NTMMaterial;
 import com.hbm.inventory.recipes.loader.GenericRecipe;
 import com.hbm.inventory.recipes.loader.GenericRecipes;
 import com.hbm.items.ItemEnums.*;
@@ -1277,6 +1279,13 @@ public class AssemblyMachineRecipes extends GenericRecipes<GenericRecipe> {
                                 new ComparableStack(ModItems.motor_bismuth, 3)));
             }
         }*/
+
+        for (NTMMaterial mat : Mats.orderedList) {
+            if (!mat.autogen.contains(MaterialShapes.CASTPLATE) || !mat.autogen.contains(MaterialShapes.HEAVY_COMPONENT)) continue;
+            this.register(new GenericRecipe("ass.heavy_component." + mat.id).setup(12_000, 100)
+                    .outputItems(new ItemStack(ModItems.heavy_component, 1, mat.id))
+                    .inputItems(new OreDictStack(MaterialShapes.CASTPLATE.make(mat), 256)));
+        }
 
         registerBackpackUpgradeRecipes();
         registerSecretBackpackRecipes();

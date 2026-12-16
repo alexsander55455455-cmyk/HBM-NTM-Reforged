@@ -519,7 +519,7 @@ public class OreDictManager {
         DNT.nugget(nugget_dineutronium).ingot(ingot_dineutronium).dust(powder_dineutronium).block(block_dineutronium);
         FIBER.ingot(ingot_fiberglass).block(block_fiberglass);
         ASBESTOS.asbestos(1F).ingot(ingot_asbestos).crystal(crystal_asbestos).dust(powder_asbestos).block(block_asbestos).ore(ore_asbestos, ore_gneiss_asbestos, DictFrame.fromOne(basalt_ore, EnumBasaltOreType.ASBESTOS), DictFrame.fromOne(stone_resource, EnumStoneType.ASBESTOS));
-        OSMIRIDIUM.nugget(nugget_osmiridium).ingot(ingot_osmiridium).crystal(crystal_osmiridium);
+        OSMIRIDIUM.nugget(nugget_osmiridium).ingot(ingot_osmiridium).dust(powder_osmiridium).crystal(crystal_osmiridium);
 
         /*
          * DUST AND GEM ORES
