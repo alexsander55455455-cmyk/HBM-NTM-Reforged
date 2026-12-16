@@ -2,6 +2,7 @@ package com.hbm.inventory;
 
 import com.hbm.blocks.ModBlocks;
 import com.hbm.blocks.generic.BlockPedestal;
+import com.hbm.crafting.MineralRecipes;
 import com.hbm.crafting.PowderRecipes;
 import com.hbm.inventory.fluid.FluidStack;
 import com.hbm.inventory.fluid.Fluids;
@@ -70,6 +71,16 @@ public class W05AuditFixesTest {
     }
 
     @Test
+    void flashMetalsHaveNoCraftingTableShortcut() {
+        MineralRecipes.register();
+        for (IRecipe recipe : ForgeRegistries.RECIPES.getValuesCollection()) {
+            ItemStack out = recipe.getRecipeOutput();
+            assertNotSame(ModItems.billet_balefire_gold, out.getItem());
+            assertNotSame(ModItems.billet_flashlead, out.getItem());
+        }
+    }
+
+    @Test
     void recipeAndOreDictFixes() {
         // REL-043, REL-291, REL-292, REL-294: ChemicalPlantRecipes
         ChemicalPlantRecipes.INSTANCE.deleteRecipes();
@@ -133,8 +144,8 @@ public class W05AuditFixesTest {
         assertEquals(20, steel.frequency);
         assertTrue(Arrays.stream(steel.input).anyMatch(m -> m.material == Mats.MAT_FLUX));
 
-        // REL-241: ANY_BISMOID is a DictGroup
-        assertTrue(OreDictManager.ANY_BISMOID instanceof OreDictManager.DictGroup);
+        // REL-241: the validated recipe must survive registration.
+        assertNotNull(AssemblyMachineRecipes.INSTANCE.recipeNameMap.get("ass.machineschrabidiumbattery"));
 
         // REL-114: white crayon (meta 15) craftable
         PowderRecipes.register();
