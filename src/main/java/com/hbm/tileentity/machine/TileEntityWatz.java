@@ -3,6 +3,7 @@ package com.hbm.tileentity.machine;
 import com.hbm.api.fluid.IFluidStandardTransceiver;
 import com.hbm.api.redstoneoverradio.IRORValueProvider;
 import com.hbm.blocks.ModBlocks;
+import com.hbm.handler.CompatHandler;
 import com.hbm.entity.projectile.EntityShrapnel;
 import com.hbm.handler.radiation.ChunkRadiationManager;
 import com.hbm.handler.threading.PacketThreading;
@@ -31,6 +32,10 @@ import com.hbm.util.Compat;
 import com.hbm.util.EnumUtil;
 import com.hbm.util.Function;
 import io.netty.buffer.ByteBuf;
+import li.cil.oc.api.machine.Arguments;
+import li.cil.oc.api.machine.Callback;
+import li.cil.oc.api.machine.Context;
+import li.cil.oc.api.network.SimpleComponent;
 import net.minecraft.block.Block;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.entity.player.EntityPlayer;
@@ -45,6 +50,7 @@ import net.minecraft.util.ITickable;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.common.Optional;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -55,7 +61,8 @@ import java.util.List;
 import java.util.Random;
 
 @AutoRegister
-public class TileEntityWatz extends TileEntityMachineBase implements ITickable, IFluidStandardTransceiver, IControlReceiver, IGUIProvider, IFluidCopiable, IConnectionAnchors, IRORValueProvider {
+@Optional.InterfaceList({@Optional.Interface(iface = "li.cil.oc.api.network.SimpleComponent", modid = "opencomputers")})
+public class TileEntityWatz extends TileEntityMachineBase implements ITickable, IFluidStandardTransceiver, IControlReceiver, IGUIProvider, IFluidCopiable, IConnectionAnchors, IRORValueProvider, SimpleComponent, CompatHandler.OCComponent {
 
 	public FluidTankNTM[] tanks;
 	private FluidTankNTM[] sharedTanks;
@@ -610,6 +617,50 @@ public class TileEntityWatz extends TileEntityMachineBase implements ITickable, 
 	@Override
     public FluidTankNTM getTankToPaste() {
         return null;
+    }
+
+    // Read-only OpenComputers display data; computation and machine state are unchanged.
+    @Override @Optional.Method(modid = "opencomputers")
+    public String getComponentName() { return "watz_reactor"; }
+
+    @Callback(direct = true) @Optional.Method(modid = "opencomputers")
+    public Object[] getHeat(Context context, Arguments args) { return new Object[] { heat }; }
+
+    @Callback(direct = true) @Optional.Method(modid = "opencomputers")
+    public Object[] getFlux(Context context, Arguments args) { return new Object[] { fluxLastBase + fluxLastReaction }; }
+
+    @Callback(direct = true) @Optional.Method(modid = "opencomputers")
+    public Object[] getCoolantInfo(Context context, Arguments args) {
+        return new Object[] { tanks[0].getFill(), tanks[0].getMaxFill(), tanks[1].getFill(), tanks[1].getMaxFill() };
+    }
+
+    @Callback(direct = true) @Optional.Method(modid = "opencomputers")
+    public Object[] getWasteInfo(Context context, Arguments args) { return new Object[] { tanks[2].getFill(), tanks[2].getMaxFill() }; }
+
+    @Callback(direct = true) @Optional.Method(modid = "opencomputers")
+    public Object[] isOn(Context context, Arguments args) { return new Object[] { isOn }; }
+
+    @Callback(direct = true) @Optional.Method(modid = "opencomputers")
+    public Object[] getInfo(Context context, Arguments args) {
+        return new Object[] { tanks[0].getFill(), tanks[0].getMaxFill(), tanks[1].getFill(), tanks[1].getMaxFill(),
+                tanks[2].getFill(), tanks[2].getMaxFill(), heat, fluxLastBase + fluxLastReaction, isOn };
+    }
+
+    @Override @Optional.Method(modid = "opencomputers")
+    public String[] methods() { return new String[] { "getComponentName", "getHeat", "getFlux", "getCoolantInfo", "getWasteInfo", "isOn", "getInfo" }; }
+
+    @Override @Optional.Method(modid = "opencomputers")
+    public Object[] invoke(String method, Context context, Arguments args) throws Exception {
+        switch (method) {
+            case "getComponentName": return new Object[] { getComponentName() };
+            case "getHeat": return getHeat(context, args);
+            case "getFlux": return getFlux(context, args);
+            case "getCoolantInfo": return getCoolantInfo(context, args);
+            case "getWasteInfo": return getWasteInfo(context, args);
+            case "isOn": return isOn(context, args);
+            case "getInfo": return getInfo(context, args);
+            default: throw new NoSuchMethodException(method);
+        }
     }
 
     public static final String[] ROR = new String[] {
