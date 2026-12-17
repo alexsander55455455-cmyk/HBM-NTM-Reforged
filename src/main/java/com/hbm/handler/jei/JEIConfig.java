@@ -136,6 +136,7 @@ public class JEIConfig implements IModPlugin {
     static final String PUREX = "hbm.purex";
     static final String ROCK_MILL = "hbm.rock_mill";
     static final String SPACE_ASSEMBLER = "hbm.space_assembler";
+    static final String MINING_SATELLITE_LOOT = "hbm.mining_satellite_loot";
     static final String SUPER_COMPUTER = "hbm.super_computer";
     private AmmoPressHandler ammoPressHandler;
     private AnnihilatorHandler annihilatorHandler;
@@ -302,6 +303,7 @@ public class JEIConfig implements IModPlugin {
         registry.addRecipeCatalyst(new ItemStack(ModBlocks.machine_rockmill), ROCK_MILL);
         registry.addRecipeCatalyst(new ItemStack(ModItems.satellite, 1, com.hbm.items.machine.ItemSatellitePayload.EnumSatelliteType.SCIENCE_ASSEMBLER.ordinal()), SPACE_ASSEMBLER);
         registry.addRecipeCatalyst(new ItemStack(ModBlocks.machine_supercomputer), SUPER_COMPUTER);
+        registry.addRecipeCatalyst(new ItemStack(ModBlocks.sat_dock), MINING_SATELLITE_LOOT);
         registry.addRecipeCatalyst(new ItemStack(ModBlocks.pwr_controller), PWR);
 
         registry.addRecipes(assemblyMachineRecipeHandler.getRecipes(), ASSEMBLY_MACHINE);
@@ -381,6 +383,7 @@ public class JEIConfig implements IModPlugin {
         registry.addRecipes(purexHandler.getRecipes(), PUREX);
         registry.addRecipes(rockMillHandler.getRecipes(), ROCK_MILL);
         registry.addRecipes(spaceAssemblerHandler.getRecipes(), SPACE_ASSEMBLER);
+        registry.addRecipes(MiningSatelliteLootHandler.getRecipes(), MINING_SATELLITE_LOOT);
         registry.addRecipes(superComputerHandler.getRecipes(), SUPER_COMPUTER);
         registry.addRecipes(pwrHandler.getRecipes(), PWR);
         for (int i = 0; i < customMachineHandlers.size(); i++) {
@@ -717,6 +720,7 @@ public class JEIConfig implements IModPlugin {
                 purexHandler = new PUREXRecipeHandler(help),
                 rockMillHandler = new RockMillRecipeHandler(help),
                 spaceAssemblerHandler = new SpaceAssemblerRecipeHandler(help),
+                new MiningSatelliteLootHandler(help),
                 superComputerHandler = new SuperComputerRecipeHandler(help),
                 new GasCentrifugeRecipeHandler(help),
                 new BreederRecipeHandler(help),

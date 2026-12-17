@@ -9173,3 +9173,7 @@ tile.vending_machine.name=Торговый автомат
 item.battery_sc.desc=Радиовольтаические устройства не подходят для$аккумуляторных разъемов! Выходная мощность может$быть нестабильной, и может возникнуть опасное$искрение!
 desc.satellite.mass=Масса: %s кг
 item.sat.desc.launch_by_hand=Можно использовать вручную
+jei.mining_satellite_loot=Добыча спутников
+jei.mining_satellite_possible=Возможная добыча
+jei.mining_satellite_amount=Количество: %s
+jei.mining_satellite_chance=Шанс за попытку: %s
