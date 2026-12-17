@@ -338,7 +338,7 @@ public class TileEntityMachineFluidTank extends TileEntityMachineBase implements
             ParticleUtil.spawnGasFlame(world, pos.getX() + rand.nextDouble(), pos.getY() + 0.5 + rand.nextDouble(), pos.getZ() + rand.nextDouble(), rand.nextGaussian() * 0.2, 0.1, rand.nextGaussian() * 0.2);
 
             if (world.getTotalWorldTime() % 5 == 0) {
-                FT_Polluting.pollute(world, pos.getX(), pos.getY(), pos.getZ(), tank.getTankType(), FluidTrait.FluidReleaseType.BURN, amount * 5);
+                FluidTrait.onRelease(world, pos.getX(), pos.getY(), pos.getZ(), tank.getTankType(), tank, FluidTrait.FluidReleaseType.BURN, amount * 5);
             }
 
         } else if (type.hasTrait(FluidTraitSimple.FT_Gaseous.class) || type.hasTrait(FluidTraitSimple.FT_Gaseous_ART.class)) {
@@ -355,7 +355,7 @@ public class TileEntityMachineFluidTank extends TileEntityMachineBase implements
             }
 
             if (world.getTotalWorldTime() % 5 == 0) {
-                FT_Polluting.pollute(world, pos.getX(), pos.getY(), pos.getZ(), tank.getTankType(), FluidTrait.FluidReleaseType.SPILL, amount * 5);
+                FluidTrait.onRelease(world, pos.getX(), pos.getY(), pos.getZ(), tank.getTankType(), tank, FluidTrait.FluidReleaseType.SPILL, amount * 5);
             }
         }
     }

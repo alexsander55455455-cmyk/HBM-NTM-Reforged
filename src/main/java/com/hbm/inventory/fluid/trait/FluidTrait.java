@@ -3,6 +3,7 @@ package com.hbm.inventory.fluid.trait;
 import com.google.common.collect.HashBiMap;
 import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonWriter;
+import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.inventory.fluid.trait.FluidTraitSimple.*;
 import net.minecraft.world.World;
@@ -63,5 +64,13 @@ public abstract class FluidTrait {
 		VOID,	//if fluid is deleted entirely, shouldn't be used
 		BURN,	//if fluid is burned or combusted
 		SPILL	//if fluid is spilled via leakage or the container breaking
+	}
+
+	/** Dispatch every registered trait, not just pollution, for a fluid release. */
+	public static void onRelease(World world, int x, int y, int z, FluidType type, FluidTankNTM tank, FluidReleaseType release, int amount) {
+		if (amount <= 0) return;
+		for (FluidTrait trait : type.traits.values()) {
+			trait.onFluidRelease(world, x, y, z, tank, amount, release);
+		}
 	}
 }

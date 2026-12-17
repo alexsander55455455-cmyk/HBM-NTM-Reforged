@@ -8,7 +8,6 @@ import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.inventory.fluid.trait.FT_Flammable;
-import com.hbm.inventory.fluid.trait.FT_Polluting;
 import com.hbm.inventory.fluid.trait.FluidTrait;
 import com.hbm.inventory.fluid.trait.FluidTraitSimple;
 import com.hbm.lib.DirPos;
@@ -65,7 +64,7 @@ public class TileEntityMachineDrain extends TileEntityLoadedBase implements IFlu
                 }
                 int toSpill = Math.max(tank.getFill() / 2, 1);
                 tank.setFill(tank.getFill() - toSpill);
-                FT_Polluting.pollute(world, pos.getX(), pos.getY(), pos.getZ(), tank.getTankType(), FluidTrait.FluidReleaseType.SPILL, toSpill);
+                FluidTrait.onRelease(world, pos.getX(), pos.getY(), pos.getZ(), tank.getTankType(), tank, FluidTrait.FluidReleaseType.SPILL, toSpill);
 
                 if (toSpill >= 100 && world.rand.nextInt(20) == 0 && tank.getTankType().hasTrait(FluidTraitSimple.FT_Liquid.class) && tank.getTankType().hasTrait(FluidTraitSimple.FT_Viscous.class) && tank.getTankType().hasTrait(FT_Flammable.class)) {
                     ForgeDirection dir = ForgeDirection.getOrientation(this.getBlockMetadata() - 10);

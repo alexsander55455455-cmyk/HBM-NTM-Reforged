@@ -52,8 +52,8 @@ public class FT_Polluting extends FluidTrait {
 
     @Override
     public void onFluidRelease(World world, int x, int y, int z, FluidTankNTM tank, int overflowAmount, FluidReleaseType type) {
-        if(type == FluidReleaseType.SPILL) for(Map.Entry<PollutionHandler.PollutionType, Float> entry : releaseMap.entrySet()) PollutionHandler.incrementPollution(world, new BlockPos(x, y, z), entry.getKey(), entry.getValue());
-        if(type == FluidReleaseType.BURN) for(Map.Entry<PollutionHandler.PollutionType, Float> entry : burnMap.entrySet()) PollutionHandler.incrementPollution(world, new BlockPos(x, y, z), entry.getKey(), entry.getValue());
+        if(type == FluidReleaseType.SPILL) for(Map.Entry<PollutionHandler.PollutionType, Float> entry : releaseMap.entrySet()) PollutionHandler.incrementPollution(world, new BlockPos(x, y, z), entry.getKey(), entry.getValue() * overflowAmount);
+        if(type == FluidReleaseType.BURN) for(Map.Entry<PollutionHandler.PollutionType, Float> entry : burnMap.entrySet()) PollutionHandler.incrementPollution(world, new BlockPos(x, y, z), entry.getKey(), entry.getValue() * overflowAmount);
     }
 
     @Override

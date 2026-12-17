@@ -7,7 +7,7 @@ import com.hbm.inventory.RecipesCommon.AStack;
 import com.hbm.inventory.container.ContainerBlastFurnace;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
-import com.hbm.inventory.fluid.trait.FT_Polluting;
+import com.hbm.inventory.fluid.trait.FluidTrait;
 import com.hbm.inventory.fluid.trait.FluidTrait.FluidReleaseType;
 import com.hbm.inventory.gui.GUIBlastFurnace;
 import com.hbm.inventory.recipes.BlastFurnaceRecipesNT;
@@ -120,7 +120,7 @@ public class TileEntityMachineBlastFurnace extends TileEntityMachineBase impleme
                     if(this.tanks[1].getFill() > this.tanks[1].getMaxFill()) {
                         int spill = this.tanks[1].getFill() - this.tanks[1].getMaxFill();
                         this.tanks[1].getTankType().onFluidRelease(world, pos.getX(), pos.getY() + 7, pos.getZ(), tanks[1], spill);
-                        FT_Polluting.pollute(world, pos.getX(), pos.getY(), pos.getZ(), tanks[1].getTankType(), FluidReleaseType.SPILL, spill);
+                        FluidTrait.onRelease(world, pos.getX(), pos.getY() + 7, pos.getZ(), tanks[1].getTankType(), tanks[1], FluidReleaseType.SPILL, spill);
                         this.tanks[1].setFill(this.tanks[1].getMaxFill());
                     }
                 }

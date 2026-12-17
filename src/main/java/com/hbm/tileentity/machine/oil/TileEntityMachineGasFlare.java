@@ -10,7 +10,6 @@ import com.hbm.inventory.container.ContainerMachineGasFlare;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.inventory.fluid.trait.FT_Flammable;
-import com.hbm.inventory.fluid.trait.FT_Polluting;
 import com.hbm.inventory.fluid.trait.FluidTrait;
 import com.hbm.inventory.fluid.trait.FluidTraitSimple;
 import com.hbm.inventory.gui.GUIMachineGasFlare;
@@ -156,7 +155,7 @@ public class TileEntityMachineGasFlare extends TileEntityMachineBase
                             this.world.playSound(null, this.pos.getX(), this.pos.getY() + 11, this.pos.getZ(), SoundEvents.BLOCK_FIRE_EXTINGUISH, SoundCategory.BLOCKS, getVolume(1.5F), 0.5F);
 
                         if(world.getTotalWorldTime() % 5 == 0 && eject > 0) {
-                            FT_Polluting.pollute(world, pos.getX(), pos.getY(), pos.getZ(), tank.getTankType(), FluidTrait.FluidReleaseType.SPILL, eject * 5);
+                            FluidTrait.onRelease(world, pos.getX(), pos.getY(), pos.getZ(), tank.getTankType(), tank, FluidTrait.FluidReleaseType.SPILL, eject * 5);
                         }
                     }
                 } else {
@@ -192,7 +191,7 @@ public class TileEntityMachineGasFlare extends TileEntityMachineBase
                             this.world.playSound(null, this.pos.getX(), this.pos.getY() + 11, this.pos.getZ(), HBMSoundHandler.flamethrowerShoot, SoundCategory.BLOCKS, getVolume(1.5F), 0.75F);
 
                         if (world.getTotalWorldTime() % 5 == 0 && eject > 0) {
-                            FT_Polluting.pollute(world, pos.getX(), pos.getY(), pos.getZ(), tank.getTankType(), FluidTrait.FluidReleaseType.BURN, eject * 5);
+                            FluidTrait.onRelease(world, pos.getX(), pos.getY(), pos.getZ(), tank.getTankType(), tank, FluidTrait.FluidReleaseType.BURN, eject * 5);
                         }
                     }
                 }

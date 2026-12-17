@@ -12,7 +12,6 @@ import com.hbm.inventory.container.ContainerMachineAnnihilator;
 import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
-import com.hbm.inventory.fluid.trait.FT_Polluting;
 import com.hbm.inventory.fluid.trait.FluidTrait;
 import com.hbm.inventory.gui.GUIMachineAnnihilator;
 import com.hbm.items.machine.IItemFluidIdentifier;
@@ -88,7 +87,7 @@ public class TileEntityMachineAnnihilator extends TileEntityMachineBase implemen
                     didSomething = true;
                 }
                 if(tank.getFill() > 0) {
-                    FT_Polluting.pollute(world, getPos().getX(), getPos().getY(), getPos().getZ(), tank.getTankType(), FluidTrait.FluidReleaseType.BURN, tank.getFill() * 2);
+                    FluidTrait.onRelease(world, getPos().getX(), getPos().getY(), getPos().getZ(), tank.getTankType(), tank, FluidTrait.FluidReleaseType.BURN, tank.getFill() * 2);
                     tryAddPayout(data.pushToPool(pool, tank.getTankType(), tank.getFill(), false));
                     tank.setFill(0);
                     this.markChanged();
