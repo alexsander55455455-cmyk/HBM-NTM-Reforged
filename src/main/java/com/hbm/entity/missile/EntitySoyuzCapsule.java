@@ -4,11 +4,13 @@ import com.hbm.blocks.ModBlocks;
 import com.hbm.interfaces.AutoRegister;
 import com.hbm.items.ModItems;
 import com.hbm.tileentity.machine.TileEntitySoyuzCapsule;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.World;
@@ -40,25 +42,31 @@ public class EntitySoyuzCapsule extends EntityThrowable {
 		if(posY > 600)
 			posY = 600;
         
-        if(this.world.getBlockState(new BlockPos((int)this.posX, (int)this.posY, (int)this.posZ)).getBlock() != Blocks.AIR) {
-        	
-    		this.setDead();
-    		
-    		if(!world.isRemote) {
-    			world.setBlockState(new BlockPos((int)(this.posX), (int)(this.posY + 1), (int)(this.posZ)), ModBlocks.soyuz_capsule.getDefaultState());
-    			
-    			TileEntitySoyuzCapsule capsule = (TileEntitySoyuzCapsule)world.getTileEntity(new BlockPos((int)(this.posX), (int)(this.posY + 1), (int)(this.posZ)));
-    			if(capsule != null) {
-    				
-    				for(int i = 0; i < payload.length; i++) {
-    					capsule.inventory.setStackInSlot(i, payload[i] == null ? ItemStack.EMPTY : payload[i]);
-    				}
-    			}
-    			ItemStack stack = ItemStack.EMPTY;
+        BlockPos ground = new BlockPos(this.posX, this.posY, this.posZ);
+        if (world.getBlockState(ground).getBlock() == Blocks.AIR || world.isRemote) return;
 
-				capsule.inventory.setStackInSlot(18, new ItemStack(ModItems.missile_soyuz, 1, soyuz));
-    		}
+        BlockPos landing = ground.up();
+        IBlockState previous = world.getBlockState(landing);
+        // Never overwrite an occupied block or discard cargo when placement fails.
+        if (!previous.getBlock().isReplaceable(world, landing) ||
+                !world.setBlockState(landing, ModBlocks.soyuz_capsule.getDefaultState())) {
+            this.motionX = this.motionY = this.motionZ = 0;
+            return;
         }
+        TileEntity tile = world.getTileEntity(landing);
+        if (!(tile instanceof TileEntitySoyuzCapsule)) {
+            if (world.getBlockState(landing).getBlock() == ModBlocks.soyuz_capsule) {
+                world.setBlockState(landing, previous);
+            }
+            this.motionX = this.motionY = this.motionZ = 0;
+            return;
+        }
+        TileEntitySoyuzCapsule capsule = (TileEntitySoyuzCapsule) tile;
+        for (int i = 0; i < payload.length; i++) {
+            capsule.inventory.setStackInSlot(i, payload[i] == null ? ItemStack.EMPTY : payload[i].copy());
+        }
+        capsule.inventory.setStackInSlot(18, new ItemStack(ModItems.missile_soyuz, 1, soyuz));
+        this.setDead();
     }
 
 	@Override
