@@ -212,6 +212,7 @@ public class TileMappings {
         put(TileEntityTrappedBrick.class, "tileentity_trapped_brick");
         put(TileEntityWatzStruct.class, "tileentity_watz_struct");
         put(TileEntityITERStruct.class, "tileentity_iter_struct");
+        put(TileEntityStructureMarker.class, "tileentity_structure_marker");
         put(TileEntityICFStruct.class, "tileentity_icf_struct");
         put(TileEntityHadronDiode.class, "tileentity_hadron_diode");
         put(TileEntityHadronPower.class, "tileentity_hadron_power");

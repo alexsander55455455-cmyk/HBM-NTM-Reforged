@@ -74,6 +74,7 @@ public class RenderITERMultiblock extends TileEntitySpecialRenderer<TileEntityIT
         GlStateManager.enableAlpha();
         GlStateManager.depthMask(true);
         GlStateManager.enableLighting();
+        GlStateManager.color(1F, 1F, 1F, 1F);
         GlStateManager.popMatrix();
     }
 }

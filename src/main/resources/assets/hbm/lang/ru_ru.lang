@@ -8234,6 +8234,7 @@ tile.struct_launcher.name=Блок-компонент пусковой площ�
 tile.struct_launcher_core.name=Compact Launch Pad Core Component
 tile.struct_launcher_core_large.name=Ядро большой пусковой площадки
 tile.struct_plasma_core.name=Ядро нагревателя плазмы
+tile.marker_structure.name=Маркер конструкции S.A.F.E.
 tile.struct_scaffold.name=Подмосток пусковой площадки
 tile.struct_soyuz_core.name=Ядро стартовой площадки Союза
 tile.struct_torus_core.name=Ядро основной камеры (термоядерный реактор)

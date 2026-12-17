@@ -65,6 +65,7 @@ public class RenderPlasmaMultiblock extends TileEntitySpecialRenderer<TileEntity
         GlStateManager.enableAlpha();
         GlStateManager.depthMask(true);
         GlStateManager.enableLighting();
+        GlStateManager.color(1F, 1F, 1F, 1F);
         GlStateManager.popMatrix();
     }
 }

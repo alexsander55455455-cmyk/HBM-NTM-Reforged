@@ -330,6 +330,19 @@ public class FWatz {
         world.setBlockState(mPos.setPos(x + 9, y + 1, z + 3), ModBlocks.fwatz_hatch.getDefaultState().withProperty(BlockHorizontal.FACING, EnumFacing.NORTH), 3);
 	}
 
+	public static Block getHullBlock(char symbol) {
+		return switch(symbol) {
+			case 'X' -> ModBlocks.fwatz_scaffold;
+			case 'H' -> ModBlocks.fwatz_hatch;
+			case 'S' -> ModBlocks.fwatz_cooler;
+			case 'T' -> ModBlocks.fwatz_tank;
+			case 'M' -> ModBlocks.fwatz_conductor;
+			case 'C' -> ModBlocks.fwatz_computer;
+			case '#' -> ModBlocks.fwatz_core;
+			default -> null;
+		};
+	}
+
 	public static boolean checkHull(World world, BlockPos pos) {
 		MutableBlockPos mPos = new BlockPos.MutableBlockPos();
 		int x = pos.getX() - 9;
@@ -339,43 +352,9 @@ public class FWatz {
 		for(int i = 0; i < 19; i++) {
 			for(int j = 0; j < 13; j++) {
 				for(int k = 0; k < 19; k++) {
-					String c = fwatz[j][i].substring(k, k + 1);
-					Block b = Blocks.AIR;
-					boolean flag2 = false;
-
-					if(c.equals("X")) {
-						b = ModBlocks.fwatz_scaffold;
-						flag2 = true;
-					}
-					if(c.equals("H")) {
-						b = ModBlocks.fwatz_hatch;
-						flag2 = true;
-					}
-					if(c.equals("S")) {
-						b = ModBlocks.fwatz_cooler;
-						flag2 = true;
-					}
-					if(c.equals("T")) {
-						b = ModBlocks.fwatz_tank;
-						flag2 = true;
-					}
-					if(c.equals("M")) {
-						b = ModBlocks.fwatz_conductor;
-						flag2 = true;
-					}
-					if(c.equals("C")) {
-						b = ModBlocks.fwatz_computer;
-						flag2 = true;
-					}
-					if(c.equals("#")) {
-						b = ModBlocks.fwatz_core;
-						flag2 = true;
-					}
-					
-					if(flag2)
-						if(world.getBlockState(mPos.setPos(x + i, y + j, z + k)).getBlock() != b){
-							return false;
-						}
+					Block required = getHullBlock(fwatz[j][i].charAt(k));
+					if(required != null && world.getBlockState(mPos.setPos(x + i, y + j, z + k)).getBlock() != required)
+						return false;
 				}
 			}
 		}

@@ -8245,6 +8245,7 @@ tile.struct_launcher.name=Launch Pad Component Block
 tile.struct_launcher_core.name=Compact Launcher Core Component
 tile.struct_launcher_core_large.name=Launch Table Core Component
 tile.struct_plasma_core.name=Plasma Heater Core Component
+tile.marker_structure.name=S.A.F.E. Structure Marker
 tile.struct_scaffold.name=Launch Pad Scaffold Block
 tile.struct_soyuz_core.name=Soyuz Launcher Core Component
 tile.struct_torus_core.name=Fusion Reactor Vessel Core Component

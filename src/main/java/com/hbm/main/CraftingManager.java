@@ -899,6 +899,7 @@ public class CraftingManager {
 		addRecipeAuto(new ItemStack(ModBlocks.fwatz_scaffold, 2), "IPI", "P P", "IPI", 'I', W.ingot(), 'P', getReflector());
 		addRecipeAuto(new ItemStack(ModBlocks.fwatz_conductor, 2), "IPI", "PFP", "IPI", 'I', TI.plate(), 'P', ModItems.coil_magnetized_tungsten, 'F', ModBlocks.hadron_coil_neodymium);
 		addShapelessAuto(new ItemStack(ModBlocks.fusion_heater), ModBlocks.fusion_hatch );
+		addRecipeAuto(new ItemStack(ModBlocks.marker_structure), "L", "G", "R", 'L', LAPIS.dust(), 'G', Items.GLOWSTONE_DUST, 'R', Blocks.REDSTONE_TORCH);
 		addRecipeAuto(new ItemStack(ModBlocks.struct_plasma_core, 1), "CBC", "BHB", "CBC", 'C', DictFrame.fromOne(ModItems.circuit, EnumCircuitType.ADVANCED), 'B', ModBlocks.machine_desh_battery, 'H', ModBlocks.fusion_heater);
 		addShapelessAuto(new ItemStack(ModItems.energy_core), ModItems.fusion_core, ModItems.fuse );
 		addRecipeAuto(new ItemStack(ModItems.catalytic_converter, 1), "PCP", "PBP", "PCP", 'P', ANY_HARDPLASTIC.ingot(), 'C', CO.dust(), 'B', ANY_BISMOID.ingot() );

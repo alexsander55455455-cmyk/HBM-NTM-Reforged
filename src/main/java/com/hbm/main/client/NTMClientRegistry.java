@@ -390,6 +390,13 @@ public class NTMClientRegistry {
         StaticTesrBakedModels.registerSprites(map);
         StaticDecoBakedModels.registerSprites(map);
 
+        RenderStructureMarker.registerSprites(map);
+        RenderITERMultiblock.magnetSprite = map.registerSprite(new ResourceLocation(Tags.MODID, "blocks/fusion_conductor_side_alt3"));
+        RenderITERMultiblock.solenoidSprite = map.registerSprite(new ResourceLocation(Tags.MODID, "blocks/fusion_center_side_alt"));
+        RenderITERMultiblock.motorSprite = map.registerSprite(new ResourceLocation(Tags.MODID, "blocks/fusion_motor_side_alt"));
+        RenderPlasmaMultiblock.heaterSide = map.registerSprite(new ResourceLocation(Tags.MODID, "blocks/fusion_heater_side"));
+        RenderPlasmaMultiblock.heaterTop = map.registerSprite(new ResourceLocation(Tags.MODID, "blocks/fusion_heater_top"));
+
         //Debug stuff
         debugPower = map.registerSprite(new ResourceLocation(Tags.MODID, "particle/debug_power"));
         debugFluid = map.registerSprite(new ResourceLocation(Tags.MODID, "particle/debug_fluid"));
