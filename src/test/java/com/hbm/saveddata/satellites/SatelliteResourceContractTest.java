@@ -23,7 +23,12 @@ class SatelliteResourceContractTest {
     @Test
     void pileAndSatelliteManualsAreValidJson() throws Exception {
         assertJsonDirectory(ASSETS.resolve("manual/pile"), 5);
-        assertJsonDirectory(ASSETS.resolve("manual/satellite"), 12);
+        // QMAW composition added two articles and two shared templates in 9fe27aa6.
+        Path satelliteManuals = ASSETS.resolve("manual/satellite");
+        assertJsonDirectory(satelliteManuals, 16);
+        for (String page : Arrays.asList("relaysat.json", "science.json", "template_satellites.json", "template_satoverview.json")) {
+            assertTrue(Files.isRegularFile(satelliteManuals.resolve(page)), page);
+        }
     }
 
     @Test
