@@ -8,10 +8,12 @@ import net.minecraft.client.renderer.RenderGlobal;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumBlockRenderType;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
+import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
@@ -118,6 +120,42 @@ public class BlockCargoElevator extends BlockDummyable {
 
         return true;
     }
+
+    @Override
+    public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
+        TileEntity tile = findCoreTE(world, pos);
+        if (!(tile instanceof TileEntityCargoElevator elevator)) {
+            super.getDrops(drops, world, pos, state, fortune);
+            return;
+        }
+
+        int remaining = Math.max(1, elevator.height + 1);
+        while (remaining > 0) {
+            int count = Math.min(64, remaining);
+            drops.add(new ItemStack(this, count));
+            remaining -= count;
+        }
+    }
+
+    @Override
+    public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, EntityPlayer player, boolean willHarvest) {
+        if (willHarvest) {
+            // Keep the multiblock and its height available until Forge asks for the drops.
+            onBlockHarvested(world, pos, state, player);
+            return true;
+        }
+        return super.removedByPlayer(state, world, pos, player, false);
+    }
+
+    @Override
+    public void harvestBlock(World world, EntityPlayer player, BlockPos pos, IBlockState state, TileEntity tile, ItemStack tool) {
+        try {
+            super.harvestBlock(world, player, pos, state, tile, tool);
+        } finally {
+            world.setBlockToAir(pos);
+        }
+    }
+
 
     @Override
     public void addCollisionBoxToList(IBlockState state, World world, BlockPos pos, AxisAlignedBB entityBox, List<AxisAlignedBB> collidingBoxes, @Nullable Entity entityIn, boolean isActualState) {
