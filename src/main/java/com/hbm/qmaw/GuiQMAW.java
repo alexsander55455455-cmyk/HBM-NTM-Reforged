@@ -122,6 +122,11 @@ public class GuiQMAW extends GuiScreen {
                         linkComponent = new QComponentLink(link.substring(pipe + 1, link.length()), link.substring(0, pipe) + suffix);
                     }
 
+                    String destination = pipe == -1 ? link : link.substring(pipe + 1);
+                    if (qmawID.equals(destination)) {
+                        linkComponent.setColor(0xA0A0A0, 0xA0A0A0);
+                    }
+
                     // append to current line
                     int width = linkComponent.getWidth();
                     if(width + currentLineWidth <= maxLineLength) {

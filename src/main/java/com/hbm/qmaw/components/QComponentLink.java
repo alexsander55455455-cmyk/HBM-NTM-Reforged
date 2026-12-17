@@ -82,6 +82,7 @@ public class QComponentLink extends ManualElement {
 
     @Override
     public void onClick(GuiQMAW gui) {
+        if (gui.qmawID.equals(link)) return;
         QuickManualAndWiki qmaw = QMAWLoader.qmaw.get(link);
         if(qmaw != null) {
             Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.getRecord(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F));
