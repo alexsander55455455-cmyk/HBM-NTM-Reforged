@@ -327,6 +327,7 @@ tasks.withType(JavaCompile).configureEach {
             }
         }
         options.fork = true
+        options.forkOptions.memoryMaximumSize = '4g'
         javacExports.each { arg ->
             if (!options.forkOptions.jvmArgs.contains(arg)) {
                 options.forkOptions.jvmArgs.add(arg)
