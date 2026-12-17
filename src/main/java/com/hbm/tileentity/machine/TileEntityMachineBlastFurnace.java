@@ -52,7 +52,7 @@ public class TileEntityMachineBlastFurnace extends TileEntityMachineBase impleme
     public int fuel;
     public static final int FUEL_COAL = 200 * 8;
     public static final int FUEL_RATE = 200 * 4;
-    public static final int MAX_FUEL = FUEL_COAL * 16;
+    public static final int MAX_FUEL = FUEL_COAL * 24;
     public static final int FLUE_GAS = 100;
 
     public ModuleBurnTime burnModule = new ModuleBurnTime().setWoodHeatMod(0D);
