@@ -108,7 +108,7 @@ public class TileEntityMachineBlastFurnace extends TileEntityMachineBase impleme
                     inventory.getStackInSlot(1), inventory.getStackInSlot(2));
 
             if(recipe != null && this.fuel >= FUEL_RATE && this.hasQuantities(recipe) && this.canOutput(recipe)) {
-                this.speed = MathHelper.clamp(0.5F + this.tanks[0].getFill() * 4F / this.tanks[0].getMaxFill(), 0.5F, 3F);
+                this.speed = MathHelper.clamp(1F + this.tanks[0].getFill() * 8F / this.tanks[0].getMaxFill(), 1F, 5F);
                 this.isProgressing = true;
                 this.progress += speed / recipe.duration;
 
