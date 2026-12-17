@@ -123,6 +123,7 @@ public class TileEntityFluidCounterValve extends TileEntityPipeBaseNT implements
     @Override
     public String runRORFunction(String name, String[] params) {
         if (name.equals(PREFIX_FUNCTION + "reset")) {
+            updateCounter();
             counter = 0;
             markDirty();
         } else if (name.equalsIgnoreCase(PREFIX_FUNCTION + "setstate") && params.length > 0) {
@@ -151,6 +152,7 @@ public class TileEntityFluidCounterValve extends TileEntityPipeBaseNT implements
     @Callback(direct = true)
     @Optional.Method(modid = "opencomputers")
     public Object[] resetCounter(Context context, Arguments args) {
+        updateCounter();
         counter = 0;
         markDirty();
         return new Object[]{};
