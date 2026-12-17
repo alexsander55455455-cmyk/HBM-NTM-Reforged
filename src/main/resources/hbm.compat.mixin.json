@@ -15,7 +15,6 @@
     "MixinTextureAtlasSpriteCursedAddonMetadata"
   ],
   "mixins": [
-    "MixinFMLModContainerCursedAddonCompatibility",
     "MixinJsonUtilsCursedAddonItemAlias"
   ],
   "server": [],

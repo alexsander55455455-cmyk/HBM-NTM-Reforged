@@ -6,6 +6,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import zone.rong.mixinbooter.IEarlyMixinLoader;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -87,14 +88,17 @@ public class HbmCorePlugin implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
     @Override
     public List<String> getMixinConfigs() {
-        return Arrays.asList(
+        List<String> configs = new ArrayList<>(Arrays.asList(
                 "hbm.compat.mixin.json",
                 "hbm.common.mixin.json",
                 "hbm.mod.mixin.json",
                 "hbm.vanilla.mixin.json",
                 "hbmspace.default.mixin.json",
                 "hbmspace.mod.mixin.json"
-        );
+        ));
+        // Cleanroom loads FMLModContainer before early mixin configurations are prepared.
+        if (brand != Brand.CLEANROOM) configs.add("hbm.fmlversion.mixin.json");
+        return configs;
     }
 
     public enum Brand {
