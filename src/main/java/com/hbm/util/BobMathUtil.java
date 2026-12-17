@@ -77,6 +77,8 @@ public class BobMathUtil {
     }
 
     public static String getShortNumber(long number) {
+        if (number == Long.MIN_VALUE) return "-INFINITE";
+        if (number <= -1000) return "-" + getShortNumber(-number);
         if (number < 1000) {
             return String.valueOf(number);
         } else if (number < 1_000_000) {
