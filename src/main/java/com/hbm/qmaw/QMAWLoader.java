@@ -205,19 +205,22 @@ public class QMAWLoader implements ISelectiveResourceReloadListener {
 
     /** Opens a resource pack folder, skips to the manual folder, then tries to dissect that */
     public static void dissectFolder(File folder) {
-        File manualFolder = new File(folder, "/assets/manual");
-        if(manualFolder.exists() && manualFolder.isDirectory()) dissectManualFolder(manualFolder);
+        // Retain legacy Reforged folder packs; the standard namespaced path takes priority.
+        File legacyFolder = new File(folder, "assets/manual");
+        if (legacyFolder.isDirectory()) dissectManualFolder(legacyFolder);
+        File manualFolder = new File(folder, "assets/hbm/manual");
+        if (manualFolder.isDirectory()) dissectManualFolder(manualFolder);
     }
 
     /** Anal bleeding */
     public static void dissectManualFolder(File folder) {
 
         File[] files = folder.listFiles();
+        if (files == null) return;
         for(File file : files) {
             String name = file.getName();
             if(file.isFile() && name.endsWith(".json")) {
-                try {
-                    Reader reader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8);
+                try (Reader reader = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8)) {
                     JsonObject obj = (JsonObject) parser.parse(reader);
                     registerJson(name, obj);
                     logFoundManual(name);
