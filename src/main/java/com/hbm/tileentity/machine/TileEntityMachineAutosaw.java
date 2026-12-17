@@ -9,6 +9,8 @@ import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.inventory.fluid.tank.FluidTankNTM;
 import com.hbm.lib.ModDamageSource;
+import com.hbm.main.MainRegistry;
+import com.hbm.sound.AudioWrapper;
 import com.hbm.packet.toclient.AuxParticlePacketNT;
 import com.hbm.packet.toclient.BufPacket;
 import com.hbm.tileentity.IBufPacketReceiver;
@@ -20,6 +22,7 @@ import net.minecraft.block.*;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.SoundEvents;
@@ -81,6 +84,7 @@ public class TileEntityMachineAutosaw extends TileEntityLoadedBase implements IB
 
     public float spin;
     public float lastSpin;
+    private AudioWrapper audio;
 
     public TileEntityMachineAutosaw() {
         this.tank = new FluidTankNTM(Fluids.WOODOIL, 100).withOwner(this);
@@ -227,6 +231,9 @@ public class TileEntityMachineAutosaw extends TileEntityLoadedBase implements IB
                 world.spawnParticle(EnumParticleTypes.SMOKE_NORMAL, pos.getX() + 0.5 + vec.x, pos.getY() + 2.0625, pos.getZ() + 0.5 + vec.z, 0, 0, 0);
             }
 
+            EntityPlayer player = MainRegistry.proxy.me();
+            updateEngineAudio(player != null && player.getDistanceSq(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) < 225);
+
             if (this.spin >= 360F) {
                 this.spin -= 360F;
                 this.lastSpin -= 360F;
@@ -246,6 +253,46 @@ public class TileEntityMachineAutosaw extends TileEntityLoadedBase implements IB
                 this.rotationPitch = this.syncPitch;
             }
         }
+    }
+
+    void updateEngineAudio(boolean inRange) {
+        if (isOn && !isSuspended && inRange) {
+            if (audio == null) {
+                audio = createAudioLoop();
+                audio.startSound();
+            } else if (!audio.isPlaying()) {
+                audio = rebootAudio(audio);
+            }
+            audio.keepAlive();
+            audio.updateVolume(getVolume(1F));
+        } else {
+            stopEngineAudio();
+        }
+    }
+
+    private void stopEngineAudio() {
+        if (audio != null) {
+            audio.stopSound();
+            audio = null;
+        }
+    }
+
+    @Override
+    public AudioWrapper createAudioLoop() {
+        return MainRegistry.proxy.getLoopedSound(new SoundEvent(new ResourceLocation("hbm:block.engine")), SoundCategory.BLOCKS,
+                pos.getX(), pos.getY(), pos.getZ(), 1.0F, 10F, 1.0F + world.rand.nextFloat() * 0.1F, 10);
+    }
+
+    @Override
+    public void onChunkUnload() {
+        super.onChunkUnload();
+        stopEngineAudio();
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        stopEngineAudio();
     }
 
     /**
