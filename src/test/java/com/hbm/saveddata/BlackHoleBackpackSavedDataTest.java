@@ -107,12 +107,20 @@ class BlackHoleBackpackSavedDataTest {
         data.readFromNBT(rootWithStorage(v2Storage(id, 7L, entries)));
         BlackHoleBackpackSavedData.BackpackStorage storage = data.getStorage(id);
 
+        long revision = storage.getRevision();
+        ItemStack simulated = storage.insertItem(40, withCount(prototype, 64), true, true);
+        assertEquals(54, simulated.getCount());
+        assertEquals(revision, storage.getRevision());
         ItemStack remainder = storage.insertItem(40, withCount(prototype, 64), false, true);
         assertFalse(remainder.isEmpty());
         assertEquals(54, remainder.getCount());
         assertEquals(Long.MAX_VALUE, storage.getSlotCount(0));
         assertEquals(0L, storage.getSlotCount(3));
         assertEquals(0L, storage.getSlotCount(40));
+        assertFalse(storage.isItemValid(0, withCount(prototype, 1), true));
+        assertEquals(5, storage.insertStackAnywhere(withCount(prototype, 5), true, true).getCount());
+        assertEquals(5, storage.insertStackAnywhere(withCount(prototype, 5), false, true).getCount());
+        assertEquals(1, storage.getFilledSlotCount());
 
         ItemStack extracted = storage.extractItem(0, 64, false);
         assertSameType(prototype, extracted);
@@ -510,6 +518,23 @@ class BlackHoleBackpackSavedDataTest {
         assertEquals(64L, storage.getSlotCount(1));
         assertEquals(64L, storage.getSlotCount(2));
         assertEquals(9L, storage.getSlotCount(3));
+    }
+
+    @Test
+    void disabledOverstackUsesOtherPartialSlotsOnlyWhenNoEmptySlotRemains() {
+        BlackHoleBackpackSavedData.BackpackStorage storage =
+                new BlackHoleBackpackSavedData().getStorage(UUID.randomUUID());
+        ItemStack paper = new ItemStack(Items.PAPER);
+        assertTrue(storage.insertItem(0, withCount(paper, 16), false, false, 3, false).isEmpty());
+        assertTrue(storage.insertItem(1, withCount(paper, 53), false, false, 3, false).isEmpty());
+        assertTrue(storage.insertItem(2, withCount(paper, 64), false, false, 3, false).isEmpty());
+        long revision = storage.getRevision();
+        assertTrue(storage.insertStackAnywhere(withCount(paper, 20), true, false, 3, false).isEmpty());
+        assertEquals(revision, storage.getRevision());
+        assertTrue(storage.insertStackAnywhere(withCount(paper, 20), false, false, 3, false).isEmpty());
+        assertEquals(25L, storage.getSlotCount(0));
+        assertEquals(64L, storage.getSlotCount(1));
+        assertEquals(64L, storage.getSlotCount(2));
     }
 
     @Test

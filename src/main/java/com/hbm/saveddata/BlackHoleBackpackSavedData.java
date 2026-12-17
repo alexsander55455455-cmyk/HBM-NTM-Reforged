@@ -228,16 +228,26 @@ public class BlackHoleBackpackSavedData extends WorldSavedData {
                                              int maxSlots, boolean allowOverstack) {
             if (!isNewContentAllowed(stack)) return stack;
             int limit = clampCapacity(maxSlots);
-            if (simulate) return simulateInsertAnywhere(stack, limit, allowOverstack);
-            if (autoSort && !simulate) ensureCompactInvariant(allowOverstack);
+            if (simulate) return simulateInsertAnywhere(stack, limit, autoSort, allowOverstack);
+            if (autoSort) ensureCompactInvariant(allowOverstack);
             ItemStack remaining = stack;
-            while (!remaining.isEmpty()) {
-                int destination = findMatchingSlotWithRoom(remaining, limit, allowOverstack);
+            if (allowOverstack) {
+                // A saturated canonical stack must return the excess, not allocate a duplicate.
+                int destination = findLargestMatchingSlot(stack, limit);
                 if (destination < 0) destination = findFirstEmptySlot(limit);
-                if (destination < 0) break;
-                ItemStack next = insertAtDestination(destination, remaining, simulate, allowOverstack);
-                if (next.getCount() == remaining.getCount()) break;
-                remaining = next;
+                if (destination >= 0) remaining = insertAtDestination(destination, stack, false, true);
+            } else {
+                // Keep the largest partial stack first; prefer a new slot for any remainder.
+                int destination = findMatchingSlotWithRoom(stack, limit, false);
+                if (destination >= 0) remaining = insertAtDestination(destination, remaining, false, false);
+                while (!remaining.isEmpty()) {
+                    destination = findFirstEmptySlot(limit);
+                    if (destination < 0) destination = findMatchingSlotWithRoom(remaining, limit, false);
+                    if (destination < 0) break;
+                    ItemStack next = insertAtDestination(destination, remaining, false, false);
+                    if (next.getCount() == remaining.getCount()) break;
+                    remaining = next;
+                }
             }
             if (autoSort && !simulate && remaining.getCount() != stack.getCount()) {
                 compactAndMergeStable(allowOverstack);
@@ -248,7 +258,24 @@ public class BlackHoleBackpackSavedData extends WorldSavedData {
             return remaining;
         }
 
-        private ItemStack simulateInsertAnywhere(ItemStack stack, int maxSlots, boolean allowOverstack) {
+        private ItemStack simulateInsertAnywhere(ItemStack stack, int maxSlots, boolean autoSort, boolean allowOverstack) {
+            if (allowOverstack) {
+                int destination = findLargestMatchingSlot(stack, maxSlots);
+                if (destination < 0) return findFirstEmptySlot(maxSlots) >= 0 ? ItemStack.EMPTY : stack;
+                long count = getEntry(destination).count;
+                if (autoSort) {
+                    // The actual insertion compacts existing same-variant entries before writing.
+                    count = 0L;
+                    for (StoredEntry entry : entries.values()) {
+                        if (entry != null && areSameType(entry.prototype, stack)) {
+                            count += Math.min(entry.count, Long.MAX_VALUE - count);
+                            if (count == Long.MAX_VALUE) break;
+                        }
+                    }
+                }
+                int moved = (int) Math.min((long) stack.getCount(), Long.MAX_VALUE - count);
+                return copyWithCount(stack, stack.getCount() - moved);
+            }
             long remaining = stack.getCount();
             long maximum = getMaximumSlotCount(stack, allowOverstack);
             int occupied = 0;
@@ -384,7 +411,10 @@ public class BlackHoleBackpackSavedData extends WorldSavedData {
             int limit = clampCapacity(maxSlots);
             if (slot < 0 || slot >= limit || !isNewContentAllowed(stack)) return false;
             if (autoSort) {
-                return findMatchingSlotWithRoom(stack, limit, allowOverstack) >= 0
+                if (allowOverstack) {
+                    return simulateInsertAnywhere(stack, limit, true, true).getCount() < stack.getCount();
+                }
+                return findMatchingSlotWithRoom(stack, limit, false) >= 0
                         || findFirstEmptySlot(limit) >= 0;
             }
             StoredEntry entry = getEntry(slot);
@@ -772,6 +802,22 @@ public class BlackHoleBackpackSavedData extends WorldSavedData {
                 }
             }
             return -1;
+        }
+
+        private int findLargestMatchingSlot(ItemStack stack, int maxSlots) {
+            if (stack.isEmpty()) return -1;
+            int bestSlot = -1;
+            long bestCount = -1L;
+            for (Map.Entry<Integer, StoredEntry> stored : entries.entrySet()) {
+                if (stored.getKey() >= maxSlots) break;
+                StoredEntry entry = stored.getValue();
+                if (entry != null && entry.count > bestCount && entry.count > 0L
+                        && areSameType(entry.prototype, stack)) {
+                    bestSlot = stored.getKey();
+                    bestCount = entry.count;
+                }
+            }
+            return bestSlot;
         }
 
         private int findMatchingSlotWithRoom(ItemStack stack) {
