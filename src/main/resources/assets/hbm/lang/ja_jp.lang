@@ -8046,3 +8046,21 @@ weapon.elecGun.glass_cannon.visible=可視光線
 weapon.elecGun.glass_cannon.xray=X線
 weapon.elecGun.modeChange=リンアタック
 
+
+# X5846 interface translations (existing local keys preserved)
+container.rttyPager=RoR - ポケベル
+container.rttyReceiver=RoR - 受信器
+container.machinePrecAss=精密組立装置
+container.batterySocket=電池ソケット
+container.bigAssTank=クソデカタンク
+container.blastFurnace=高炉
+container.pneumoStorageAccess=PSN - アクセスターミナル
+container.pneumoStorageClutter=PSN - 汎用ストレージ
+container.pneumoStorageExporter=PSN - 搬出ブロック
+container.pneumoStorageImporter=PSN - 搬入ブロック
+container.pneumoStorageMono=PSN - 大容量ストレージ
+container.machineSuperComputer=スーパーコンピューター
+container.machineTapeDrive=ドライブ保管器
+container.hydrotreater=水素化処理装置
+container.machineCoker=コーカー装置
+container.machineRockMill=岩石粉砕機
