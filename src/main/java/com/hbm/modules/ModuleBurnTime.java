@@ -79,12 +79,16 @@ public class ModuleBurnTime {
 	}
 	
 	public int getBurnTime(ItemStack stack) {
+		return getBurnTime(stack, 1D);
+	}
+
+	public int getBurnTime(ItemStack stack, double defaultModifier) {
 		int fuel = TileEntityFurnace.getItemBurnTime(stack);
 		
 		if(fuel == 0)
 			return 0;
 		
-		return (int) (fuel * getMod(stack, modTime));
+		return (int) (fuel * getMod(stack, modTime, defaultModifier));
 	}
 	
 	public int getBurnHeat(int base, ItemStack stack) {
@@ -92,6 +96,10 @@ public class ModuleBurnTime {
 	}
 
 	public double getMod(ItemStack stack, double[] mod) {
+		return getMod(stack, mod, 1D);
+	}
+
+	public double getMod(ItemStack stack, double[] mod, double defaultModifier) {
 
 		if(stack == null)
 			return 0;
@@ -116,7 +124,7 @@ public class ModuleBurnTime {
 			if(name.contains("Wood"))		return mod[modWood];
 		}
 
-		return 1;
+		return defaultModifier;
 	}
 	
 	public List<String> getDesc() {

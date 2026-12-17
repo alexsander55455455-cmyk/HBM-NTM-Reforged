@@ -236,7 +236,7 @@ public class TileEntityMachineBlastFurnace extends TileEntityMachineBase impleme
 
     public int getBurnTime(ItemStack stack) {
         if(stack.isEmpty() || stack.getItem().hasContainerItem(stack)) return 0;
-        return burnModule.getBurnHeat(burnModule.getBurnTime(stack), stack);
+        return burnModule.getBurnHeat(burnModule.getBurnTime(stack, 0D), stack);
     }
 
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
