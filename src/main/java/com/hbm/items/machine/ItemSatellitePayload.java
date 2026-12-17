@@ -86,12 +86,12 @@ public class ItemSatellitePayload extends ItemEnumMulti<ItemSatellitePayload.Enu
         SatelliteTypeRegistry.Descriptor descriptor = SatelliteTypeRegistry.byItem(stack);
         if(SatelliteScience.isModule(stack)) {
             tooltip.add(TextFormatting.GRAY + I18nUtil.resolveKey(SatelliteScience.isSensor(stack) ? "desc.satellite.science_sensor" : "desc.satellite.science_assembler"));
-            tooltip.add(TextFormatting.DARK_GRAY + "Mass: " + SatelliteTypeRegistry.getPayloadMass(stack) + " kg");
+            tooltip.add(TextFormatting.DARK_GRAY + I18nUtil.resolveKey("desc.satellite.mass", SatelliteTypeRegistry.getPayloadMass(stack)));
             tooltip.add(TextFormatting.GOLD + I18nUtil.resolveKey("item.sat.desc.launch_by_hand"));
         }
         if(descriptor != null) {
             tooltip.add(TextFormatting.GRAY + I18nUtil.resolveKey("desc.satellite.configure"));
-            tooltip.add(TextFormatting.DARK_GRAY + "Mass: " + descriptor.getMass() + " kg");
+            tooltip.add(TextFormatting.DARK_GRAY + I18nUtil.resolveKey("desc.satellite.mass", descriptor.getMass()));
             if(descriptor.canHandLaunch()) {
                 tooltip.add(TextFormatting.GOLD + I18nUtil.resolveKey("item.sat.desc.launch_by_hand"));
             }

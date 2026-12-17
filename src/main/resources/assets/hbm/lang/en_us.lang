@@ -9169,3 +9169,5 @@ item.coal_eternal.name=Eternal Coal
 item.coin_token.name=Vending Machine Token
 tile.vending_machine.name=Vending Machine
 item.battery_sc.desc=Radiovoltaic devices are not suitable for$battery sockets! Power output may$be unreliable, and hazardous arcing$may occur!
+desc.satellite.mass=Mass: %s kg
+item.sat.desc.launch_by_hand=Can be used by hand

@@ -9171,3 +9171,5 @@ item.coal_eternal.name=Вечный уголь
 item.coin_token.name=Жетон торгового автомата
 tile.vending_machine.name=Торговый автомат
 item.battery_sc.desc=Радиовольтаические устройства не подходят для$аккумуляторных разъемов! Выходная мощность может$быть нестабильной, и может возникнуть опасное$искрение!
+desc.satellite.mass=Масса: %s кг
+item.sat.desc.launch_by_hand=Можно использовать вручную
