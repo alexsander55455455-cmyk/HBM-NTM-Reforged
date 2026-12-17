@@ -30,6 +30,7 @@ import net.minecraft.util.NonNullList;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.network.internal.FMLNetworkHandler;
@@ -117,7 +118,13 @@ public class BlockCustomMachine extends BlockContainer implements ICustomBlockIt
                 } else {
                     ItemStack held = player.getHeldItem(hand);
                     if (!held.isEmpty() && held.getItem() == ModItems.wand_s) {
-                        tile.buildStructure();
+                        if (tile.config == null) {
+                            player.sendStatusMessage(new TextComponentTranslation("chat.custom_machine.no_config"), true);
+                        } else {
+                            tile.buildStructure();
+                            String result = tile.checkStructure() ? "chat.custom_machine.built" : "chat.custom_machine.incomplete";
+                            player.sendStatusMessage(new TextComponentTranslation(result), true);
+                        }
                     }
                 }
             }
