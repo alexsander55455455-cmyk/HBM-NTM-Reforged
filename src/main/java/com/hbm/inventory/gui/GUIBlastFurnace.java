@@ -46,8 +46,9 @@ public class GUIBlastFurnace extends GuiInfoContainer {
         String name = this.furnace.hasCustomName() ? this.furnace.getName() : I18n.format(this.furnace.getDefaultName());
         this.fontRenderer.drawString(name, this.xSize / 2 - this.fontRenderer.getStringWidth(name) / 2, 6, 4210752);
         String speedLabel = I18n.format("gui.blast_furnace.speed", Math.round(furnace.speed * 100F));
-        this.fontRenderer.drawString(speedLabel, (this.xSize - this.fontRenderer.getStringWidth(speedLabel)) / 2, 111, 4210752);
-        this.fontRenderer.drawString(I18n.format("container.inventory"), 8, this.ySize - 96 + 2, 4210752);
+        int inventoryLabelY = this.ySize - 96 + 2;
+        this.fontRenderer.drawString(I18n.format("container.inventory"), 8, inventoryLabelY, 4210752);
+        this.fontRenderer.drawString(speedLabel, this.xSize - 8 - this.fontRenderer.getStringWidth(speedLabel), inventoryLabelY, 4210752);
     }
 
     @Override
