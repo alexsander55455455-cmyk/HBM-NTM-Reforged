@@ -111,7 +111,7 @@ public class TileEntityMachineCentrifuge extends TileEntityMachineBase implement
 
     @Override
     public boolean isItemValidForSlot(int i, ItemStack itemStack) {
-        return i == 0;
+        return i == 0 && CentrifugeRecipes.getOutput(itemStack) != null;
     }
 
     @Override
