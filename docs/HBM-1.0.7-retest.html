@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HBM 1.0.7 · короткий ретест</title>
+<style>
+:root{color-scheme:light dark}body{max-width:54rem;margin:2rem auto;padding:0 1rem;font:16px/1.5 system-ui}article{border:1px solid #8888;border-radius:.7rem;padding:1rem;margin:1rem 0}h2{font-size:1.2rem;margin:.1rem 0 .6rem}pre{padding:.75rem;background:#8882;border-radius:.5rem;overflow:auto}textarea{display:block;width:100%;box-sizing:border-box;margin:.7rem 0;padding:.5rem;font:inherit}select,button{font:inherit;padding:.35rem}summary{cursor:pointer}small{opacity:.85}
+</style>
+<h1>HBM NTM Reforged 1.0.7: короткий ретест</h1>
+<p>Заново нужны только пункты ниже. Проводи проверки в новом плоском мире с читами и креативом, не в основном сохранении. Запиши имя или хеш JAR; в папке mods должен быть только один JAR HBM. Старый JAR может ускорять печь, но не показывает новую строку скорости.</p>
+<label>JAR, Forge и Java <input id="profile" placeholder="Например: имя JAR, Forge 2864, Java 8"></label>
+
+<article data-test="2–3. Доменная печь"><h2>2–3. Доменная печь: цифра и скорость</h2>
+<ol><li>Поставь доменную печь на чистой площадке. Загрузи 8 железных слитков, 4 обычного песка и 8 угля. Пока идёт плавка, смотри строку «Скорость» внизу панели печи, над инвентарём. Без дутья должно быть 100%.</li>
+<li>Встань на центральный блок крыши, не зависай в полёте. Первую команду выполни отдельно. Если проверка совпала, стой на месте и вводи вторую. Она ставит командный блок на 4 блока к востоку, только если там воздух.</li></ol>
+<pre>/testforblock ~ ~-7 ~ hbm:machine_blast_furnace -1 {t0_max:4000}
+/setblock ~4 ~ ~ minecraft:repeating_command_block 0 keep {auto:1b,TrackOutput:0b,Command:"blockdata ~-4 ~-7 ~ {t0:4000}"}</pre>
+<p>При работе с 4000/4000 мБ ожидается 500%; сравни полные циклы (примерно 40 и 8 секунд при 20 TPS). Запиши, что показывает именно строка скорости, а не температура или объём бака.</p>
+<p>В креативе <strong>сломай поставленный командный блок</strong>. Если уже сломал, больше не вводи команду замены на воздух: сообщение «блок не может быть размещён» в этом случае не является сбоем печи. Пока ещё есть сырьё и топливо, скорость должна вернуться к 100%; после окончания плавки ожидается 0%.</p></article>
+
+<article data-test="4. Тигель и клапан (#4)"><h2>4. Тигель: сначала форма, потом клапан</h2>
+<pre>/give @p hbm:heater_oven 1
+/give @p hbm:machine_crucible 1
+/give @p hbm:foundry_channel 1
+/give @p hbm:foundry_outlet 1
+/give @p hbm:foundry_mold 2
+/give @p hbm:mold 2 2
+/give @p minecraft:coal 32
+/give @p minecraft:iron_ingot 2</pre>
+<ol><li>В F3 проверь направление <b>north (−Z)</b>. Глядя на север, поставь нагреватель на чистой площадке. С той же стороны, всё ещё глядя на север, через Shift + ПКМ поставь тигель поверх ближайшего к себе центрального блока нагревателя. Центр тигля должен быть строго над центром нагревателя.</li>
+<li>Основной металл выходит <b>к югу, в сторону, откуда ты ставил тигель</b>. На земле от центра нагревателя отсчитай два блока к югу по центральной линии. На это место поставь литейную форму и вставь изложницу ПКМ. Это проба без канала и клапана.</li>
+<li>Уголь в нагреватель, железный слиток в верхний левый слот сетки тигля. Слот шаблона оставь пустым. Дождись, пока слиток действительно расплавится. Ожидается, что слиток можно забрать из формы ПКМ.</li>
+<li>Если прямое литьё получилось, убери первую форму и на её место поставь канал. В соседнем блоке ещё на один блок южнее поставь выпускной клапан, глядя на север; он должен принимать металл с севера. Выкопай ямку на один блок под <b>самим клапаном</b> и поставь туда вторую форму с изложницей. Редстоун не подавай. Повтори со вторым слитком.</li></ol>
+<pre>Север (−Z)                           Юг (+Z)
+       тигель
+      нагреватель  [край]  канал  клапан    ← уровень земли
+                                  форма     ← на 1 блок ниже клапана</pre>
+<p>Если не прошло, укажи, какая из двух схем не прошла и где остановился металл: в тигле, канале или форме. Приложи скриншот сбоку с F3. <a href="https://github.com/alexsander55455455-cmyk/HBM-NTM-Reforged/issues/4">GitHub #4</a></p></article>
+
+<article data-test="5. Бумажный пресс"><h2>5. Бумажный пресс: режим палочки менять не нужно</h2>
+<ol><li>В отдельном профиле проверь, что поиск в креативе находит «Бумажный пресс» или Paper Press. Если предмета нет либо он называется INVALID MACHINE CONTROLLER, проверь, есть ли <code>paperPress</code> в <code>config/hbmConfig/hbmCustomMachines.json</code>. Не удаляй конфиг основного профиля.</li>
+<li>Освободи площадку 7×7, встань на землю и посмотри на юг (+Z). Вводи по одной:</li></ol>
+<pre>/give @p hbm:wand_s 1
+/give @p hbm:powder_sawdust 1
+/setblock ~ ~1 ~3 hbm:custom_machine 2 keep {machineType:"paperPress",power:10000L,i0:250,i0_max:1000,i0_type:"WATER"}
+/testforblock ~ ~1 ~3 hbm:custom_machine 2 {machineType:"paperPress",i0:250}</pre>
+<ol start="3"><li>Три блока строго перед тобой появится контроллер. Наведи прицел на <b>сам блок</b> и нажми <b>ПКМ без Shift</b> с палочкой в основной руке. Shift + ПКМ в воздух переключает другие постройки и для пресса не нужен.</li>
+<li>Появился корпус? Щёлкни по контроллеру пустой рукой и положи одни опилки в левый входной слот под областью жидкости. Ожидаются 3 листа бумаги примерно через 3 секунды. Не забирая их, выйди в меню и открой тот же мир: бумага должна остаться в выходном слоте.</li></ol>
+<p>Если корпус не появился, запиши результат <code>/testforblock</code> и сообщение игры после клика. Если корпус появился, но нет бумаги, запиши количество воды и энергии из GUI.</p></article>
+
+<article data-test="18. Cleanroom (#5–6)"><h2>18. Cleanroom: подтвердить, что он действительно запущен</h2>
+<p>Твой обычный запуск с установленным дополнением уже работает. Для отчётов <a href="https://github.com/alexsander55455455-cmyk/HBM-NTM-Reforged/issues/5">#5</a> и <a href="https://github.com/alexsander55455455-cmyk/HBM-NTM-Reforged/issues/6">#6</a> в отдельном профиле нажми Relaunch, если это Cleanroom Relauncher, и проверь в начале <code>logs/latest.log</code>, что загрузился сам Cleanroom. Ожидается вход в новый мир, выход и повторный вход. Если лог не подтверждает Cleanroom, отметь «не проверено», даже если Forge открылся.</p></article>
+
+<article data-test="19. OTG (#7)"><h2>19. OTG: проверять кнопку Add, а не просто вход в мир</h2>
+<p>Если есть отдельный профиль Forge 1.12.2 с OTG 9.7 и установленным пресетом: открой экран измерений OTG, выбери пресет и нажми <b>Add</b>. Ожидается регистрация измерения без <code>Invalid dimension id -15</code>. Если упало, повтори на копии профиля в новом мире с тем же пресетом, но без HBM. Запиши результат обоих запусков. Не удаляй HBM из рабочего мира. <a href="https://github.com/alexsander55455455-cmyk/HBM-NTM-Reforged/issues/7">GitHub #7</a></p></article>
+
+<details><summary>Что не надо повторять без нового симптома</summary><p>Ты уже отметил как пройденные пункты 1, 6–17. По <a href="https://github.com/alexsander55455455-cmyk/HBM-NTM-Reforged/issues/8">#8</a> отдельный тест исходной связки Ore Excavation + AOBD Ore Chunks + «Удача III» нужен только если проверка цинка была без этих модов. По <a href="https://github.com/alexsander55455455-cmyk/HBM-NTM-Reforged/issues/9">#9</a> твои отметки уже покрывают рецепты и подсказки из репорта.</p></details>
+<p><button id="export" type="button">Скачать результаты TXT</button> <small id="save"></small></p>
+<script>
+const key='hbm-reforged-107-dot-retest-v1', fields=[...document.querySelectorAll('article')], profiles=document.querySelector('#profile');
+const hint=document.querySelector('#save'); let values={};
+try { values=JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+profiles.value=values.profile||'';
+function persist(){try{localStorage.setItem(key,JSON.stringify(values));hint.textContent='Отметки сохранены в этом браузере.'}catch{hint.textContent='Автосохранение недоступно. Скачай TXT до закрытия страницы.'}}
+profiles.oninput=()=>{values.profile=profiles.value;persist()};
+for(const field of fields){
+  const name=field.dataset.test, choice=document.createElement('select'), note=document.createElement('textarea');
+  for(const s of ['Не проверено','Прошло','Не прошло','Нет нужного профиля']) choice.add(new Option(s,s));
+  const old=values[name]||{}; choice.value=old.result||'Не проверено';
+  note.value=old.note||''; note.placeholder='Что увидел, ошибка или примечание';
+  choice.setAttribute('aria-label','Результат: '+name);note.setAttribute('aria-label','Заметка: '+name);
+  choice.onchange=note.oninput=()=>{values[name]={result:choice.value,note:note.value};persist()};
+  field.append(choice,note);
+}
+document.querySelector('#export').onclick=()=>{
+  const text=['HBM 1.0.7 · короткий ретест','Профиль: '+profiles.value,...fields.map(f=>{const n=f.dataset.test,v=values[n]||{};return n+' — '+(v.result||'Не проверено')+(v.note?'\n  '+v.note:'')})].join('\n\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download='HBM-1.0.7-retest-results.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script>
+</html>
