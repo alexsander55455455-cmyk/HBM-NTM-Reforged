@@ -75,13 +75,13 @@ public class ParticleAshes extends ParticleRotating {
             int k = i & 65535;
             Vec3NT vec = new Vec3NT(this.particleScale, 0, this.particleScale).rotateAroundYDeg(this.particleAngle);
 
-            buffer.pos(pX + vec.x, pY + 0.05, pZ + vec.z).tex(maxU, maxV).color(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha).lightmap(j, k).endVertex();
+            buffer.pos(pX + vec.x, pY + 0.002, pZ + vec.z).tex(maxU, maxV).color(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha).lightmap(j, k).endVertex();
             vec.rotateAroundYDeg(90);
-            buffer.pos(pX + vec.x, pY + 0.05, pZ + vec.z).tex(maxU, minV).color(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha).lightmap(j, k).endVertex();
+            buffer.pos(pX + vec.x, pY + 0.002, pZ + vec.z).tex(maxU, minV).color(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha).lightmap(j, k).endVertex();
             vec.rotateAroundYDeg(90);
-            buffer.pos(pX + vec.z, pY + 0.05, pZ + vec.z).tex(minU, minV).color(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha).lightmap(j, k).endVertex();
+            buffer.pos(pX + vec.x, pY + 0.002, pZ + vec.z).tex(minU, minV).color(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha).lightmap(j, k).endVertex();
             vec.rotateAroundYDeg(90);
-            buffer.pos(pX + vec.x, pY + 0.05, pZ + vec.z).tex(minU, maxV).color(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha).lightmap(j, k).endVertex();
+            buffer.pos(pX + vec.x, pY + 0.002, pZ + vec.z).tex(minU, maxV).color(this.particleRed, this.particleGreen, this.particleBlue, this.particleAlpha).lightmap(j, k).endVertex();
         } else {
             renderParticleRotated(buffer, partialTicks, rotationX, rotationZ, rotationYZ, rotationXY, rotationXZ, this.particleScale);
         }
