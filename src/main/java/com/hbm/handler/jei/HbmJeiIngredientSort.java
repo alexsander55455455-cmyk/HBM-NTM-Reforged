@@ -80,7 +80,12 @@ public final class HbmJeiIngredientSort {
 
 	private static int compareTieBreak(ItemStack a, ItemStack b) {
 		int cmp = Long.compare(variantSortOffset(a), variantSortOffset(b));
-		return cmp != 0 ? cmp : 0;
+		if (cmp != 0) return cmp;
+		ResourceLocation regA = a.getItem() != null ? a.getItem().getRegistryName() : null;
+		ResourceLocation regB = b.getItem() != null ? b.getItem().getRegistryName() : null;
+		String keyA = regA == null ? "" : regA.toString();
+		String keyB = regB == null ? "" : regB.toString();
+		return keyA.compareTo(keyB);
 	}
 
 	/** Total-order key for JEI TimSort (tab ordinal + creative index + variant offset). */

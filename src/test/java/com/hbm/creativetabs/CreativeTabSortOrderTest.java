@@ -20,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CreativeTabSortOrderTest {
+    @org.junit.jupiter.api.BeforeAll static void bootstrap() throws Exception { java.lang.reflect.Method method=Class.forName("com.hbm.inventory.AutoCrystallizerOreDictionaryTest").getDeclaredMethod("bootstrap"); method.setAccessible(true); method.invoke(null); }
 
 	private static final List<String> TAB_KEYS = Arrays.asList(
 			"blockTab",
