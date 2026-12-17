@@ -3,13 +3,16 @@ package com.hbm.handler.ability;
 import com.hbm.blocks.ModBlocks;
 import com.hbm.blocks.generic.BlockBobble;
 import com.hbm.handler.threading.PacketThreading;
+import com.hbm.inventory.fluid.Fluids;
 import com.hbm.items.ModItems;
+import com.hbm.items.special.ItemCell;
 import com.hbm.lib.HBMSoundHandler;
 import com.hbm.packet.toclient.AuxParticlePacketNT;
 import com.hbm.potion.HbmPotion;
 import com.hbm.util.ContaminationUtil;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.monster.*;
@@ -290,6 +293,10 @@ public interface IWeaponAbility extends IBaseAbility {
                 if (living instanceof EntitySkeleton) {
                     living.entityDropItem(new ItemStack(Items.SKULL, 1, 0), 0.0F);
                 } else if (living instanceof EntityWitherSkeleton) {
+                    if (tool == ModItems.chainsaw && !world.isRemote) {
+                        EntityItem drop = living.entityDropItem(ItemCell.getFullCell(Fluids.AMAT), 0.0F);
+                        if (drop != null) drop.getEntityData().setBoolean(ItemCell.LOOT_CELL, true);
+                    }
                     if (world.rand.nextInt(20) == 0)
                         living.entityDropItem(new ItemStack(Items.SKULL, 1, 1), 0.0F);
                     else

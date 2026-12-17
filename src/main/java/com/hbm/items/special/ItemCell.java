@@ -32,6 +32,8 @@ import java.util.List;
  * 0 = empty
  */
 public class ItemCell extends Item {
+    // Only the original loot entity is protected. Dropping the item again creates a normal cell.
+    public static final String LOOT_CELL = "hbm:loot_cell";
 
     public ItemCell(String s) {
         this.setTranslationKey(s);
@@ -114,7 +116,7 @@ public class ItemCell extends Item {
 
     @Override
     public boolean onEntityItemUpdate(EntityItem entityItem) {
-        if (entityItem.onGround || entityItem.isBurning()) {
+        if (entityItem.isBurning() || (entityItem.onGround && !entityItem.getEntityData().getBoolean(LOOT_CELL))) {
             if (!WeaponConfig.dropCell) {
                 return false;
             }
