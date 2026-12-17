@@ -62,7 +62,7 @@ public class GUIRadioRec extends GuiScreenBase {
 
 
     private void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        String name = I18nUtil.resolveKey("container.radio");
+        String name = I18nUtil.resolveKey("container.radiorec");
         this.fontRenderer.drawString(name, this.guiLeft + this.xSize / 2 - this.fontRenderer.getStringWidth(name) / 2, this.guiTop + 6, 4210752);
 
         drawCustomInfo(mouseX, mouseY, guiLeft + 137, guiTop + 17, 18, 18, new String[]{"Save Settings"});
