@@ -365,6 +365,11 @@ public class ChemicalPlantRecipes extends GenericRecipes<GenericRecipe> {
                 .inputFluids(new FluidStack(Fluids.SCHRABIDIC, 250))
                 .outputItems(new ItemStack(ModItems.powder_schrabidate)));
 
+        this.register(new GenericRecipe("chem.saturnite").setup(60, 500)
+                .inputItems(new RecipesCommon.OreDictStack(DURA.dust()), new RecipesCommon.OreDictStack(P_RED.dust()))
+                .inputFluids(new FluidStack(Fluids.PEROXIDE, 100), new FluidStack(Fluids.MERCURY, 50))
+                .outputItems(new ItemStack(ModItems.ingot_saturnite, 2)));
+
         /// COLTAN ///
         this.register(new GenericRecipe("chem.coltancleaning").setup(60, 100)
                 .inputItems(new RecipesCommon.OreDictStack(COLTAN.dust(), 2), new RecipesCommon.OreDictStack(COAL.dust()))
