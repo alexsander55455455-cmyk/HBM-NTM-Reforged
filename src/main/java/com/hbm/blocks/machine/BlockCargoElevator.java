@@ -21,6 +21,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.DrawBlockHighlightEvent;
+import net.minecraftforge.common.util.BlockSnapshot;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import org.jetbrains.annotations.Nullable;
@@ -89,24 +90,7 @@ public class BlockCargoElevator extends BlockDummyable {
         if (!(tile instanceof TileEntityCargoElevator elevator)) return true;
 
         if (!player.getHeldItem(hand).isEmpty() && player.getHeldItem(hand).getItem() == Item.getItemFromBlock(this)) {
-            boolean replaceable = true;
-            int topY = corePos.getY() + elevator.height + 1;
-            for (int x = corePos.getX() - 1; x < corePos.getX() + 2 && replaceable; x++) {
-                for (int z = corePos.getZ() - 1; z < corePos.getZ() + 2; z++) {
-                    BlockPos checkPos = new BlockPos(x, topY, z);
-                    if (!world.getBlockState(checkPos).getBlock().isReplaceable(world, checkPos)) {
-                        replaceable = false;
-                        break;
-                    }
-                }
-            }
-
-            if (replaceable) {
-                for (int x = corePos.getX() - 1; x < corePos.getX() + 2; x++) {
-                    for (int z = corePos.getZ() - 1; z < corePos.getZ() + 2; z++) {
-                        world.setBlockState(new BlockPos(x, topY, z), this.getDefaultState().withProperty(META, 1), 3);
-                    }
-                }
+            if (tryPlaceLayer(world, corePos.up(elevator.height + 1))) {
                 elevator.height++;
                 elevator.markDirty();
                 elevator.markChanged();
@@ -120,6 +104,45 @@ public class BlockCargoElevator extends BlockDummyable {
 
         return true;
     }
+
+    /** Install a whole layer, or leave both the old multiblock and the held segment alone. */
+    private boolean tryPlaceLayer(World world, BlockPos center) {
+        if (world.isOutsideBuildHeight(center)) return false;
+        BlockSnapshot[] originals = new BlockSnapshot[9];
+        int i = 0;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                BlockPos pos = center.add(dx, 0, dz);
+                if (!world.getBlockState(pos).getBlock().isReplaceable(world, pos)) return false;
+                originals[i++] = BlockSnapshot.getBlockSnapshot(world, pos);
+            }
+        }
+
+        IBlockState segment = getDefaultState().withProperty(META, 1);
+        int placed = 0;
+        try {
+            for (BlockSnapshot snapshot : originals) {
+                if (!world.setBlockState(snapshot.getPos(), segment, 3)) return false;
+                placed++;
+            }
+            return true;
+        } finally {
+            if (placed > 0 && placed < originals.length) {
+                // Removing a temporary elevator dummy normally tears down the core beneath it.
+                boolean wasSafe = safeRem;
+                boolean wasRestoring = world.restoringBlockSnapshots;
+                safeRem = true;
+                world.restoringBlockSnapshots = true;
+                try {
+                    for (int n = placed - 1; n >= 0; n--) originals[n].restore(true, true);
+                } finally {
+                    safeRem = wasSafe;
+                    world.restoringBlockSnapshots = wasRestoring;
+                }
+            }
+        }
+    }
+
 
     @Override
     public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
