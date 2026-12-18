@@ -41,4 +41,22 @@ class FluidCounterValveRegressionTest {
  @Test void pendingLastTickIsVisibleBeforeClosureAndRetainedExactlyOnce(){TestValve v=new TestValve();assertEquals(7,v.getCounter());v.updateState();assertTrue(v.disconnected());assertEquals(7,v.getCounter());v.updateState();assertEquals(7,v.getCounter());}
  @Test void radioResetClearsPendingTickInsteadOfRecountingIt(){TestValve v=new TestValve();assertEquals(7,v.getCounter());v.runRORFunction("FUN:reset",new String[0]);assertEquals(0,v.getCounter());v.w.tick++;v.metric.fluidTracker=3;assertEquals(3,v.getCounter());}
  @Test void ocResetAlsoClearsPendingTick(){TestValve v=new TestValve();v.resetCounter(null,null);assertEquals(0,v.getCounter());v.w.tick++;v.metric.fluidTracker=2;assertEquals(2,v.getCounter());}
+ @Test void openComputersAndRadioExposeTheSamePendingVolume() {
+  TestValve valve = new TestValve();
+  String radioValue = TileEntityFluidCounterValve.PREFIX_VALUE + "value";
+  assertEquals("7", valve.provideRORValue(radioValue));
+  assertEquals(7L, valve.getCounter(null, null)[0], "OC must include this tick's volume");
+  assertEquals(7L, valve.getCounter(null, null)[0], "reading twice must not consume or double-count volume");
+  valve.resetCounter(null, null);
+  assertEquals(0L, valve.getCounter(null, null)[0]);
+  assertEquals("0", valve.provideRORValue(radioValue));
+  valve.w.tick++;
+  valve.metric.fluidTracker = 3;
+  assertEquals(3L, valve.getCounter(null, null)[0]);
+  assertEquals("3", valve.provideRORValue(radioValue));
+  valve.updateState(); // commits the pending tick and closes the valve
+  assertEquals(3L, valve.getCounter(null, null)[0]);
+  assertEquals("3", valve.provideRORValue(radioValue));
+ }
+
 }

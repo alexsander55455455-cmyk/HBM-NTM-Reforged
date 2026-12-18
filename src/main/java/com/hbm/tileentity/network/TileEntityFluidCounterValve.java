@@ -143,10 +143,11 @@ public class TileEntityFluidCounterValve extends TileEntityPipeBaseNT implements
         return new Object[]{getType().getName()};
     }
 
-    @Callback(direct = true)
+    // Reading pending flow consults the live network; let OC call on the server thread.
+    @Callback
     @Optional.Method(modid = "opencomputers")
     public Object[] getCounter(Context context, Arguments args) {
-        return new Object[]{counter};
+        return new Object[]{getCurrentCounter()};
     }
 
     @Callback(direct = true)
