@@ -23,14 +23,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class TapeDriveParityTest {
     @BeforeAll static void bootstrap() throws Exception {
-        AutoCrystallizerOreDictionaryTest.bootstrap();
+        ItemHandlerTestFixture.bootstrap();
         com.hbm.main.MainRegistry.proxy = new com.hbm.main.ServerProxy();
-        net.minecraftforge.fml.common.discovery.ASMDataTable capabilities = new net.minecraftforge.fml.common.discovery.ASMDataTable();
-        capabilities.addASMData(null, net.minecraftforge.common.capabilities.CapabilityInject.class.getName(), CapabilityItemHandler.class.getName(), "ITEM_HANDLER_CAPABILITY",
-                java.util.Collections.<String, Object>singletonMap("value", org.objectweb.asm.Type.getType(IItemHandler.class)));
-        net.minecraftforge.common.capabilities.CapabilityManager.INSTANCE.injectCapabilities(capabilities);
-        CapabilityItemHandler.register();
-        assertNotNull(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY);
         GameRegistry.registerTileEntity(Drive.class, new ResourceLocation("hbm", "test_tape_drive"));
     }
     static ItemStack stack(EnumDriveType type, int count) { return new ItemStack(ModItems.drive, count, type.ordinal()); }

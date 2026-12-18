@@ -15,13 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SoyuzCapsuleCargoTest {
     @BeforeAll static void bootstrap() throws Exception {
-        AutoCrystallizerOreDictionaryTest.bootstrap();
-        net.minecraftforge.fml.common.discovery.ASMDataTable caps = new net.minecraftforge.fml.common.discovery.ASMDataTable();
-        caps.addASMData(null, net.minecraftforge.common.capabilities.CapabilityInject.class.getName(), CapabilityItemHandler.class.getName(), "ITEM_HANDLER_CAPABILITY",
-                java.util.Collections.<String, Object>singletonMap("value", org.objectweb.asm.Type.getType(IItemHandler.class)));
-        net.minecraftforge.common.capabilities.CapabilityManager.INSTANCE.injectCapabilities(caps);
-        CapabilityItemHandler.register();
-        assertNotNull(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY);
+        ItemHandlerTestFixture.bootstrap();
         GameRegistry.registerTileEntity(Capsule.class, new ResourceLocation("hbm", "test_soyuz_capsule_cargo"));
     }
     public static final class Capsule extends TileEntitySoyuzCapsule {
