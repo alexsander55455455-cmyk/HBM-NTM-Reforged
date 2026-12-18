@@ -85,3 +85,12 @@ Original HBM's Nuclear Tech Mod belongs to its original creators.
 This project follows the GNU Lesser General Public License v3.0 where applicable.
 
 See `LICENSE` and `LICENSE.LESSER` for details.
+
+## Support the project
+
+If you enjoy HBM NTM Reforged and would like to support its continued development, donations are completely voluntary. The mod remains free for everyone.
+
+- **TON (TON network):** `UQCHMdMEJc88vxPWLdBX0jG4ITzDLGiq2Nj3XDtYP9WZOdro`
+- **USDT (TRON network, TRC-20):** `TL1uLznGLfAkzNCxUCxE8Axxh3wyZmKWRD`
+
+Thank you for supporting the project!
