@@ -451,6 +451,43 @@ class BlackHoleBackpackSavedDataTest {
     }
 
     @Test
+    void sortedInsertionPreviewRespectsNewCapacityAfterCompaction() {
+        for (boolean overstack : new boolean[] {false, true}) {
+            BlackHoleBackpackSavedData.BackpackStorage storage =
+                    new BlackHoleBackpackSavedData().getStorage(UUID.randomUUID());
+            ItemStack carrot = new ItemStack(Items.CARROT);
+            ItemStack paper = new ItemStack(Items.PAPER);
+            storage.importStoredCount(3, carrot, 1);
+            long revision = storage.getRevision();
+            boolean valid = storage.isItemValid(0, paper, true, 1, overstack);
+            ItemStack preview = storage.insertStackAnywhere(paper, true, true, 1, overstack);
+            assertEquals(revision, storage.getRevision());
+            assertEquals(1L, storage.getSlotCount(3));
+            ItemStack actual = storage.insertStackAnywhere(paper, false, true, 1, overstack);
+            assertEquals(1, actual.getCount());
+            assertEquals(actual.getCount(), preview.getCount(), "Different item moves into the only active slot");
+            assertFalse(valid);
+            assertEquals(1L, storage.getSlotCount(0));
+            assertTrue(BlackHoleBackpackSavedData.BackpackStorage.areSameType(carrot, storage.getSlotPrototype(0)));
+
+            BlackHoleBackpackSavedData.BackpackStorage merged =
+                    new BlackHoleBackpackSavedData().getStorage(UUID.randomUUID());
+            merged.importStoredCount(0, carrot, 1);
+            merged.importStoredCount(1, carrot, 1);
+            revision = merged.getRevision();
+            valid = merged.isItemValid(0, paper, true, 2, overstack);
+            preview = merged.insertStackAnywhere(paper, true, true, 2, overstack);
+            assertEquals(revision, merged.getRevision());
+            actual = merged.insertStackAnywhere(paper, false, true, 2, overstack);
+            assertTrue(actual.isEmpty());
+            assertEquals(actual.getCount(), preview.getCount(), "Compaction frees a slot for a new item");
+            assertTrue(valid);
+            assertEquals(2L, merged.getSlotCount(0));
+            assertEquals(1L, merged.getSlotCount(1));
+        }
+    }
+
+    @Test
     void boundedInsertionNeverUsesSlotsOutsideInstalledCapacity() {
         BlackHoleBackpackSavedData data = new BlackHoleBackpackSavedData();
         BlackHoleBackpackSavedData.BackpackStorage storage = data.getStorage(UUID.randomUUID());

@@ -259,11 +259,23 @@ public class BlackHoleBackpackSavedData extends WorldSavedData {
         }
 
         private ItemStack simulateInsertAnywhere(ItemStack stack, int maxSlots, boolean autoSort, boolean allowOverstack) {
+            // Dirty manual/imported slots may move across the active capacity when a real insert
+            // compacts them. Project that layout without changing the saved storage or its revision.
+            if (autoSort && compactInvariantDirty
+                    && (!allowOverstack || allocatedSlots > maxSlots || entries.size() >= maxSlots)
+                    && (allowOverstack || canApplySlotLimitPolicy(MAX_SAFE_POLICY_SEGMENTS))) {
+                BackpackStorage preview = new BackpackStorage(() -> {});
+                preview.allocatedSlots = allocatedSlots;
+                preview.entries.putAll(entries);
+                // Compaction reads the source entries and constructs new records for the new layout.
+                preview.compactAndMergeStableInternal(allowOverstack);
+                return preview.simulateInsertAnywhere(stack, maxSlots, false, allowOverstack);
+            }
             if (allowOverstack) {
                 int destination = findLargestMatchingSlot(stack, maxSlots);
                 if (destination < 0) return findFirstEmptySlot(maxSlots) >= 0 ? ItemStack.EMPTY : stack;
                 long count = getEntry(destination).count;
-                if (autoSort) {
+                if (autoSort && compactInvariantDirty) {
                     // The actual insertion compacts existing same-variant entries before writing.
                     count = 0L;
                     for (StoredEntry entry : entries.values()) {
@@ -411,11 +423,7 @@ public class BlackHoleBackpackSavedData extends WorldSavedData {
             int limit = clampCapacity(maxSlots);
             if (slot < 0 || slot >= limit || !isNewContentAllowed(stack)) return false;
             if (autoSort) {
-                if (allowOverstack) {
-                    return simulateInsertAnywhere(stack, limit, true, true).getCount() < stack.getCount();
-                }
-                return findMatchingSlotWithRoom(stack, limit, false) >= 0
-                        || findFirstEmptySlot(limit) >= 0;
+                return simulateInsertAnywhere(stack, limit, true, allowOverstack).getCount() < stack.getCount();
             }
             StoredEntry entry = getEntry(slot);
             return entry == null || areSameType(entry.prototype, stack)
