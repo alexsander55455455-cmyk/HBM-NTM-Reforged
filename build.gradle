@@ -696,7 +696,7 @@ processResources {
                 'mcversion': minecraftVersion,
                 'modid': modId,
                 'modname': modName
-        )
+        ) { details -> details.escapeBackslash.set(true) }
     }
 
     if (accessTransformersFile) {
